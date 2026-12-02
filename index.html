@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devistic Jobs</title>
+  <meta name="description" content="Match software-engineering jobs from this month to a CV that stays in your browser.">
+  <meta name="theme-color" content="#1E293B">
+  <script>
+    (function () {
+      try {
+        var choice = localStorage.getItem("devistic-theme") || "system";
+        var dark = choice === "dark" || (choice !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme-choice", choice);
+      } catch (err) {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.setAttribute("data-theme-choice", "system");
+      }
+    })();
+  </script>
+  <style>
+    html { background: #F5F9FC; }
+    html[data-theme="dark"] { background: #0F172A; }
+  </style>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://github.com/devistic-asim">
+        <img src="assets/logo.png" width="48" height="50" alt="">
+        <span>Devistic Jobs</span>
+        <span class="visually-hidden"> on GitHub</span>
+      </a>
+      <div class="theme" role="group" aria-label="Color theme">
+        <button type="button" data-choice="light">Light</button>
+        <button type="button" data-choice="dark">Dark</button>
+        <button type="button" data-choice="system">System</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>Software engineering jobs, matched to your CV</h1>
+    <p class="lede">Devistic Jobs lists software-engineering roles posted this calendar month that have not expired. Your CV is read on this device and is never sent with the job requests.</p>
+    <p id="as-of" class="as-of"></p>
+
+    <section class="panel" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Privacy and cookies</h2>
+      <p>The CV text is parsed in this browser and stored only in localStorage. It is not uploaded to Devistic or included in requests to job sources. PDF and DOCX parsing downloads pdf.js and mammoth from a public CDN; the file itself stays on your device. This site sets no tracking cookies and loads no analytics. Theme, filters, and the CV text are the only things saved here.</p>
+      <button type="button" id="clear-data">Clear data</button>
+      <p id="clear-status" class="status-line" role="status"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="cv-heading">
+      <h2 id="cv-heading">Your CV</h2>
+      <div class="cv-grid">
+        <div>
+          <label for="cv-text">Paste CV text</label>
+          <textarea id="cv-text" rows="8" spellcheck="true" autocomplete="off" placeholder="Paste the text of your CV. Skills and title words are matched locally."></textarea>
+        </div>
+        <div>
+          <label for="cv-file">Upload a PDF, DOCX, or TXT file</label>
+          <input id="cv-file" type="file" accept=".pdf,.docx,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <p id="cv-status" class="status-line" role="status">Nothing stored yet.</p>
+          <h3 class="skills-heading">Skills noticed in the CV</h3>
+          <ul id="cv-skills" class="chips"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="jobs-heading">
+      <h2 id="jobs-heading">Jobs this month</h2>
+      <form id="filters" class="filters" role="search">
+        <div>
+          <label for="q">Keywords</label>
+          <input id="q" name="q" type="search" autocomplete="off" placeholder="Title, skill, company">
+        </div>
+        <div>
+          <label for="location">Location</label>
+          <input id="location" name="location" type="search" autocomplete="off" placeholder="City or country">
+        </div>
+        <div>
+          <label for="source">Source</label>
+          <select id="source" name="source">
+            <option value="all">All sources</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend>Work mode</legend>
+          <div class="mode-row">
+            <label><input type="checkbox" name="mode" value="onsite" checked> Onsite <span id="count-onsite" class="count">0</span></label>
+            <label><input type="checkbox" name="mode" value="remote" checked> Remote <span id="count-remote" class="count">0</span></label>
+            <label><input type="checkbox" name="mode" value="hybrid" checked> Hybrid <span id="count-hybrid" class="count">0</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="tabs" role="tablist" aria-label="Employer sector">
+        <button type="button" id="tab-government" role="tab" aria-controls="job-panel" aria-selected="false" tabindex="-1">Government <span id="count-government" class="count">0</span></button>
+        <button type="button" id="tab-private" role="tab" aria-controls="job-panel" aria-selected="true" tabindex="0">Private <span id="count-private" class="count">0</span></button>
+      </div>
+      <div id="job-panel" role="tabpanel" aria-labelledby="tab-private" tabindex="0">
+        <p id="result-summary" role="status">Loading job sources…</p>
+        <p class="score-help">Match points come only from skills found in your CV: 5 when the skill is in the job title, 2 when it is only in the tags. Jobs are not invented to fill a gap.</p>
+        <div id="results" class="results"></div>
+      </div>
+    </section>
+
+    <section class="sources-section" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <p>Live sources are requested again every time you open this page. The scheduled file <code>data/jobs.json</code> holds sources the browser is not allowed to call. A source that fails stays marked unavailable. Empty means that source had no software role posted this month.</p>
+      <div id="source-list" class="source-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by Muhammad Asim — open to part-time roles and custom solutions. <a href="https://github.com/devistic-asim">GitHub profile</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="assets/shared.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

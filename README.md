@@ -1,9 +1,73 @@
-# turbo-umbrella
+# Devistic Jobs
 
-This repository is a public umbrella for separate Devistic pieces of work. The default branch only points at them; each topic lives on its own branch.
+A one-page site that matches software-engineering jobs to a CV. There is no build step. Open `index.html` from a static host.
 
-| Branch | What it holds | Link |
-| --- | --- | --- |
-| `browser-bridge-plan` | Plan for a Windows service that reads data from an already logged-in browser | https://github.com/devistic-asim/turbo-umbrella/tree/browser-bridge-plan |
-| `agent-setup` | Drop-in brief for a workspace context agent | https://github.com/devistic-asim/turbo-umbrella/tree/agent-setup |
-| `jobs-finder` | Devistic Jobs, a static page that matches software-engineering jobs to a CV in the browser | https://github.com/devistic-asim/turbo-umbrella/tree/jobs-finder |
+Live URL, once GitHub Pages is enabled: <https://devistic-asim.github.io/turbo-umbrella/>
+
+## Turn on GitHub Pages
+
+The site is served from this branch. It does not use an Actions deploy.
+
+1. On GitHub, open this repository.
+2. Select **Settings**.
+3. Select **Pages** in the left sidebar.
+4. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+5. Set **Branch** to `jobs-finder` and the folder to **`/ (root)`**.
+6. Select **Save**.
+
+The first publish can take a minute. The address above is the project-site URL for `devistic-asim/turbo-umbrella`.
+
+## How it works
+
+Each visit does two things:
+
+- The browser calls public job APIs that send `Access-Control-Allow-Origin` (Jobicy, Remote OK, Arbeitnow, Remotive, Arbetsförmedlingen JobTech, and NYC Open Data).
+- It also reads `data/jobs.json`, which a GitHub Action refreshes from APIs the browser is not allowed to call (Himalayas, Working Nomads, Arbeitnow UK, and USAJOBS when secrets are set). Arbeitnow UK answers a server request, but a browser request with an `Origin` header is rejected.
+
+Jobs are kept only when the posting date is in the current calendar month on your machine and the deadline is today or later. A missing deadline stays visible only for that month. Work mode is taken from the source when it has one, otherwise from the wording. Government versus private is the employer: NYC Jobs and USAJOBS are government, and Swedish public bodies are inferred from the employer name. That inference can be wrong; the source line on each card says where the listing came from.
+
+The Sources panel lists what responded, when it was updated, and which government feeds are not connected. Listings are never invented. A failed source is marked unavailable and the rest of the page still loads.
+
+Match points use skills found in the CV text: 5 if the skill is in the title, 2 if it is only in the tags. The best score is listed first.
+
+## Privacy
+
+The CV is parsed in the browser. Paste text, or upload a PDF, DOCX, or TXT file. pdf.js and mammoth are loaded from a CDN to read PDF and DOCX files; the file is not sent to that CDN or to any job API. The extracted text is stored in `localStorage` only. Filters and the light, dark, or system theme are stored the same way. There are no tracking cookies and no analytics. **Clear data** removes the CV and the filters. The theme choice stays.
+
+## Scheduled refresh
+
+`.github/workflows/fetch-jobs.yml` runs every 6 hours and can be started by hand (`workflow_dispatch`). It commits `data/jobs.json` on `jobs-finder`.
+
+GitHub runs `schedule` and `workflow_dispatch` only when the workflow file is on the repository's **default branch**. This file is on `jobs-finder`, and `main` is only an index, so the timer will not run until you do one of these:
+
+- **Settings → General → Default branch**, change the default branch to `jobs-finder`, or
+- Copy `.github/workflows/fetch-jobs.yml` onto `main` as well. The workflow already checks out `jobs-finder` and pushes the data file there.
+
+After that, open **Actions → Refresh job snapshot → Run workflow** and choose the branch that contains the file.
+
+### Optional USAJOBS secrets
+
+USAJOBS is off until both secrets exist. No sample federal jobs are added in their place.
+
+1. Request a free key at <https://developer.usajobs.gov/>.
+2. **Settings → Secrets and variables → Actions → New repository secret**.
+3. Add `USAJOBS_API_KEY` with the key.
+4. Add `USAJOBS_EMAIL` with the email address you registered (USAJOBS requires it as the `User-Agent`).
+5. Run **Refresh job snapshot**.
+
+## Add a source
+
+Keep the shape `{title, company, sector, mode, location, postedAt, expiresAt, url, source, tags}`. `sector` is `government` or `private`. `mode` is `onsite`, `remote`, or `hybrid`. `expiresAt` is `null` when the source has no deadline.
+
+- A browser-callable API (it must send a CORS header) goes in `LIVE_SOURCES` and `fetchLive` in `assets/app.js`, with a parser in `assets/shared.js`.
+- An API the browser cannot call goes in `scripts/fetch-jobs.mjs`. The workflow already runs that script.
+- Do not paste hand-written jobs into `data/jobs.json`.
+
+Run the checks with:
+
+```bash
+node --test scripts/test-shared.mjs
+node scripts/fetch-jobs.mjs
+```
+
+Preview the page with any static server from this folder, for example `python3 -m http.server 4173`.
