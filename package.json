@@ -1,0 +1,18 @@
+{
+  "name": "devistic-vault",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-knowledge credentials vault. Encryption happens on the device.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/local-server.mjs",
+    "test": "node --test --test-timeout 180000",
+    "smoke": "node scripts/smoke-browser.mjs && node scripts/smoke-extension.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "sync-lib": "node scripts/sync-lib.mjs"
+  }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example Login</title>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; background: #F5F9FC; color: #1E293B; margin: 0; }
+    main { max-width: 420px; margin: 48px auto; padding: 0 16px; }
+    form, .card { background: white; border: 1px solid #d5e2ea; border-radius: 12px; padding: 16px; margin: 0 0 16px; }
+    label { display: block; margin: 0 0 10px; font-size: 14px; }
+    input { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px; }
+    button { background: #20B683; color: #1E293B; border: 0; border-radius: 8px; padding: 8px 12px; font-weight: 700; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 16px; margin: 0 0 10px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Example Login</h1>
+    <p>A local page for exercising the Devistic Vault extension. Nothing here is sent to a server.</p>
+    <form id="login" method="post" action="#login">
+      <h2>Log in</h2>
+      <label>Email <input id="login-user" name="email" type="email" autocomplete="username" value=""></label>
+      <label>Password <input id="login-pass" name="password" type="password" autocomplete="off"></label>
+      <button id="login-submit" type="submit">Log in</button>
+      <p id="login-result"></p>
+    </form>
+    <form id="checkin" method="post" action="#checkin">
+      <h2>Check in</h2>
+      <label>Username <input id="checkin-user" name="username" type="text" autocomplete="username"></label>
+      <label>Password <input id="checkin-pass" name="password" type="password" autocomplete="current-password"></label>
+      <button id="checkin-submit" type="button">Check in</button>
+    </form>
+    <form id="pay" method="post" action="#pay">
+      <h2>Payment</h2>
+      <label>Card <input id="card-number" name="cc-number" autocomplete="cc-number" inputmode="numeric"></label>
+      <label>Security code <input id="card-cvc" name="cvc" type="password" autocomplete="cc-csc"></label>
+      <button id="pay-submit" type="submit">Pay</button>
+      <p id="pay-result"></p>
+    </form>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Devistic Vault",
+  "version": "1.0.0",
+  "description": "After you confirm, save a login into your zero-knowledge Devistic Vault.",
+  "permissions": ["storage", "alarms", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Devistic Vault",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["lib/formdetect.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "vault@devistic.local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "incognito": "not_allowed"
+}

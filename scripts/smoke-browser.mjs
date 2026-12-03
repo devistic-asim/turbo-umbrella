@@ -1,0 +1,94 @@
+import { mkdirSync } from "node:fs";
+import { startServer } from "../server/local-server.mjs";
+import { click, evaluate, launchChrome, openPage, screenshot, setInput, waitFor } from "../test/cdp.mjs";
+
+const password = "correct-horse-battery-staple-99";
+const shots = "docs/screenshots";
+mkdirSync(shots, { recursive: true });
+
+const server = await startServer({ port: 0 });
+const port = server.address().port;
+const browser = await launchChrome();
+let failed = false;
+try {
+  const page = await openPage(browser.port, "about:blank");
+  await page.send("Page.addScriptToEvaluateOnNewDocument", { source: "localStorage.setItem('devistic-theme','light')" });
+  await page.send("Page.navigate", { url: `http://127.0.0.1:${port}/` });
+  await waitFor(page, "create-password");
+  await screenshot(page, `${shots}/01-create.png`);
+  await evaluate(page, setInput("create-password", password));
+  await evaluate(page, setInput("create-confirm", password));
+  await click(page, "create-submit");
+  await waitFor(page, "recovery-key", 30000);
+  const recovery = await evaluate(page, "document.querySelector('[data-testid=recovery-key]').textContent");
+  if (!recovery || recovery.length < 20) throw new Error("Recovery key was not shown");
+  await screenshot(page, `${shots}/02-recovery.png`);
+  await click(page, "recovery-ack");
+  await click(page, "recovery-continue");
+  await waitFor(page, "new-item");
+  await click(page, "new-item");
+  await waitFor(page, "field-name");
+  await evaluate(page, setInput("field-name", "Example Mail"));
+  await evaluate(page, setInput("field-username", "ada@example.com"));
+  await evaluate(page, setInput("field-password", "example-password"));
+  await evaluate(page, setInput("field-url", "https://example.com"));
+  await click(page, "item-save");
+  await waitFor(page, "item-row");
+  const names = await evaluate(page, "[...document.querySelectorAll('[data-testid=item-row]')].map(node => node.dataset.name).join('|')");
+  if (!names.includes("Example Mail")) throw new Error(`Missing saved item: ${names}`);
+  await click(page, "new-item");
+  await waitFor(page, "field-type");
+  await evaluate(page, `(() => { const el = document.querySelector('[data-testid=field-type]'); el.value = 'totp'; el.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+  await waitFor(page, "field-secret");
+  await evaluate(page, setInput("field-name", "Example code"));
+  await evaluate(page, setInput("field-secret", "JBSWY3DPEHPK3PXP"));
+  await click(page, "item-save");
+  await waitFor(page, "totp-code", 10000);
+  const code = await evaluate(page, "document.querySelector('[data-testid=totp-code]').textContent");
+  if (!/^\d{6}$/.test(code)) throw new Error(`TOTP code was ${code}`);
+  await evaluate(page, setInput("search", "mail"));
+  const filtered = await evaluate(page, "document.querySelectorAll('[data-testid=item-row]').length");
+  if (filtered !== 1) throw new Error(`Search should find one item, found ${filtered}`);
+  await evaluate(page, setInput("search", ""));
+  await screenshot(page, `${shots}/03-vault.png`);
+  await click(page, "generator-open");
+  await waitFor(page, "generator-output");
+  const generated = await evaluate(page, "document.querySelector('[data-testid=generator-output]').value");
+  if (!generated || generated.length < 8) throw new Error("Generator was empty");
+  await screenshot(page, `${shots}/04-generator.png`);
+  await click(page, "generator-close");
+  await click(page, "nav-settings");
+  await waitFor(page, "export-phrase");
+  const disabled = await evaluate(page, "document.querySelector('[data-testid=export-confirm]').disabled");
+  if (!disabled) throw new Error("Plaintext export should start disabled");
+  await evaluate(page, setInput("export-phrase", "EXPORT"));
+  const enabled = await evaluate(page, "document.querySelector('[data-testid=export-confirm]').disabled");
+  if (enabled) throw new Error("Typing EXPORT should enable the plaintext download");
+  await screenshot(page, `${shots}/05-settings.png`);
+  await click(page, "lock-button");
+  await waitFor(page, "unlock-password");
+  await screenshot(page, `${shots}/06-unlock.png`);
+  await evaluate(page, setInput("unlock-password", "wrong-password-value"));
+  await click(page, "unlock-submit");
+  let message = "";
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    message = await evaluate(page, "document.querySelector('[data-testid=form-error]')?.textContent || ''");
+    if (/wrong master password/i.test(message)) break;
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  if (!/wrong master password/i.test(message)) throw new Error(`Unexpected unlock error: ${message}`);
+  await evaluate(page, setInput("unlock-password", password));
+  await click(page, "unlock-submit");
+  await waitFor(page, "item-row", 30000);
+  const after = await evaluate(page, "[...document.querySelectorAll('[data-testid=item-row]')].map(node => node.dataset.name).join('|')");
+  if (!after.includes("Example Mail") || !after.includes("Example code")) throw new Error(`Items missing after unlock: ${after}`);
+  console.log("Browser smoke passed");
+  page.close();
+} catch (error) {
+  failed = true;
+  console.error(error);
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}
+if (failed) process.exit(1);

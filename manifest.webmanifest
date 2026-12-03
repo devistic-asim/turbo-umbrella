@@ -1,0 +1,14 @@
+{
+  "name": "Devistic Vault",
+  "short_name": "Vault",
+  "description": "Zero-knowledge vault for passwords and secrets. Encrypted on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1E293B",
+  "theme_color": "#1E293B",
+  "icons": [
+    { "src": "icons/icon192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
