@@ -50,7 +50,7 @@
 
     <section class="panel" aria-labelledby="privacy-heading">
       <h2 id="privacy-heading">Privacy and cookies</h2>
-      <p>The CV text is parsed in this browser and stored only in localStorage. It is not uploaded to Devistic or included in requests to job sources. PDF and DOCX parsing downloads pdf.js and mammoth from a public CDN; the file itself stays on your device. This site sets no tracking cookies and loads no analytics. Theme, filters, and the CV text are the only things saved here.</p>
+      <p>The CV text is parsed in this browser and stored only in localStorage. It is not uploaded to Devistic or included in requests to job sources. Pakistan Sync sends only the skill keywords it found, never the CV text. PDF and DOCX parsing downloads pdf.js and mammoth from a public CDN; the file itself stays on your device. This site sets no tracking cookies and loads no analytics. Theme, filters, and the CV text are the only things saved here.</p>
       <button type="button" id="clear-data">Clear data</button>
       <p id="clear-status" class="status-line" role="status"></p>
     </section>
@@ -89,6 +89,22 @@
             <option value="all">All sources</option>
           </select>
         </div>
+        <div class="sync-row">
+          <div>
+            <label for="country">Country</label>
+            <select id="country" name="country">
+              <option value="all">All countries</option>
+              <option value="Pakistan">Pakistan</option>
+            </select>
+          </div>
+          <button type="button" id="sync">Sync</button>
+        </div>
+        <details class="pk-settings">
+          <summary>Pakistan sync settings</summary>
+          <label for="pk-endpoint">Optional Cloudflare Worker URL</label>
+          <input id="pk-endpoint" name="pk-endpoint" type="url" autocomplete="off" placeholder="https://your-name.workers.dev/pk-gov">
+          <p class="status-line">Sync tries <code>http://127.0.0.1:8787/pk-gov</code> first, then this URL, then the saved <code>data/pk-gov.json</code> snapshot.</p>
+        </details>
         <fieldset>
           <legend>Work mode</legend>
           <div class="mode-row">
@@ -104,6 +120,8 @@
         <button type="button" id="tab-private" role="tab" aria-controls="job-panel" aria-selected="true" tabindex="0">Private <span id="count-private" class="count">0</span></button>
       </div>
       <div id="job-panel" role="tabpanel" aria-labelledby="tab-private" tabindex="0">
+        <p id="sync-label" class="sync-label" role="status"></p>
+        <div id="pk-sources" class="pk-sources" hidden></div>
         <p id="result-summary" role="status">Loading job sources…</p>
         <p class="score-help">Match points come only from skills found in your CV: 5 when the skill is in the job title, 2 when it is only in the tags. Jobs are not invented to fill a gap.</p>
         <div id="results" class="results"></div>

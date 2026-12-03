@@ -227,6 +227,26 @@ fieldset {
   padding: 0.7rem 0.8rem 0.85rem;
 }
 
+.sync-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; }
+.sync-row > div { flex: 1 1 12rem; }
+#sync {
+  min-height: 44px;
+  background: var(--green);
+  color: var(--navy);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 1.15rem;
+  font-weight: 700;
+}
+#sync:disabled { opacity: 0.6; }
+.pk-settings { margin: 0; }
+.pk-settings summary { cursor: pointer; font-weight: 700; }
+.sync-label { font-weight: 700; }
+.pk-sources { display: grid; gap: 0.45rem; margin: 0.4rem 0 0.8rem; }
+.pk-source { border: 1px solid var(--line); border-left: 6px solid var(--slate); border-radius: 10px; padding: 0.45rem 0.7rem; }
+.pk-source.ok { border-left-color: var(--green); }
+.pk-source.bad { border-left-color: var(--yellow); }
+.pk-source p { margin: 0.15rem 0; }
 .mode-row { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; }
 
 .mode-row label {

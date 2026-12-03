@@ -1,0 +1,178 @@
+{
+  "syncedAt": "2026-12-03T12:52:58.397Z",
+  "mode": "snapshot",
+  "country": "Pakistan",
+  "keywords": "",
+  "jobCount": 3,
+  "sources": [
+    {
+      "id": "jobs-gov-pk",
+      "name": "jobs.gov.pk",
+      "href": "https://jobs.gov.pk/JobSeeker/JobSeekerJobs",
+      "status": "ok",
+      "reason": "No CV keywords were available, so the public live list was used.",
+      "parserHealth": "ok",
+      "fetched": 18,
+      "kept": 2
+    },
+    {
+      "id": "kppsc",
+      "name": "KPPSC",
+      "href": "https://www.kppsc.gov.pk/advertisement",
+      "status": "ok",
+      "reason": "No usable robots.txt was published.",
+      "parserHealth": "ok",
+      "fetched": 10,
+      "kept": 1
+    },
+    {
+      "id": "spsc",
+      "name": "SPSC",
+      "href": "https://spsc.gov.pk/",
+      "status": "empty",
+      "reason": "The page was read (7 items) but none are open under the date rules. robots.txt allows this path.",
+      "parserHealth": "ok",
+      "fetched": 7,
+      "kept": 0
+    },
+    {
+      "id": "bpsc",
+      "name": "BPSC",
+      "href": "https://bpsc.gob.pk/BPSC/pages?jobs",
+      "status": "empty",
+      "reason": "The page was read (18 items) but none are open under the date rules. No usable robots.txt was published.",
+      "parserHealth": "ok",
+      "fetched": 18,
+      "kept": 0
+    },
+    {
+      "id": "etea",
+      "name": "ETEA",
+      "href": "https://www.etea.edu.pk/",
+      "status": "not_available",
+      "reason": "Found 6 advertisement titles in the page, but the closing dates are only inside images, so none are listed.",
+      "parserHealth": "degraded",
+      "fetched": 6,
+      "kept": 0
+    },
+    {
+      "id": "nts",
+      "name": "NTS",
+      "href": "https://www.nts.org.pk/new/",
+      "status": "not_available",
+      "reason": "The public NTS page lists tests and products, not dated government vacancies.",
+      "parserHealth": "ok",
+      "fetched": 0,
+      "kept": 0
+    },
+    {
+      "id": "pts",
+      "name": "PTS",
+      "href": "https://www.pts.org.pk/",
+      "status": "not_available",
+      "reason": "The public PTS page has no machine-readable vacancy list.",
+      "parserHealth": "degraded",
+      "fetched": 0,
+      "kept": 0
+    },
+    {
+      "id": "fpsc",
+      "name": "FPSC",
+      "href": "https://fpsc.gov.pk/",
+      "status": "not_available",
+      "reason": "HTTPS certificate could not be verified, so the site was not fetched. unable to verify the first certificate",
+      "parserHealth": "failed",
+      "fetched": 0,
+      "kept": 0
+    },
+    {
+      "id": "ppsc",
+      "name": "PPSC",
+      "href": "https://www.ppsc.gop.pk/",
+      "status": "error",
+      "reason": "The request timed out.",
+      "parserHealth": "failed",
+      "fetched": 0,
+      "kept": 0
+    },
+    {
+      "id": "rozee",
+      "name": "Rozee.pk",
+      "href": "https://www.rozee.pk/government-jobs",
+      "status": "blocked",
+      "reason": "The site returned a bot challenge. It was not bypassed.",
+      "parserHealth": "failed",
+      "fetched": 0,
+      "kept": 0
+    },
+    {
+      "id": "mustakbil",
+      "name": "Mustakbil",
+      "href": "https://www.mustakbil.com/",
+      "status": "not_available",
+      "reason": "No public government-jobs listing URL was found (category paths return 404 or 410).",
+      "parserHealth": "degraded",
+      "fetched": 0,
+      "kept": 0
+    },
+    {
+      "id": "njp",
+      "name": "National Job Portal",
+      "href": "https://njp.gov.pk/",
+      "status": "not_available",
+      "reason": "HTTPS certificate could not be verified, so the site was not fetched. unable to verify the first certificate",
+      "parserHealth": "failed",
+      "fetched": 0,
+      "kept": 0
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Short-Term Consultant (Admn. & Operations)",
+      "company": "National Vocational And Technical Training Commission",
+      "sector": "government",
+      "mode": "onsite",
+      "location": "Islamabad, Pakistan",
+      "postedAt": "2026-12-03",
+      "expiresAt": "2026-12-18",
+      "url": "https://jobs.gov.pk/JobSeeker/ViewJobDetails/129acf20-6a5c-49e8-ae1a-08dcc051e55e?orgId=49679fd7-ecff-4ba7-9567-7e5d9321d175&jobId=9f8efb08-7e04-49cd-607c-08df510c26b3",
+      "source": "jobs.gov.pk",
+      "tags": [],
+      "grade": null,
+      "country": "Pakistan",
+      "dateBasis": "posted"
+    },
+    {
+      "title": "Director General (BS-20)",
+      "company": "National Vocational And Technical Training Commission",
+      "sector": "government",
+      "mode": "onsite",
+      "location": "Any where in Pakistan",
+      "postedAt": "2026-12-03",
+      "expiresAt": "2026-12-18",
+      "url": "https://jobs.gov.pk/JobSeeker/ViewJobDetails/129acf20-6a5c-49e8-ae1a-08dcc051e55e?orgId=49679fd7-ecff-4ba7-9567-7e5d9321d175&jobId=e7792289-c255-48a3-607d-08df510c26b3",
+      "source": "jobs.gov.pk",
+      "tags": [
+        "BPS-20"
+      ],
+      "grade": "BPS-20",
+      "country": "Pakistan",
+      "dateBasis": "posted"
+    },
+    {
+      "title": "ADVERTISEMENT NO. 10/2026 [Last Date & Time: 17-12-2026 at 05:00 PM]",
+      "company": "Khyber Pakhtunkhwa Public Service Commission",
+      "sector": "government",
+      "mode": "onsite",
+      "location": "Khyber Pakhtunkhwa, Pakistan",
+      "postedAt": null,
+      "expiresAt": "2026-12-17",
+      "url": "https://www.kppsc.gov.pk/public/assets/adarchive/files/Advertisement_No_10_2026.pdf",
+      "source": "KPPSC",
+      "tags": [],
+      "grade": null,
+      "country": "Pakistan",
+      "dateBasis": "closing"
+    }
+  ]
+}

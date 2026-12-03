@@ -30,9 +30,38 @@ The Sources panel lists what responded, when it was updated, and which governmen
 
 Match points use skills found in the CV text: 5 if the skill is in the title, 2 if it is only in the tags. The best score is listed first.
 
+## Pakistan government Sync
+
+A static page cannot crawl `fpsc.gov.pk` and the other commission sites from the browser (they do not send CORS headers). Sync tries three layers, in order, and the Government tab says which one was used:
+
+1. **Local crawler.** On your computer, from this folder:
+
+   ```bat
+   node crawler/pk-gov-crawler.mjs
+   ```
+
+   That needs Node 18 or newer and no extra packages. It listens on `http://127.0.0.1:8787/pk-gov` and adds CORS, so this page (including the GitHub Pages URL) can call it. Select **Pakistan**, then **Sync**. The label reads `Live synced at <time> via local crawler`.
+
+2. **Optional Cloudflare Worker.** Deploy `crawler/worker.js` (it imports `crawler/pk-gov-lib.mjs`):
+
+   ```bat
+   cd crawler
+   npx wrangler deploy
+   ```
+
+   Paste the resulting `https://<name>.workers.dev/pk-gov` into **Pakistan sync settings**. That URL is stored only in this browser. Sync uses it when the local crawler is not running.
+
+3. **Snapshot.** If both are unreachable, Sync reads `data/pk-gov.json` and labels it **Snapshot, not live**. The same crawler script writes that file from GitHub Actions (`node crawler/pk-gov-crawler.mjs --snapshot`).
+
+The CV stays in the browser. Sync sends at most eight skill words as `keywords`, never the CV text. There is no public CORS proxy.
+
+A listing is kept when its posted date is in the current month and its closing date is today or later. If a source has no posted date but a closing date that is still open, it is included. Expired notices are dropped. Each source row is `ok`, `0 results`, `blocked`, `not available`, or `error`, with the reason and a parser-health flag (`ok`, `degraded`, or `failed`).
+
+The crawler uses a descriptive User-Agent, waits a short random gap between requests, times out, and caches a response for about three minutes. It does not try to pass logins, captchas, or certificate errors. FPSC, PPSC, Rozee, NTS, PTS, ETEA, Mustakbil, and the National Job Portal were not usable as machine-readable open listings when this was last checked; the live status row is the current answer, not a filled-in sample.
+
 ## Privacy
 
-The CV is parsed in the browser. Paste text, or upload a PDF, DOCX, or TXT file. pdf.js and mammoth are loaded from a CDN to read PDF and DOCX files; the file is not sent to that CDN or to any job API. The extracted text is stored in `localStorage` only. Filters and the light, dark, or system theme are stored the same way. There are no tracking cookies and no analytics. **Clear data** removes the CV and the filters. The theme choice stays.
+The CV is parsed in the browser. Paste text, or upload a PDF, DOCX, or TXT file. pdf.js and mammoth are loaded from a CDN to read PDF and DOCX files; the file is not sent to that CDN or to any job API. Pakistan Sync sends only the extracted skill keywords. The extracted text is stored in `localStorage` only. Filters and the light, dark, or system theme are stored the same way. There are no tracking cookies and no analytics. **Clear data** removes the CV and the filters. The theme choice stays.
 
 ## Scheduled refresh
 

@@ -387,8 +387,15 @@
   }
 
   function isActive(job, now) {
-    var posted = calendarParts(job && job.postedAt);
-    if (!posted || !now) return false;
+    if (!job || !now) return false;
+    if (job.dateBasis === "closing") {
+      var closing = calendarParts(job.expiresAt);
+      if (!closing) return false;
+      var todayOnly = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+      return cmpDay(closing, todayOnly) >= 0;
+    }
+    var posted = calendarParts(job.postedAt);
+    if (!posted) return false;
     if (posted.y !== now.getFullYear() || posted.m !== now.getMonth() + 1) return false;
     if (job.expiresAt) {
       var exp = calendarParts(job.expiresAt);

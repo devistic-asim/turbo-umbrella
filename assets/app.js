@@ -5,6 +5,7 @@
   var CV_KEY = "devistic-cv";
   var FILTER_KEY = "devistic-filters";
   var THEME_KEY = "devistic-theme";
+  var PK_ENDPOINT_KEY = "devistic-pk-endpoint";
   var state = {
     jobs: [],
     live: {},
@@ -12,7 +13,8 @@
     snapshotError: "",
     liveDone: false,
     cv: "",
-    filters: loadFilters()
+    filters: loadFilters(),
+    pk: { jobs: [], sources: [], syncedAt: "", layer: "", keywords: "" }
   };
 
   var cvInput = document.getElementById("cv-text");
@@ -35,7 +37,7 @@
   var cvTimer = 0;
 
   function loadFilters() {
-    var filters = { q: "", location: "", source: "all", modes: ["onsite", "remote", "hybrid"], sector: "private" };
+    var filters = { q: "", location: "", source: "all", modes: ["onsite", "remote", "hybrid"], sector: "private", country: "all" };
     try {
       var saved = JSON.parse(localStorage.getItem(FILTER_KEY) || "null");
       if (!saved || typeof saved !== "object") return filters;
@@ -43,6 +45,7 @@
       filters.location = String(saved.location || "");
       filters.source = String(saved.source || "all");
       if (saved.sector === "government" || saved.sector === "private") filters.sector = saved.sector;
+      if (saved.country === "Pakistan" || saved.country === "all") filters.country = saved.country;
       if (Array.isArray(saved.modes) && saved.modes.length) {
         filters.modes = saved.modes.filter(function (mode) {
           return mode === "onsite" || mode === "remote" || mode === "hybrid";
@@ -98,6 +101,7 @@
     state.filters.q = qInput.value;
     state.filters.location = locationInput.value;
     state.filters.source = sourceSelect.value || "all";
+    state.filters.country = document.getElementById("country").value || "all";
     state.filters.modes = modeInputs.filter(function (input) { return input.checked; }).map(function (input) { return input.value; });
     saveFilters();
     render();
@@ -292,11 +296,62 @@
     if (sourceSelect.value !== current) sourceSelect.value = "all";
   }
 
+  function pakistanText(job) {
+    return ((job.location || "") + " " + (job.company || "") + " " + (job.title || "")).toLowerCase();
+  }
+
+  function poolFor(sector) {
+    if (state.filters.country === "Pakistan" && sector === "government") return state.pk.jobs || [];
+    if (state.filters.country === "Pakistan") {
+      return state.jobs.filter(function (job) { return pakistanText(job).indexOf("pakistan") !== -1; });
+    }
+    return state.jobs;
+  }
+
+  function renderPkSources() {
+    var box = document.getElementById("pk-sources");
+    var label = document.getElementById("sync-label");
+    if (state.pkSyncing) {
+      label.textContent = "Syncing Pakistani government sites…";
+      return;
+    }
+    if (state.filters.country !== "Pakistan") {
+      box.hidden = true;
+      box.replaceChildren();
+      label.textContent = "";
+      return;
+    }
+    if (!state.pk.layer) {
+      label.textContent = "Pakistan is selected. Click Sync to search public government sites. Only skill keywords are sent, not your CV.";
+      box.hidden = true;
+      return;
+    }
+    var when = state.pk.syncedAt ? new Date(state.pk.syncedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "unknown time";
+    label.textContent = state.pk.layer === "snapshot"
+      ? "Snapshot, not live. Saved " + when + "."
+      : "Live synced at " + when + " via " + state.pk.layer + (state.pk.cached ? " (cached for a few minutes)." : ".");
+    box.hidden = false;
+    box.replaceChildren();
+    (state.pk.sources || []).forEach(function (source) {
+      var card = el("article", "pk-source " + (source.status === "ok" ? "ok" : "bad"));
+      var title = el("p");
+      var strong = document.createElement("strong");
+      strong.textContent = source.name;
+      title.appendChild(strong);
+      var word = source.status === "empty" ? "0 results" : source.status === "not_available" ? "not available" : source.status;
+      title.appendChild(document.createTextNode(" · " + word + " · parser " + (source.parserHealth || "unknown")));
+      card.appendChild(title);
+      card.appendChild(el("p", "", (source.fetched || 0) + " read · " + (source.kept || 0) + " kept. " + (source.reason || "")));
+      box.appendChild(card);
+    });
+  }
+
   function renderJobs() {
     var now = new Date();
     var filters = state.filters;
+    renderPkSources();
     ["onsite", "remote", "hybrid"].forEach(function (mode) {
-      var count = lib.applyFilters(state.jobs, {
+      var count = lib.applyFilters(poolFor(filters.sector), {
         sector: filters.sector,
         modes: [mode],
         source: filters.source,
@@ -306,7 +361,7 @@
       document.getElementById("count-" + mode).textContent = String(count);
     });
     ["government", "private"].forEach(function (sector) {
-      var count = lib.applyFilters(state.jobs, {
+      var count = lib.applyFilters(poolFor(sector), {
         sector: sector,
         modes: filters.modes.length ? filters.modes : ["__none__"],
         source: filters.source,
@@ -316,7 +371,7 @@
       document.getElementById("count-" + sector).textContent = String(count);
     });
 
-    var pool = lib.applyFilters(state.jobs, {
+    var pool = lib.applyFilters(poolFor(filters.sector), {
       sector: filters.sector,
       modes: filters.modes.length ? filters.modes : ["__none__"],
       source: "all",
@@ -327,7 +382,7 @@
     pool.forEach(function (job) { sourceCounts[job.source] = (sourceCounts[job.source] || 0) + 1; });
     fillSourceOptions(sourceCounts);
 
-    var visible = lib.applyFilters(state.jobs, filters, now);
+    var visible = lib.applyFilters(poolFor(filters.sector), filters, now);
     var ranked = lib.rankJobs(visible, state.cv);
     var shown = ranked.jobs.slice(0, 400);
     var sectorName = filters.sector === "government" ? "government" : "private";
@@ -340,9 +395,13 @@
     results.replaceChildren();
     if (!shown.length) {
       var empty = el("p", "empty");
-      empty.textContent = filters.sector === "government"
-        ? "No government software role from the connected sources matches these filters for " + lib.monthLabel(now) + ". Sources that are not connected are listed below and are left empty on purpose."
-        : "No private software role matches these filters for " + lib.monthLabel(now) + ".";
+      empty.textContent = filters.country === "Pakistan" && filters.sector === "government"
+        ? (state.pk.layer
+          ? "No Pakistani government listing matches these filters."
+          : "Click Sync to search Pakistani government sites. Nothing is shown here until that search runs.")
+        : filters.sector === "government"
+          ? "No government software role from the connected sources matches these filters for " + lib.monthLabel(now) + ". Sources that are not connected are listed below and are left empty on purpose."
+          : "No private software role matches these filters for " + lib.monthLabel(now) + ".";
       results.appendChild(empty);
       return;
     }
@@ -361,14 +420,18 @@
       card.appendChild(top);
 
       var meta = el("p", "job-meta");
-      meta.appendChild(document.createTextNode(job.company + " · " + job.location + " · "));
+      var place = String(job.location || "").replace(/Pakistan,\s*Pakistan\b/gi, "Pakistan");
+      meta.appendChild(document.createTextNode(job.company + " · " + place + " · "));
       var mode = el("span", "mode mode-" + job.mode, job.mode === "onsite" ? "Onsite" : job.mode === "remote" ? "Remote" : "Hybrid");
       meta.appendChild(mode);
       meta.appendChild(document.createTextNode(" · " + job.source));
       card.appendChild(meta);
 
       var dates = el("p", "dates");
-      dates.textContent = "Posted " + lib.formatDay(job.postedAt) + (job.expiresAt ? " · Open through " + lib.formatDay(job.expiresAt) : " · No deadline listed");
+      dates.textContent = job.dateBasis === "closing"
+        ? "No posted date listed · Open through " + lib.formatDay(job.expiresAt)
+        : "Posted " + lib.formatDay(job.postedAt) + (job.expiresAt ? " · Open through " + lib.formatDay(job.expiresAt) : " · No deadline listed");
+      if (job.grade) dates.textContent += " · " + job.grade;
       card.appendChild(dates);
 
       var tags = el("ul", "tags");
@@ -428,6 +491,8 @@
 
     qInput.value = state.filters.q;
     locationInput.value = state.filters.location;
+    document.getElementById("country").value = state.filters.country || "all";
+    try { document.getElementById("pk-endpoint").value = localStorage.getItem(PK_ENDPOINT_KEY) || ""; } catch (err) { /* ignore */ }
     modeInputs.forEach(function (input) { input.checked = state.filters.modes.indexOf(input.value) !== -1; });
     setSector(state.filters.sector);
 
@@ -436,6 +501,15 @@
     sourceSelect.addEventListener("change", readControls);
     modeInputs.forEach(function (input) { input.addEventListener("change", readControls); });
     document.getElementById("filters").addEventListener("submit", function (event) { event.preventDefault(); readControls(); });
+    document.getElementById("country").addEventListener("change", function () {
+      readControls();
+      if (state.filters.country === "Pakistan") setSector("government");
+      else render();
+    });
+    document.getElementById("pk-endpoint").addEventListener("change", function () {
+      try { localStorage.setItem(PK_ENDPOINT_KEY, document.getElementById("pk-endpoint").value.trim()); } catch (err) { /* ignore */ }
+    });
+    document.getElementById("sync").addEventListener("click", function () { syncPakistan(); });
 
     [tabGovernment, tabPrivate].forEach(function (tab, index, tabs) {
       tab.addEventListener("click", function () {
@@ -482,7 +556,11 @@
         localStorage.removeItem(FILTER_KEY);
       } catch (err) { /* ignore */ }
       state.cv = "";
-      state.filters = { q: "", location: "", source: "all", modes: ["onsite", "remote", "hybrid"], sector: "private" };
+      state.filters = { q: "", location: "", source: "all", modes: ["onsite", "remote", "hybrid"], sector: "private", country: "all" };
+      state.pk = { jobs: [], sources: [], syncedAt: "", layer: "", keywords: "" };
+      document.getElementById("country").value = "all";
+      document.getElementById("pk-endpoint").value = "";
+      try { localStorage.removeItem(PK_ENDPOINT_KEY); } catch (err) { /* ignore */ }
       cvInput.value = "";
       qInput.value = "";
       locationInput.value = "";
@@ -492,6 +570,75 @@
       clearStatus.textContent = "CV text and filters were removed from this browser. The theme choice was kept.";
       setSector("private");
     });
+  }
+
+  function pkKeywords() {
+    var typed = document.getElementById("cv-text").value || "";
+    if (typed !== state.cv) saveCv(typed, "");
+    return lib.findSkills(typed || state.cv).slice(0, 8).join(",");
+  }
+
+  async function fetchPk(url) {
+    var response = await fetch(url, { cache: "no-store", headers: { Accept: "application/json" }, signal: AbortSignal.timeout(90000) });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    var data = await response.json();
+    if (!data || !Array.isArray(data.jobs) || !Array.isArray(data.sources)) throw new Error("Unexpected crawler response");
+    return data;
+  }
+
+  async function syncPakistan() {
+    var button = document.getElementById("sync");
+    document.getElementById("country").value = "Pakistan";
+    state.filters.country = "Pakistan";
+    saveFilters();
+    state.pkSyncing = true;
+    button.disabled = true;
+    setSector("government");
+    var keywords = pkKeywords();
+    var query = keywords ? "keywords=" + encodeURIComponent(keywords) : "";
+    var endpoint = "";
+    try { endpoint = (localStorage.getItem(PK_ENDPOINT_KEY) || "").trim(); } catch (err) { endpoint = ""; }
+    function withQuery(url) {
+      if (!query) return url;
+      return url + (url.indexOf("?") === -1 ? "?" : "&") + query;
+    }
+    var attempts = [
+      { layer: "local crawler", url: withQuery("http://127.0.0.1:8787/pk-gov") },
+      { layer: "configured endpoint", url: endpoint ? withQuery(endpoint.replace(/\/$/, "")) : "" },
+      { layer: "snapshot", url: "data/pk-gov.json" }
+    ];
+    var used = null;
+    var lastError = "";
+    for (var i = 0; i < attempts.length; i += 1) {
+      if (!attempts[i].url) continue;
+      try {
+        used = { layer: attempts[i].layer, data: await fetchPk(attempts[i].url) };
+        if (attempts[i].layer !== "snapshot") break;
+        if (!used.data.mode) used.data.mode = "snapshot";
+        break;
+      } catch (err) {
+        lastError = err && err.message ? err.message : "failed";
+        used = null;
+      }
+    }
+    if (!used) {
+      state.pk = { jobs: [], sources: [{ id: "sync", name: "Pakistan sync", status: "error", parserHealth: "failed", fetched: 0, kept: 0, reason: lastError }], syncedAt: new Date().toISOString(), layer: "error", keywords: keywords };
+    } else {
+      var jobs = (used.data.jobs || []).map(function (job) {
+        return Object.assign({}, job, { sector: "government", country: "Pakistan" });
+      }).filter(function (job) { return lib.isActive(job, new Date()); });
+      state.pk = {
+        jobs: jobs,
+        sources: used.data.sources || [],
+        syncedAt: used.data.syncedAt || new Date().toISOString(),
+        layer: used.data.mode === "snapshot" || used.layer === "snapshot" ? "snapshot" : used.layer,
+        cached: !!used.data.cached,
+        keywords: used.data.keywords || keywords
+      };
+    }
+    state.pkSyncing = false;
+    button.disabled = false;
+    render();
   }
 
   async function load() {
