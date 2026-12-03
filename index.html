@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devistic Expenses</title>
+  <meta name="description" content="Track income and expenses on this device. No account, no tracking, no build step.">
+  <meta name="theme-color" content="#1E293B">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#quick-add">Skip to quick add</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#quick-add">
+        <img src="assets/icon.svg" width="36" height="36" alt="">
+        <span data-i18n="appTitle">Devistic Expenses</span>
+      </a>
+      <div class="header-tools">
+        <button type="button" class="header-undo" id="undo-btn" disabled data-i18n="undo">Undo</button>
+        <div class="pills" id="lang-switch" role="group" data-i18n-label="language" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="ur" aria-pressed="false">Roman</button>
+        </div>
+        <div class="pills" id="theme-switch" role="group" data-i18n-label="theme" aria-label="Color theme">
+          <button type="button" data-choice="light" data-i18n="light">Light</button>
+          <button type="button" data-choice="dark" data-i18n="dark">Dark</button>
+          <button type="button" data-choice="system" data-i18n="system">System</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <noscript>
+      <p class="panel">Devistic Expenses needs JavaScript. The ledger still stays on this device: there is no account and no analytics.</p>
+    </noscript>
+
+    <section class="panel quick" id="quick-add" aria-labelledby="quick-heading">
+      <div class="section-head">
+        <h1 id="quick-heading" data-i18n="quickTitle">Add in a few seconds</h1>
+        <p class="muted" data-i18n="quickHint">Type the amount and press Enter. Category, date, and payment stay on your last choice.</p>
+      </div>
+      <form id="quick-form">
+        <div class="pills kind-pills" role="group" data-i18n-label="kind" aria-label="Income or expense">
+          <button type="button" id="kind-expense" data-kind="expense" aria-pressed="true" data-i18n="expense">Expense</button>
+          <button type="button" id="kind-income" data-kind="income" aria-pressed="false" data-i18n="income">Income</button>
+        </div>
+        <div class="quick-grid">
+          <div>
+            <label for="qa-amount" data-i18n="amount">Amount</label>
+            <input id="qa-amount" name="amount" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" required data-i18n-placeholder="amountPh" placeholder="1500">
+          </div>
+          <div>
+            <label for="qa-currency" data-i18n="currency">Currency</label>
+            <select id="qa-currency" name="currency"></select>
+          </div>
+          <div>
+            <label for="qa-category" data-i18n="category">Category</label>
+            <select id="qa-category" name="category" required></select>
+          </div>
+          <div class="span-2">
+            <label for="qa-note" data-i18n="note">Note</label>
+            <input id="qa-note" name="note" maxlength="280" autocomplete="off" data-i18n-placeholder="notePh" placeholder="Optional">
+          </div>
+          <div>
+            <label for="qa-date" data-i18n="date">Date</label>
+            <input id="qa-date" name="date" type="date" required>
+          </div>
+          <div>
+            <label for="qa-method" data-i18n="payment">Payment</label>
+            <select id="qa-method" name="method"></select>
+          </div>
+          <div class="quick-submit">
+            <button type="submit" class="btn" id="qa-submit" data-i18n="addExpense">Add expense</button>
+          </div>
+        </div>
+        <div class="receipt-row">
+          <label class="file-btn" for="qa-receipt">
+            <span data-i18n="receipt">Receipt photo</span>
+            <input id="qa-receipt" type="file" accept="image/*">
+          </label>
+          <span id="qa-receipt-name" class="muted"></span>
+        </div>
+        <p id="qa-status" class="status-line" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="period-label">
+      <div class="period-bar">
+        <div class="pills" id="period-switch" role="group" data-i18n-label="period" aria-label="Period">
+          <button type="button" data-period="day" data-i18n="day">Day</button>
+          <button type="button" data-period="week" data-i18n="week">Week</button>
+          <button type="button" data-period="month" data-i18n="month" aria-pressed="true">Month</button>
+          <button type="button" data-period="year" data-i18n="year">Year</button>
+        </div>
+        <div class="period-nav">
+          <button type="button" class="btn ghost" id="period-prev" data-i18n-label="prev" aria-label="Previous">←</button>
+          <h2 id="period-label">Month</h2>
+          <button type="button" class="btn ghost" id="period-next" data-i18n-label="next" aria-label="Next">→</button>
+        </div>
+      </div>
+      <div class="stats">
+        <article class="stat income">
+          <p class="stat-label" data-i18n="income">Income</p>
+          <p class="stat-value" id="sum-income">—</p>
+        </article>
+        <article class="stat expense">
+          <p class="stat-label" data-i18n="expense">Expense</p>
+          <p class="stat-value" id="sum-expense">—</p>
+        </article>
+        <article class="stat">
+          <p class="stat-label" data-i18n="net">Left</p>
+          <p class="stat-value" id="sum-net">—</p>
+        </article>
+        <article class="stat">
+          <p class="stat-label" data-i18n="budget">Budget</p>
+          <p class="stat-value" id="sum-budget">—</p>
+        </article>
+      </div>
+      <p id="sum-note" class="muted"></p>
+      <div class="charts">
+        <figure class="chart-card">
+          <figcaption data-i18n="breakdown">Category breakdown</figcaption>
+          <div id="chart-cats"></div>
+        </figure>
+        <figure class="chart-card">
+          <figcaption data-i18n="trend">Trend</figcaption>
+          <div id="chart-trend"></div>
+        </figure>
+        <figure class="chart-card">
+          <figcaption data-i18n="budgetChart">Budget vs actual</figcaption>
+          <div id="chart-budget"></div>
+        </figure>
+      </div>
+    </section>
+
+    <p id="budget-banner" class="banner" hidden></p>
+
+    <section class="panel" aria-labelledby="list-heading">
+      <div class="section-head">
+        <h2 id="list-heading" data-i18n="entries">Entries</h2>
+        <p id="list-count" class="muted"></p>
+      </div>
+      <form id="filter-form" class="filters" role="search">
+        <div class="span-2">
+          <label for="q" data-i18n="search">Search</label>
+          <input id="q" type="search" autocomplete="off" data-i18n-placeholder="searchPh" placeholder="Note, category, or amount">
+        </div>
+        <div>
+          <label for="filter-kind" data-i18n="kind">Kind</label>
+          <select id="filter-kind"></select>
+        </div>
+        <div>
+          <label for="filter-category" data-i18n="category">Category</label>
+          <select id="filter-category"></select>
+        </div>
+        <div>
+          <label for="filter-method" data-i18n="payment">Payment</label>
+          <select id="filter-method"></select>
+        </div>
+        <label class="check">
+          <input id="filter-all" type="checkbox">
+          <span data-i18n="allDates">All dates</span>
+        </label>
+      </form>
+      <ul id="tx-list" class="tx-list"></ul>
+    </section>
+
+    <section class="manage" aria-label="Manage">
+      <details class="panel" id="panel-categories">
+        <summary data-i18n="categories">Categories</summary>
+        <form id="category-form" class="stack-form">
+          <div class="form-grid">
+            <div>
+              <label for="cat-name" data-i18n="name">Name</label>
+              <input id="cat-name" maxlength="40" required>
+            </div>
+            <div>
+              <label for="cat-kind" data-i18n="kind">Kind</label>
+              <select id="cat-kind"></select>
+            </div>
+            <div>
+              <label for="cat-icon" data-i18n="icon">Icon</label>
+              <select id="cat-icon"></select>
+            </div>
+            <div>
+              <label for="cat-color" data-i18n="color">Color</label>
+              <input id="cat-color" type="color" value="#20B683">
+            </div>
+          </div>
+          <button type="submit" class="btn" data-i18n="addCategory">Add category</button>
+        </form>
+        <ul id="category-list" class="plain-list"></ul>
+      </details>
+
+      <details class="panel" id="panel-rules">
+        <summary data-i18n="recurring">Recurring</summary>
+        <p class="muted" data-i18n="recurringHint">Rent and subscriptions are added automatically through today. Editing a rule does not rewrite rows already created. Deleting one generated row skips that date.</p>
+        <form id="rule-form" class="stack-form">
+          <div class="form-grid">
+            <div>
+              <label for="rule-amount" data-i18n="amount">Amount</label>
+              <input id="rule-amount" inputmode="decimal" autocomplete="off" required>
+            </div>
+            <div>
+              <label for="rule-currency" data-i18n="currency">Currency</label>
+              <select id="rule-currency"></select>
+            </div>
+            <div>
+              <label for="rule-kind" data-i18n="kind">Kind</label>
+              <select id="rule-kind"></select>
+            </div>
+            <div>
+              <label for="rule-category" data-i18n="category">Category</label>
+              <select id="rule-category" required></select>
+            </div>
+            <div>
+              <label for="rule-every" data-i18n="every">Every</label>
+              <input id="rule-every" type="number" min="1" max="365" value="1" required>
+            </div>
+            <div>
+              <label for="rule-frequency" data-i18n="frequency">Frequency</label>
+              <select id="rule-frequency"></select>
+            </div>
+            <div>
+              <label for="rule-start" data-i18n="start">Start</label>
+              <input id="rule-start" type="date" required>
+            </div>
+            <div>
+              <label for="rule-end" data-i18n="end">End</label>
+              <input id="rule-end" type="date">
+            </div>
+            <div>
+              <label for="rule-method" data-i18n="payment">Payment</label>
+              <select id="rule-method"></select>
+            </div>
+            <div class="span-2">
+              <label for="rule-note" data-i18n="note">Note</label>
+              <input id="rule-note" maxlength="280">
+            </div>
+          </div>
+          <button type="submit" class="btn" data-i18n="addRecurring">Add recurring</button>
+        </form>
+        <ul id="rule-list" class="plain-list"></ul>
+      </details>
+
+      <details class="panel" id="panel-budgets">
+        <summary data-i18n="budgets">Budgets</summary>
+        <p class="muted" data-i18n="budgetHint">A monthly limit per category. You get a warning at 80% and a stronger one when you pass it.</p>
+        <form id="budget-form" class="stack-form">
+          <div class="form-grid">
+            <div>
+              <label for="budget-category" data-i18n="category">Category</label>
+              <select id="budget-category" required></select>
+            </div>
+            <div>
+              <label for="budget-amount" data-i18n="amount">Amount</label>
+              <input id="budget-amount" inputmode="decimal" autocomplete="off" required>
+            </div>
+          </div>
+          <label class="check">
+            <input id="budget-month-only" type="checkbox">
+            <span data-i18n="thisMonthOnly">This month only</span>
+          </label>
+          <button type="submit" class="btn" data-i18n="saveBudget">Save budget</button>
+        </form>
+        <ul id="budget-list" class="plain-list"></ul>
+      </details>
+
+      <details class="panel" id="panel-money">
+        <summary data-i18n="currencies">Currencies</summary>
+        <p class="muted" data-i18n="rateNote">Rates are samples, not live prices. Each rate is how many PKR equal 1 unit. PKR stays the pivot, so changing the display currency does not rewrite these numbers. Nothing is fetched from the network.</p>
+        <form id="money-form" class="stack-form">
+          <div class="form-grid">
+            <div>
+              <label for="default-currency" data-i18n="displayCurrency">Display currency</label>
+              <select id="default-currency"></select>
+            </div>
+            <div>
+              <label for="week-start" data-i18n="weekStarts">Week starts</label>
+              <select id="week-start">
+                <option value="1" data-i18n="monday">Monday</option>
+                <option value="0" data-i18n="sunday">Sunday</option>
+              </select>
+            </div>
+          </div>
+          <div id="rate-fields" class="rate-fields"></div>
+          <button type="submit" class="btn" data-i18n="saveRates">Save rates</button>
+        </form>
+        <form id="custom-currency-form" class="stack-form">
+          <h3 data-i18n="addCurrency">Add a currency</h3>
+          <div class="form-grid">
+            <div>
+              <label for="ccy-code" data-i18n="code">Code</label>
+              <input id="ccy-code" maxlength="3" autocapitalize="characters" placeholder="QAR" required>
+            </div>
+            <div>
+              <label for="ccy-symbol" data-i18n="symbol">Symbol</label>
+              <input id="ccy-symbol" maxlength="8" placeholder="QAR" required>
+            </div>
+            <div>
+              <label for="ccy-exp" data-i18n="decimals">Decimals</label>
+              <input id="ccy-exp" type="number" min="0" max="4" value="2" required>
+            </div>
+            <div>
+              <label for="ccy-rate" data-i18n="pkrPerUnit">PKR for 1 unit</label>
+              <input id="ccy-rate" inputmode="decimal" placeholder="75.00" required>
+            </div>
+          </div>
+          <button type="submit" class="btn ghost" data-i18n="addCurrency">Add a currency</button>
+        </form>
+      </details>
+
+      <details class="panel" id="panel-data">
+        <summary data-i18n="backup">Backup and sync</summary>
+        <p class="muted" data-i18n="backupHint">The ledger stays in this browser until you export it. A GitHub token is stored only on this device and is left out of backups unless you turn that on. Encrypting a file uses a passphrase that cannot be recovered.</p>
+        <div class="button-row">
+          <button type="button" class="btn" id="export-csv" data-i18n="downloadCsv">Download CSV</button>
+          <button type="button" class="btn" id="export-json" data-i18n="downloadJson">Download JSON</button>
+          <button type="button" class="btn ghost" id="save-file" data-i18n="saveFile">Save to a chosen file</button>
+          <button type="button" class="btn ghost" id="load-file" data-i18n="loadFile">Load a chosen file</button>
+        </div>
+        <form id="import-form" class="stack-form">
+          <div class="form-grid">
+            <div>
+              <label for="import-file" data-i18n="importFile">Import CSV or JSON</label>
+              <input id="import-file" type="file" accept=".json,.csv,application/json,text/csv">
+            </div>
+            <div>
+              <label for="import-mode" data-i18n="importMode">When ids match</label>
+              <select id="import-mode">
+                <option value="merge" data-i18n="merge">Merge, newer wins</option>
+                <option value="replace" data-i18n="replace">Replace this ledger</option>
+              </select>
+            </div>
+          </div>
+          <label class="check">
+            <input id="include-receipts" type="checkbox" checked>
+            <span data-i18n="includeReceipts">Include receipt photos in JSON and file saves</span>
+          </label>
+          <label class="check">
+            <input id="include-token" type="checkbox">
+            <span data-i18n="includeToken">Include the GitHub token in this backup</span>
+          </label>
+          <label class="check">
+            <input id="encrypt-file" type="checkbox">
+            <span data-i18n="encrypt">Encrypt with the passphrase</span>
+          </label>
+          <div>
+            <label for="passphrase" data-i18n="passphrase">Passphrase</label>
+            <input id="passphrase" type="password" autocomplete="off" minlength="8" data-i18n-placeholder="passphrasePh" placeholder="At least 8 characters">
+          </div>
+          <button type="submit" class="btn ghost" data-i18n="importNow">Import</button>
+        </form>
+        <form id="github-form" class="stack-form">
+          <h3>GitHub</h3>
+          <p class="muted" data-i18n="githubHint">Use a fine-grained token that can read and write contents of one private repository you own. Photos are left out unless you opt in, because repository files have a size limit.</p>
+          <div class="form-grid">
+            <div>
+              <label for="gh-owner" data-i18n="owner">Owner</label>
+              <input id="gh-owner" autocomplete="off" spellcheck="false">
+            </div>
+            <div>
+              <label for="gh-repo" data-i18n="repository">Repository</label>
+              <input id="gh-repo" autocomplete="off" spellcheck="false">
+            </div>
+            <div>
+              <label for="gh-branch" data-i18n="branch">Branch</label>
+              <input id="gh-branch" value="main" autocomplete="off" spellcheck="false">
+            </div>
+            <div>
+              <label for="gh-path" data-i18n="path">Path</label>
+              <input id="gh-path" value="expenses/ledger.json" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="span-2">
+              <label for="gh-token" data-i18n="token">Token</label>
+              <input id="gh-token" type="password" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <label class="check">
+            <input id="gh-receipts" type="checkbox">
+            <span data-i18n="githubReceipts">Include receipt photos in the GitHub file</span>
+          </label>
+          <div class="button-row">
+            <button type="submit" class="btn" data-i18n="push">Push to GitHub</button>
+            <button type="button" class="btn ghost" id="gh-pull" data-i18n="pull">Pull from GitHub</button>
+            <button type="button" class="btn ghost" id="gh-forget" data-i18n="forgetToken">Forget token</button>
+          </div>
+        </form>
+        <p id="data-status" class="status-line" role="status"></p>
+        <button type="button" class="btn danger" id="clear-all" data-i18n="clearAll">Clear all data on this device</button>
+      </details>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p data-i18n="footer">Stored in this browser. No account. No tracking. MIT licensed.</p>
+  </footer>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-heading">
+    <form id="edit-form">
+      <h2 id="edit-heading" data-i18n="editEntry">Edit entry</h2>
+      <div class="form-grid">
+        <div>
+          <label for="edit-kind" data-i18n="kind">Kind</label>
+          <select id="edit-kind"></select>
+        </div>
+        <div>
+          <label for="edit-amount" data-i18n="amount">Amount</label>
+          <input id="edit-amount" inputmode="decimal" autocomplete="off" required>
+        </div>
+        <div>
+          <label for="edit-currency" data-i18n="currency">Currency</label>
+          <select id="edit-currency"></select>
+        </div>
+        <div>
+          <label for="edit-category" data-i18n="category">Category</label>
+          <select id="edit-category" required></select>
+        </div>
+        <div>
+          <label for="edit-date" data-i18n="date">Date</label>
+          <input id="edit-date" type="date" required>
+        </div>
+        <div>
+          <label for="edit-method" data-i18n="payment">Payment</label>
+          <select id="edit-method"></select>
+        </div>
+        <div class="span-2">
+          <label for="edit-note" data-i18n="note">Note</label>
+          <input id="edit-note" maxlength="280">
+        </div>
+      </div>
+      <div class="receipt-row">
+        <img id="edit-receipt-preview" alt="" hidden>
+        <label class="file-btn" for="edit-receipt"><span data-i18n="replaceReceipt">Replace receipt</span><input id="edit-receipt" type="file" accept="image/*"></label>
+        <button type="button" class="btn ghost" id="edit-remove-receipt" data-i18n="removeReceipt">Remove receipt</button>
+      </div>
+      <div class="button-row">
+        <button type="submit" class="btn" data-i18n="save">Save</button>
+        <button type="button" class="btn ghost" id="edit-cancel" data-i18n="cancel">Cancel</button>
+      </div>
+      <p id="edit-status" class="status-line" role="status"></p>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden role="status">
+    <span id="toast-text"></span>
+    <button type="button" id="toast-undo" data-i18n="undo">Undo</button>
+  </div>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/db.js"></script>
+  <script src="assets/sync.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
