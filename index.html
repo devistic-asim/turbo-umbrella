@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pet Pics</title>
+  <meta name="description" content="A small private viewer for free public pictures of dogs, cats, foxes, ducks, bunnies, and capybaras. No account, no tracker, no API key.">
+  <meta name="theme-color" content="#1E293B">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pet Pics">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https://images.dog.ceo https://cdn2.thecatapi.com https://cdn2.thedogapi.com https://cataas.com https://randomfox.ca https://random.dog https://bunnies.media https://api.capy.lol https://random-d.uk; connect-src 'self' https://dog.ceo https://api.thecatapi.com https://api.thedogapi.com https://cataas.com https://randomfox.ca https://random.dog https://api.bunnies.io https://api.capy.lol">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#stage">Skip to the picture</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <svg class="paw" viewBox="0 0 64 64" aria-hidden="true">
+          <ellipse cx="16" cy="24" rx="6" ry="8" fill="#FFEB5B"/>
+          <ellipse cx="30" cy="16" rx="6" ry="8" fill="#FFEB5B"/>
+          <ellipse cx="44" cy="22" rx="6" ry="8" fill="#FFEB5B"/>
+          <ellipse cx="52" cy="34" rx="5" ry="7" fill="#3BC1E6"/>
+          <ellipse cx="30" cy="42" rx="14" ry="12" fill="#20B683"/>
+        </svg>
+        <span>Pet Pics</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" id="install" hidden>Install</button>
+        <button type="button" id="help-open" aria-label="Keyboard help">?</button>
+        <div class="theme" role="group" aria-label="Colour theme">
+          <button type="button" data-theme="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme="system" aria-pressed="true">System</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="intro">A quiet viewer for public pet pictures. No account, no tracker, no API key. <span lang="ur-Latn">Kutton, billiyon, aur doosre paltu janwaron ki photos.</span></p>
+    <noscript>Pet Pics needs JavaScript to fetch pictures. It does not load any third-party script.</noscript>
+    <div class="pets" role="group" aria-label="Which pets">
+      <button type="button" data-pet="all" aria-pressed="true">All</button>
+      <button type="button" data-pet="dog" aria-pressed="false">Dogs</button>
+      <button type="button" data-pet="cat" aria-pressed="false">Cats</button>
+      <button type="button" data-pet="fox" aria-pressed="false">Foxes</button>
+      <button type="button" data-pet="duck" aria-pressed="false">Ducks</button>
+      <button type="button" data-pet="bunny" aria-pressed="false">Bunnies</button>
+      <button type="button" data-pet="capybara" aria-pressed="false">Capybaras</button>
+    </div>
+    <div class="breed" id="breed-box" hidden>
+      <label for="breed-input">Dog breed</label>
+      <div class="breed-combo">
+        <input id="breed-input" type="search" role="combobox" aria-expanded="false" aria-controls="breed-list" aria-autocomplete="list" placeholder="Search breeds" autocomplete="off">
+        <button type="button" id="breed-clear">Any breed</button>
+      </div>
+      <ul id="breed-list" role="listbox" hidden></ul>
+    </div>
+    <section id="stage" class="stage" data-state="loading" aria-live="off">
+      <h2 id="stage-title" class="sr-only">Current picture</h2>
+      <div class="frame" id="frame">
+        <p id="empty">Fetching a pet…</p>
+        <img id="photo" alt="" hidden>
+      </div>
+      <p id="credit" class="credit"></p>
+      <p id="note" class="note" role="status"></p>
+      <div class="actions">
+        <button type="button" id="prev">Previous</button>
+        <button type="button" id="next" class="next">Next</button>
+        <button type="button" id="save" aria-pressed="false">Save</button>
+      </div>
+      <div class="actions secondary">
+        <button type="button" id="download">Download</button>
+        <button type="button" id="copy-url">Copy URL</button>
+        <button type="button" id="copy-b64">Copy base64</button>
+        <button type="button" id="share">Share</button>
+      </div>
+      <div class="tools">
+        <label>Every
+          <select id="interval">
+            <option value="3000">3 seconds</option>
+            <option value="5000" selected>5 seconds</option>
+            <option value="8000">8 seconds</option>
+            <option value="15000">15 seconds</option>
+          </select>
+        </label>
+        <button type="button" id="slideshow" aria-pressed="false">Start slideshow</button>
+        <button type="button" id="grid-toggle" aria-pressed="false">Grid</button>
+        <p id="motion-note" class="hint" hidden>Auto-play stays off until you start it, because this device asks for less motion.</p>
+      </div>
+    </section>
+    <section id="grid" class="grid-section" hidden>
+      <h2>Grid</h2>
+      <div id="grid-list" class="grid"></div>
+      <p id="grid-note" class="note" hidden></p>
+      <div id="sentinel"></div>
+    </section>
+    <section id="potd" aria-labelledby="potd-title">
+      <h2 id="potd-title">Pet of the day</h2>
+      <p class="hint">The same UTC day, week, or month picks the same picture. The first one that loads is kept on this device until that period ends.</p>
+      <div class="potd-grid">
+        <article data-period="daily"></article>
+        <article data-period="weekly"></article>
+        <article data-period="monthly"></article>
+      </div>
+    </section>
+    <section id="history" hidden>
+      <h2>Seen on this device</h2>
+      <div id="history-list" class="strip"></div>
+    </section>
+    <section id="favourites" hidden>
+      <h2>Saved on this device</h2>
+      <p class="hint">A copy is stored only when the source allows this page to read the file. Otherwise the link is kept.</p>
+      <div id="fav-list" class="strip"></div>
+    </section>
+    <details id="sources">
+      <summary>Sources and status</summary>
+      <ul id="source-list"></ul>
+    </details>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Pet Pics does not use an account, an API key, or analytics. Each picture stays on the site that published it until you save a copy here.</p>
+      <p><a href="./SOURCES.md">Source notes, limits, and credits</a></p>
+    </div>
+  </footer>
+  <p id="live" class="sr-only" aria-live="polite"></p>
+  <dialog id="help" aria-labelledby="help-title">
+    <h2 id="help-title">Keyboard</h2>
+    <ul>
+      <li>Next: Right arrow, N, or Space</li>
+      <li>Previous: Left arrow</li>
+      <li>Save: F</li>
+      <li>Grid: G</li>
+      <li>Slideshow: S</li>
+      <li>Breed search: /</li>
+      <li>This help: ?</li>
+      <li>Close: Esc</li>
+    </ul>
+    <p>Swipe the picture left for the next one, or right for the previous one.</p>
+    <button type="button" id="help-close">Close</button>
+  </dialog>
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>
