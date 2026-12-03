@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E293B">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Devistic Contacts is a private address book that stays in this browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; object-src 'none'">
+  <title>Devistic Contacts</title>
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/theme-boot.js"></script>
+</head>
+<body>
+  <a class="skip" href="#search">Skip to search</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="assets/icons/icon.svg" width="36" height="36" alt="">
+        <div>
+          <p class="brand-name">Devistic Contacts</p>
+          <p class="brand-note">On this device</p>
+        </div>
+      </div>
+      <div class="header-tools">
+        <div class="theme" role="group" aria-label="Theme">
+          <button type="button" id="theme-light" data-theme="light" aria-pressed="false">Light</button>
+          <button type="button" id="theme-dark" data-theme="dark" aria-pressed="false">Dark</button>
+          <button type="button" id="theme-system" data-theme="system" aria-pressed="false">System</button>
+        </div>
+        <button type="button" class="btn btn-ghost filters-toggle" id="filters-toggle" aria-expanded="false">Filters</button>
+        <button type="button" class="btn btn-primary" id="new-contact">New</button>
+        <details class="menu">
+          <summary>More</summary>
+          <div class="menu-panel">
+            <button type="button" id="import-open">Import</button>
+            <button type="button" id="export-open">Export</button>
+            <button type="button" id="sync-open">Sync</button>
+            <button type="button" id="print-list">Print</button>
+            <button type="button" id="load-examples">Load examples</button>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="search-row">
+      <label class="visually-hidden" for="search">Search contacts</label>
+      <input id="search" type="search" placeholder="Search name, phone, email, or tag" autocomplete="off" enterkeyhint="search">
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Filters">
+      <button type="button" class="filter" data-filter="all" id="filter-all" aria-pressed="true">All <span data-count="all">0</span></button>
+      <button type="button" class="filter" data-filter="favourites" id="filter-favourites" aria-pressed="false">Favourites <span data-count="favourites">0</span></button>
+      <button type="button" class="filter" data-filter="due" id="filter-due" aria-pressed="false">Due this week <span data-count="due">0</span></button>
+      <button type="button" class="filter" data-filter="birthdays" id="filter-birthdays" aria-pressed="false">Birthdays <span data-count="birthdays">0</span></button>
+      <button type="button" class="filter" data-filter="duplicates" id="filter-duplicates" aria-pressed="false">Duplicates <span data-count="duplicates">0</span></button>
+      <h2 class="side-label">Groups</h2>
+      <div id="tag-list"></div>
+      <div id="group-tools" hidden>
+        <label for="rename-group">Rename group</label>
+        <input id="rename-group" autocomplete="off">
+        <div class="dialog-actions">
+          <button type="button" class="btn" id="rename-group-btn">Rename</button>
+          <button type="button" class="btn" id="remove-group-btn">Remove group</button>
+        </div>
+      </div>
+      <p class="local-note">Contacts, photos, and a GitHub token stay in this browser unless you export or sync them.</p>
+    </nav>
+    <section class="list-pane" aria-label="Contacts">
+      <p id="list-count" class="list-count"></p>
+      <p id="status" role="status"></p>
+      <div id="contact-list"></div>
+      <div id="duplicate-list" hidden></div>
+    </section>
+    <section class="detail-pane" id="detail" aria-label="Contact"></section>
+  </div>
+  <section id="print-sheet" aria-hidden="true"></section>
+
+  <dialog id="import-dialog">
+    <form method="dialog">
+      <h2>Import</h2>
+      <p>vCard, Google Contacts CSV, Outlook CSV, or a JSON backup. Import adds and updates. Replace is only for JSON.</p>
+      <label for="import-file">File</label>
+      <input id="import-file" type="file" accept=".vcf,.vcard,.csv,.json,text/vcard,text/csv,application/json">
+      <label for="import-pass">Passphrase, if the JSON is encrypted</label>
+      <input id="import-pass" type="password" autocomplete="off">
+      <div class="dialog-actions">
+        <button value="cancel" class="btn">Close</button>
+        <button type="button" class="btn" id="import-replace">Replace all</button>
+        <button type="button" class="btn btn-primary" id="import-merge">Import</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="export-dialog">
+    <form method="dialog">
+      <h2>Export</h2>
+      <p>vCard 3.0, CSV, or a JSON backup. A passphrase encrypts the JSON file only.</p>
+      <label for="export-pass">Passphrase for JSON</label>
+      <input id="export-pass" type="password" autocomplete="new-password">
+      <div class="dialog-actions">
+        <button value="cancel" class="btn">Close</button>
+        <button type="button" class="btn" id="export-vcf">vCard</button>
+        <button type="button" class="btn" id="export-csv">CSV</button>
+        <button type="button" class="btn btn-primary" id="export-json">JSON</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="sync-dialog">
+    <form method="dialog" id="sync-form">
+      <h2>Sync</h2>
+      <section>
+        <h3>File</h3>
+        <p id="file-handle-name">No sync file chosen.</p>
+        <label for="file-pass">Passphrase</label>
+        <input id="file-pass" type="password" autocomplete="new-password">
+        <div class="dialog-actions">
+          <button type="button" class="btn" id="choose-sync-file">Choose sync file</button>
+          <button type="button" class="btn" id="read-sync-file">Read file</button>
+          <button type="button" class="btn btn-primary" id="write-sync-file">Write file</button>
+          <button type="button" class="btn" id="download-json">Download JSON</button>
+        </div>
+      </section>
+      <section>
+        <h3>Your GitHub repo</h3>
+        <p>Use a private repository and a token with access to that repo only. The token stays in this browser and is not encrypted. The passphrase encrypts the file contents.</p>
+        <p id="gh-token-state"></p>
+        <label for="gh-token">Token</label>
+        <input id="gh-token" type="password" autocomplete="off" spellcheck="false">
+        <div class="split">
+          <div>
+            <label for="gh-owner">Owner</label>
+            <input id="gh-owner" autocomplete="off">
+          </div>
+          <div>
+            <label for="gh-repo">Repository</label>
+            <input id="gh-repo" autocomplete="off">
+          </div>
+        </div>
+        <div class="split">
+          <div>
+            <label for="gh-branch">Branch</label>
+            <input id="gh-branch" value="main" autocomplete="off">
+          </div>
+          <div>
+            <label for="gh-path">Path</label>
+            <input id="gh-path" value="contacts/backup.json" autocomplete="off">
+          </div>
+        </div>
+        <label for="gh-pass">Passphrase</label>
+        <input id="gh-pass" type="password" autocomplete="new-password">
+        <div class="dialog-actions">
+          <button type="button" class="btn" id="gh-save">Save settings</button>
+          <button type="button" class="btn" id="gh-forget">Forget token</button>
+          <button type="button" class="btn" id="gh-pull">Pull and merge</button>
+          <button type="button" class="btn" id="gh-replace">Pull and replace</button>
+          <button type="button" class="btn btn-primary" id="gh-push">Push</button>
+        </div>
+      </section>
+      <section class="danger-zone">
+        <h3>This browser</h3>
+        <button type="button" class="btn" id="wipe-data">Delete all contacts on this device</button>
+      </section>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="merge-dialog">
+    <form method="dialog">
+      <h2>Merge contacts</h2>
+      <div id="merge-preview"></div>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="merge-confirm">Merge</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <h2>Please confirm</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn">Cancel</button>
+        <button value="ok" class="btn btn-primary" id="confirm-ok">Continue</button>
+      </div>
+    </form>
+  </dialog>
+  <noscript><p class="noscript">Devistic Contacts needs JavaScript. It still runs only on this device.</p></noscript>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
