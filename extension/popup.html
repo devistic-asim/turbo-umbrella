@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save this page</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-32.png" width="32" height="32" alt="">
+    <strong>Save this page</strong>
+  </header>
+  <form id="save-form">
+    <label for="name">Name</label>
+    <input id="name" name="name" maxlength="300" required>
+    <label for="url">URL</label>
+    <input id="url" name="url" readonly>
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4" maxlength="4000"></textarea>
+    <p id="status" role="status"></p>
+    <div class="row">
+      <button id="save" class="primary" type="submit">Save</button>
+      <button id="open-app" type="button">Open the app</button>
+    </div>
+  </form>
+  <label for="server">Local app address</label>
+  <input id="server" type="url" spellcheck="false" value="http://127.0.0.1:8787">
+  <p class="note">Permissions: active tab (this page’s title and description when you open the popup), scripting (read the meta description), storage (the address and any links waiting for the app), and http://127.0.0.1 plus http://localhost so the link can be handed to the app on this computer.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

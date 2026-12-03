@@ -1,0 +1,16 @@
+{
+  "name": "devistic-bookmarks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A bookmark list that stays in your browser, with optional sync you control.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/local-server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  }
+}

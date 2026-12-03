@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devistic Bookmarks</title>
+  <meta name="description" content="Save links with a name and a description. The list stays in this browser unless you choose to sync.">
+  <meta name="theme-color" content="#1E293B">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-F1bU/1Z4MeMikRFFuwPQaVJJWcZr9KFa6Xjx9Bl/J5c='; img-src 'self' data: https: http:; connect-src 'self' https: http:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="js/theme-boot.js"></script>
+  <style>html{background:#F5F9FC}html[data-theme=dark]{background:#0F172A}</style>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <img src="favicon.svg" width="40" height="40" alt="">
+        <span>Devistic Bookmarks</span>
+      </a>
+      <div class="theme" role="group" aria-label="Color theme">
+        <button type="button" data-choice="light">Light</button>
+        <button type="button" data-choice="dark">Dark</button>
+        <button type="button" data-choice="system">System</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>Links, with a name and a note</h1>
+    <p class="lede">Save a URL, give it a name and a description, and keep the list in this browser. Sync and the browser extension are optional.</p>
+    <form id="quick-add" class="quick">
+      <label class="visually-hidden" for="quick-url">Paste a link</label>
+      <input id="quick-url" type="text" inputmode="url" placeholder="Paste a link to add it" autocomplete="off">
+      <button class="primary" type="submit">Add</button>
+      <button id="new-bookmark" type="button">New bookmark</button>
+    </form>
+
+    <div class="layout">
+      <aside class="panel" aria-label="Filters">
+        <h2>Folders</h2>
+        <div id="folder-list" class="chip-list"></div>
+        <h2>Tags</h2>
+        <div id="tag-list" class="chip-list"></div>
+        <div class="side-actions">
+          <button type="button" id="toggle-favourites" aria-pressed="false">Favourites</button>
+          <button type="button" id="toggle-trash" aria-pressed="false">Trash</button>
+        </div>
+      </aside>
+
+      <section>
+        <div class="toolbar">
+          <label class="visually-hidden" for="q">Search bookmarks</label>
+          <input id="q" type="search" placeholder="Search bookmarks" autocomplete="off">
+          <label class="visually-hidden" for="sort">Sort</label>
+          <select id="sort">
+            <option value="updated">Updated</option>
+            <option value="created">Created</option>
+            <option value="name">Name</option>
+            <option value="url">URL</option>
+            <option value="favourite">Favourite first</option>
+          </select>
+          <button type="button" id="check-links">Check visible links</button>
+          <button type="button" data-action="open-transfer">Import / export</button>
+          <button type="button" data-action="open-sync">Sync</button>
+          <button type="button" data-action="open-shortcuts">Shortcuts</button>
+          <button type="button" data-action="open-conflicts">Kept copies (<span id="conflict-count">0</span>)</button>
+        </div>
+        <p id="status" role="status"></p>
+        <div id="bulk" class="toolbar" hidden>
+          <label class="checkline"><input id="select-all" type="checkbox"> Select visible</label>
+          <span id="bulk-count"></span>
+          <button type="button" class="danger" data-action="bulk-delete">Delete selected</button>
+          <label class="visually-hidden" for="bulk-folder">Move selected to folder</label>
+          <input id="bulk-folder" type="text" placeholder="Folder name" maxlength="80">
+          <button type="button" data-action="bulk-move">Move selected</button>
+          <button type="button" data-action="bulk-clear">Clear selection</button>
+        </div>
+        <div id="list"></div>
+        <button type="button" id="load-more" hidden>Show more</button>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Devistic Bookmarks <span id="app-version"></span> is free software under the MIT license. It stores bookmarks in this browser. Site icons and link checks contact those sites directly from this browser. Nothing is sent to Devistic.</p>
+      <p>Run it on this computer with <code>node server/local-server.mjs</code>, or host the files yourself. See the README for GitHub Pages on your own fork. Version <span id="version-inline"></span>.</p>
+    </div>
+  </footer>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <h2 id="editor-title">New bookmark</h2>
+      <label for="field-name">Name</label>
+      <input id="field-name" name="name" maxlength="300" autocomplete="off">
+      <label for="field-url">URL</label>
+      <input id="field-url" name="url" maxlength="2000" inputmode="url" autocomplete="off" required>
+      <label for="field-description">Description</label>
+      <textarea id="field-description" name="description" maxlength="4000"></textarea>
+      <label for="field-tags">Tags</label>
+      <input id="field-tags" name="tags" maxlength="400" placeholder="comma separated" autocomplete="off">
+      <label for="field-folder">Folder</label>
+      <input id="field-folder" name="folder" maxlength="80" list="folder-options" autocomplete="off">
+      <datalist id="folder-options"></datalist>
+      <label class="checkline" for="field-favourite"><input id="field-favourite" type="checkbox"> Favourite</label>
+      <p id="editor-error" role="alert"></p>
+      <div class="row">
+        <button class="primary" type="submit" id="save-bookmark">Save</button>
+        <button type="button" data-action="close-dialog">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="merge" aria-labelledby="merge-title">
+    <h2 id="merge-title">This link is already saved</h2>
+    <p id="merge-text"></p>
+    <p class="note">Merge keeps tags, notes, and the favourite flag together. The copy that is folded in stays under Kept copies.</p>
+    <div class="row">
+      <button type="button" class="primary" id="merge-into">Merge</button>
+      <button type="button" id="keep-both">Keep both</button>
+      <button type="button" id="merge-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="transfer" aria-labelledby="transfer-title">
+    <h2 id="transfer-title">Import and export</h2>
+    <label for="import-file">Import Netscape HTML, JSON, or CSV</label>
+    <input id="import-file" type="file" accept=".html,.htm,.json,.csv,text/html,application/json,text/csv">
+    <div class="row">
+      <button type="button" id="export-html">Export HTML</button>
+      <button type="button" id="export-json">Export JSON</button>
+      <button type="button" id="export-csv">Export CSV</button>
+    </div>
+    <h3>Read-only page</h3>
+    <p class="note">Download a single HTML file for one folder. It shows the links and does not edit this library.</p>
+    <label for="share-folder">Folder</label>
+    <select id="share-folder"></select>
+    <div class="row"><button type="button" id="download-share">Download page</button></div>
+    <h3>Bookmarklet</h3>
+    <p class="note">Drag this to the bookmarks bar. On a page, it opens Add with the title and meta description filled in.</p>
+    <p><a id="bookmarklet" class="button" href="#">Save to Devistic Bookmarks</a></p>
+    <label for="bookmarklet-code">Bookmarklet code</label>
+    <textarea id="bookmarklet-code" readonly rows="4"></textarea>
+    <button type="button" id="copy-bookmarklet">Copy bookmarklet</button>
+    <div class="row"><button type="button" data-action="close-dialog">Close</button></div>
+  </dialog>
+
+  <dialog id="sync" aria-labelledby="sync-title">
+    <h2 id="sync-title">Sync</h2>
+    <p class="note">Each option is off until you use it. Tokens and the passphrase stay in this browser. The synced file can be encrypted with AES-256-GCM. The key comes from your passphrase through PBKDF2-SHA-256, 600,000 rounds. If two copies of the same bookmark both changed, the newer one stays live and the older one is kept under Kept copies.</p>
+    <label class="checkline" for="enc-enabled"><input id="enc-enabled" type="checkbox"> Encrypt the synced file</label>
+    <label for="passphrase">Passphrase</label>
+    <input id="passphrase" type="password" autocomplete="new-password" minlength="8">
+    <label for="passphrase-confirm">Confirm passphrase</label>
+    <input id="passphrase-confirm" type="password" autocomplete="new-password" minlength="8">
+    <label class="checkline" for="remember-pass"><input id="remember-pass" type="checkbox"> Remember the passphrase in this tab only</label>
+    <label class="checkline" for="allow-plain"><input id="allow-plain" type="checkbox"> Allow replacing an encrypted file with a readable one</label>
+    <label class="checkline" for="fetch-icons"><input id="fetch-icons" type="checkbox"> Fetch site icons (each site sees the request)</label>
+    <h3>File on this computer</h3>
+    <div class="row">
+      <button type="button" id="pick-open">Open file and merge</button>
+      <button type="button" id="pick-save">Choose file and save</button>
+      <button type="button" id="sync-file">Sync the chosen file</button>
+      <button type="button" id="download-json">Download JSON</button>
+      <label class="button" for="upload-json">Upload JSON<input id="upload-json" class="visually-hidden" type="file" accept=".json,application/json"></label>
+      <button type="button" id="sync-server">Sync local server file</button>
+    </div>
+    <h3>Your GitHub repository</h3>
+    <p id="github-state" class="note"></p>
+    <p class="note">Use a fine-grained token that can read and write contents of one private repository. A public repo is world-readable unless the file is encrypted. GitHub may keep older copies in commit history.</p>
+    <label for="gh-token">Token</label>
+    <input id="gh-token" type="password" autocomplete="off" spellcheck="false">
+    <label for="gh-owner">Owner</label>
+    <input id="gh-owner" type="text" autocomplete="off" spellcheck="false">
+    <label for="gh-repo">Repository</label>
+    <input id="gh-repo" type="text" autocomplete="off" spellcheck="false">
+    <label for="gh-path">File path</label>
+    <input id="gh-path" type="text" autocomplete="off" spellcheck="false" placeholder="bookmarks.json">
+    <label for="gh-branch">Branch</label>
+    <input id="gh-branch" type="text" autocomplete="off" spellcheck="false" placeholder="main">
+    <div class="row">
+      <button type="button" id="sync-github">Sync GitHub</button>
+      <button type="button" id="clear-token">Clear token</button>
+    </div>
+    <h3>Your Google Drive app data</h3>
+    <p id="drive-state" class="note"></p>
+    <p class="note">Create an OAuth client you control. A Desktop (public) client can use PKCE with no secret. If Google asks for a secret, a Web client secret can be stored here, but a secret typed into a browser is not confidential. Scope is only Drive app data, not your main Drive. Register this exact redirect URI:</p>
+    <label for="redirect-uri">Redirect URI</label>
+    <input id="redirect-uri" type="text" readonly>
+    <label for="drive-client">OAuth client id</label>
+    <input id="drive-client" type="text" autocomplete="off" spellcheck="false">
+    <label for="drive-secret">Client secret, only if Google requires one</label>
+    <input id="drive-secret" type="password" autocomplete="off" spellcheck="false">
+    <div class="row">
+      <button type="button" id="connect-drive">Connect Google Drive</button>
+      <button type="button" id="sync-drive">Sync Drive</button>
+      <button type="button" id="disconnect-drive">Disconnect</button>
+    </div>
+    <p id="sync-status" role="status"></p>
+    <div class="row">
+      <button type="button" class="primary" id="save-settings">Save settings</button>
+      <button type="button" data-action="close-dialog">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="conflicts" aria-labelledby="conflicts-title">
+    <h2 id="conflicts-title">Kept copies</h2>
+    <p class="note">When a newer edit wins, the older one stays here. Restoring makes it the live bookmark and keeps the one it replaced. Discarding removes only that kept copy.</p>
+    <div id="conflict-list"></div>
+    <button type="button" data-action="close-dialog">Close</button>
+  </dialog>
+
+  <dialog id="shortcuts" aria-labelledby="shortcuts-title">
+    <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+    <ul class="help-list">
+      <li><kbd>N</kbd> new bookmark</li>
+      <li><kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> search</li>
+      <li><kbd>S</kbd> sync</li>
+      <li><kbd>I</kbd> import and export</li>
+      <li><kbd>?</kbd> this list</li>
+      <li><kbd>Delete</kbd> delete the selection</li>
+      <li><kbd>Ctrl</kbd>+<kbd>Enter</kbd> save the open bookmark</li>
+      <li><kbd>Esc</kbd> close a dialog</li>
+    </ul>
+    <p class="note">Shortcuts wait while you are typing in a field.</p>
+    <button type="button" data-action="close-dialog">Close</button>
+  </dialog>
+
+  <noscript><p>Devistic Bookmarks needs JavaScript. It still stays on this device; there is no account.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
