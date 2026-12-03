@@ -1,0 +1,486 @@
+{
+  "cases": [
+    {
+      "name": "user-sample",
+      "samples": [
+        "anything/myproject_details/8DMAZ4HJ60KJC02QC7NX?anything\u0026anything"
+      ],
+      "part": "8DMAZ4HJ60KJC02QC7NX",
+      "mask": "[A-Z0-9]{20}",
+      "symbol": "A A A A A A A A A A A A A A A A A A A A",
+      "plainEN": "20 uppercase letters or digits (A-Z, 0-9).",
+      "plainUR": "20 bare harf ya digits (A-Z, 0-9).",
+      "reading": "D L L L L D L L D D L L L D D L L D L L",
+      "prefix": "anything/myproject_details/",
+      "suffix": "?anything\u0026anything",
+      "notes": [
+        {
+          "id": "ilou-unknown",
+          "en": "Letters I, L, O, and U do not appear in these samples. There are not enough samples to exclude them, so those letters stay allowed where the mask allows letters.",
+          "ur": "In samples mein I, L, O, aur U nahi aaye. Itne samples nahi ke unhein hata diya jaye, is liye jahan mask letters allow karta hai wahan yeh letters rehte hain."
+        }
+      ]
+    },
+    {
+      "name": "user-autodetect",
+      "samples": [
+        "anything/myproject_details/8DMAZ4HJ60KJC02QC7NX?anything\u0026anything"
+      ],
+      "mask": "[A-Z0-9]{20}",
+      "symbol": "A A A A A A A A A A A A A A A A A A A A",
+      "plainEN": "20 uppercase letters or digits (A-Z, 0-9).",
+      "plainUR": "20 bare harf ya digits (A-Z, 0-9).",
+      "reading": "D L L L L D L L D D L L L D D L L D L L",
+      "prefix": "anything/myproject_details/",
+      "suffix": "?anything\u0026anything",
+      "notes": [
+        {
+          "id": "ilou-unknown",
+          "en": "Letters I, L, O, and U do not appear in these samples. There are not enough samples to exclude them, so those letters stay allowed where the mask allows letters.",
+          "ur": "In samples mein I, L, O, aur U nahi aaye. Itne samples nahi ke unhein hata diya jaye, is liye jahan mask letters allow karta hai wahan yeh letters rehte hain."
+        }
+      ]
+    },
+    {
+      "name": "user-https",
+      "samples": [
+        "https://draw.example/myproject_details/8DMAZ4HJ60KJC02QC7NX?src=app\u0026ref=1"
+      ],
+      "mask": "[A-Z0-9]{20}",
+      "symbol": "A A A A A A A A A A A A A A A A A A A A",
+      "plainEN": "20 uppercase letters or digits (A-Z, 0-9).",
+      "plainUR": "20 bare harf ya digits (A-Z, 0-9).",
+      "reading": "D L L L L D L L D D L L L D D L L D L L",
+      "prefix": "https://draw.example/myproject_details/",
+      "suffix": "?src=app\u0026ref=1",
+      "notes": [
+        {
+          "id": "ilou-unknown",
+          "en": "Letters I, L, O, and U do not appear in these samples. There are not enough samples to exclude them, so those letters stay allowed where the mask allows letters.",
+          "ur": "In samples mein I, L, O, aur U nahi aaye. Itne samples nahi ke unhein hata diya jaye, is liye jahan mask letters allow karta hai wahan yeh letters rehte hain."
+        }
+      ]
+    },
+    {
+      "name": "uuid",
+      "samples": [
+        "550e8400-e29b-41d4-a716-446655440000"
+      ],
+      "mask": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+      "symbol": "h h h h h h h h - h h h h - h h h h - h h h h - h h h h h h h h h h h h",
+      "plainEN": "8 lowercase hex characters (0-9, a-f); then the literal character \"-\"; then 4 lowercase hex characters (0-9, a-f); then the literal character \"-\"; then 4 lowercase hex characters (0-9, a-f); then the literal character \"-\"; then 4 lowercase hex characters (0-9, a-f); then the literal character \"-\"; then 12 lowercase hex characters (0-9, a-f).",
+      "plainUR": "8 lowercase hex harf (0-9, a-f); phir literal character \"-\"; phir 4 lowercase hex harf (0-9, a-f); phir literal character \"-\"; phir 4 lowercase hex harf (0-9, a-f); phir literal character \"-\"; phir 4 lowercase hex harf (0-9, a-f); phir literal character \"-\"; phir 12 lowercase hex harf (0-9, a-f).",
+      "reading": "D D D l D D D D - l D D l - D D l D - l D D D - D D D D D D D D D D D D",
+      "notes": [
+        {
+          "id": "uuid",
+          "en": "Separator layout matches a UUID (8-4-4-4-12 hexadecimal).",
+          "ur": "Separator layout UUID jaisa hai (8-4-4-4-12 hexadecimal)."
+        }
+      ]
+    },
+    {
+      "name": "hex-lower",
+      "samples": [
+        "deadbeef"
+      ],
+      "mask": "[0-9a-f]{8}",
+      "symbol": "h h h h h h h h",
+      "plainEN": "8 lowercase hex characters (0-9, a-f).",
+      "plainUR": "8 lowercase hex harf (0-9, a-f).",
+      "reading": "l l l l l l l l"
+    },
+    {
+      "name": "hex-upper",
+      "samples": [
+        "DEADBEEF"
+      ],
+      "mask": "[0-9A-F]{8}",
+      "symbol": "H H H H H H H H",
+      "plainEN": "8 uppercase hex characters (0-9, A-F).",
+      "plainUR": "8 uppercase hex harf (0-9, A-F).",
+      "reading": "L L L L L L L L"
+    },
+    {
+      "name": "hex-mixed",
+      "samples": [
+        "deadbeef",
+        "DEADBEEF"
+      ],
+      "mask": "[0-9A-Fa-f]{8}",
+      "symbol": "X X X X X X X X",
+      "plainEN": "8 mixed-case hex characters (0-9, A-F, a-f).",
+      "plainUR": "8 mixed-case hex harf (0-9, A-F, a-f).",
+      "reading": "l l l l l l l l"
+    },
+    {
+      "name": "hex-digits",
+      "samples": [
+        "a1b2c3d4"
+      ],
+      "mask": "[0-9a-f]{8}",
+      "symbol": "h h h h h h h h",
+      "plainEN": "8 lowercase hex characters (0-9, a-f).",
+      "plainUR": "8 lowercase hex harf (0-9, a-f).",
+      "reading": "l D l D l D l D"
+    },
+    {
+      "name": "base32-rfc4648",
+      "samples": [
+        "GEZDGNBVGY3TQOJQ"
+      ],
+      "mask": "[A-Z2-7]{16}",
+      "symbol": "R R R R R R R R R R R R R R R R",
+      "plainEN": "16 RFC 4648 base32 characters (A-Z, 2-7).",
+      "plainUR": "16 RFC 4648 base32 harf (A-Z, 2-7).",
+      "reading": "L L L L L L L L L L D L L L L L"
+    },
+    {
+      "name": "dashed-blocks",
+      "samples": [
+        "QM7K-2N4P-ZX91"
+      ],
+      "mask": "[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}",
+      "symbol": "A A A A - A A A A - A A A A",
+      "plainEN": "4 uppercase letters or digits (A-Z, 0-9); then the literal character \"-\"; then 4 uppercase letters or digits (A-Z, 0-9); then the literal character \"-\"; then 4 uppercase letters or digits (A-Z, 0-9).",
+      "plainUR": "4 bare harf ya digits (A-Z, 0-9); phir literal character \"-\"; phir 4 bare harf ya digits (A-Z, 0-9); phir literal character \"-\"; phir 4 bare harf ya digits (A-Z, 0-9).",
+      "reading": "L L D L - D L D L - L L D D",
+      "notes": [
+        {
+          "id": "repeated",
+          "en": "The same block repeats 3 times, separated by \"-\".",
+          "ur": "Wahi block 3 martaba dohrata hai, darmiyan mein \"-\"."
+        },
+        {
+          "id": "ilou-unknown",
+          "en": "Letters I, L, O, and U do not appear in these samples. There are not enough samples to exclude them, so those letters stay allowed where the mask allows letters.",
+          "ur": "In samples mein I, L, O, aur U nahi aaye. Itne samples nahi ke unhein hata diya jaye, is liye jahan mask letters allow karta hai wahan yeh letters rehte hain."
+        }
+      ]
+    },
+    {
+      "name": "slash-blocks",
+      "samples": [
+        "AB12/CD34/EF56"
+      ],
+      "mask": "[0-9A-F]{4}/[0-9A-F]{4}/[0-9A-F]{4}",
+      "symbol": "H H H H / H H H H / H H H H",
+      "plainEN": "4 uppercase hex characters (0-9, A-F); then the literal character \"/\"; then 4 uppercase hex characters (0-9, A-F); then the literal character \"/\"; then 4 uppercase hex characters (0-9, A-F).",
+      "plainUR": "4 uppercase hex harf (0-9, A-F); phir literal character \"/\"; phir 4 uppercase hex harf (0-9, A-F); phir literal character \"/\"; phir 4 uppercase hex harf (0-9, A-F).",
+      "reading": "L L D D / L L D D / L L D D",
+      "notes": [
+        {
+          "id": "repeated",
+          "en": "The same block repeats 3 times, separated by \"/\".",
+          "ur": "Wahi block 3 martaba dohrata hai, darmiyan mein \"/\"."
+        }
+      ]
+    },
+    {
+      "name": "mixed-case",
+      "samples": [
+        "aB3dEf9G"
+      ],
+      "mask": "[A-Za-z0-9]{8}",
+      "symbol": "W W W W W W W W",
+      "plainEN": "8 letters or digits (A-Z, a-z, 0-9).",
+      "plainUR": "8 harf ya digits (A-Z, a-z, 0-9).",
+      "reading": "l L D l L l D L",
+      "notes": [
+        {
+          "id": "ilou-unknown",
+          "en": "Letters I, L, O, and U do not appear in these samples. There are not enough samples to exclude them, so those letters stay allowed where the mask allows letters.",
+          "ur": "In samples mein I, L, O, aur U nahi aaye. Itne samples nahi ke unhein hata diya jaye, is liye jahan mask letters allow karta hai wahan yeh letters rehte hain."
+        }
+      ]
+    },
+    {
+      "name": "digits",
+      "samples": [
+        "004821"
+      ],
+      "mask": "[0-9]{6}",
+      "symbol": "D D D D D D",
+      "plainEN": "6 digits (0-9).",
+      "plainUR": "6 adad (0-9).",
+      "reading": "D D D D D D"
+    },
+    {
+      "name": "upper-letters",
+      "samples": [
+        "ABCDEFGH"
+      ],
+      "mask": "[A-Z]{8}",
+      "symbol": "L L L L L L L L",
+      "plainEN": "8 uppercase letters (A-Z).",
+      "plainUR": "8 bare harf (A-Z).",
+      "reading": "L L L L L L L L",
+      "notes": [
+        {
+          "id": "ilou-unknown",
+          "en": "Letters I, L, O, and U do not appear in these samples. There are not enough samples to exclude them, so those letters stay allowed where the mask allows letters.",
+          "ur": "In samples mein I, L, O, aur U nahi aaye. Itne samples nahi ke unhein hata diya jaye, is liye jahan mask letters allow karta hai wahan yeh letters rehte hain."
+        }
+      ]
+    },
+    {
+      "name": "crockford",
+      "samples": [
+        "Q1M2Z3K8",
+        "1Q2N3P4R",
+        "8M2T3W4X",
+        "2Y3Q4Z50",
+        "K3R4N5P9"
+      ],
+      "mask": "[0-9A-HJKMNP-TV-Z]{8}",
+      "symbol": "C C C C C C C C",
+      "plainEN": "8 Crockford base32 characters (0-9, A-Z except I, L, O, U).",
+      "plainUR": "8 Crockford base32 harf (0-9, A-Z, baghair I, L, O, U).",
+      "reading": "L D L D L D L D",
+      "notes": [
+        {
+          "id": "ilou-excluded",
+          "en": "Letters I, L, O, and U never appear across these samples. The mask uses Crockford base32, which leaves them out.",
+          "ur": "In samples mein I, L, O, aur U kabhi nahi aaye. Mask Crockford base32 hai, jo in letters ko bahar rakhta hai."
+        }
+      ]
+    },
+    {
+      "name": "ilou-present",
+      "samples": [
+        "Q1M2Z3K8",
+        "1I2N3P4R",
+        "8M2T3W4X",
+        "2O3Y4Q5Z",
+        "K3R4L5U9"
+      ],
+      "mask": "[A-Z0-9]{8}",
+      "symbol": "A A A A A A A A",
+      "plainEN": "8 uppercase letters or digits (A-Z, 0-9).",
+      "plainUR": "8 bare harf ya digits (A-Z, 0-9).",
+      "reading": "L D L D L D L D",
+      "notes": [
+        {
+          "id": "ilou-present",
+          "en": "At least one of the letters I, L, O, or U appears, so Crockford base32 is not used.",
+          "ur": "I, L, O, ya U mein se kam az kam aik harf maujood hai, is liye Crockford base32 istemal nahi hota."
+        }
+      ]
+    },
+    {
+      "name": "crockford-too-short",
+      "samples": [
+        "Q1M8",
+        "1Q2N",
+        "8M3T",
+        "2Y4Q",
+        "K0R9"
+      ],
+      "mask": "[A-Z0-9]{4}",
+      "symbol": "A A A A",
+      "plainEN": "4 uppercase letters or digits (A-Z, 0-9).",
+      "plainUR": "4 bare harf ya digits (A-Z, 0-9).",
+      "reading": "L D L D",
+      "notes": [
+        {
+          "id": "ilou-unknown",
+          "en": "Letters I, L, O, and U do not appear in these samples. There are not enough samples to exclude them, so those letters stay allowed where the mask allows letters.",
+          "ur": "In samples mein I, L, O, aur U nahi aaye. Itne samples nahi ke unhein hata diya jaye, is liye jahan mask letters allow karta hai wahan yeh letters rehte hain."
+        }
+      ]
+    },
+    {
+      "name": "positional",
+      "samples": [
+        "1ABCDE",
+        "2FGHIJ",
+        "3KLMNO",
+        "4PQRST",
+        "5UVWXY"
+      ],
+      "mask": "[0-9][A-Z]{5}",
+      "symbol": "D L L L L L",
+      "plainEN": "1 digit (0-9); then 5 uppercase letters (A-Z).",
+      "plainUR": "1 adad (0-9); phir 5 bare harf (A-Z).",
+      "reading": "D L L L L L",
+      "notes": [
+        {
+          "id": "positional",
+          "en": "Multiple samples narrowed one or more positions, such as a column that is always a digit, always a letter, or always the same character.",
+          "ur": "Kai samples se kuch positions tang ho gayi hain, maslan koi column hamesha digit, hamesha letter, ya hamesha wahi character."
+        },
+        {
+          "id": "ilou-present",
+          "en": "At least one of the letters I, L, O, or U appears, so Crockford base32 is not used.",
+          "ur": "I, L, O, ya U mein se kam az kam aik harf maujood hai, is liye Crockford base32 istemal nahi hota."
+        }
+      ]
+    },
+    {
+      "name": "literal-lock",
+      "samples": [
+        "QQ1234",
+        "QQ9876",
+        "QQ5550"
+      ],
+      "mask": "QQ[A-Z0-9]{4}",
+      "symbol": "Q Q A A A A",
+      "plainEN": "the literal text \"QQ\"; then 4 uppercase letters or digits (A-Z, 0-9).",
+      "plainUR": "literal text \"QQ\"; phir 4 bare harf ya digits (A-Z, 0-9).",
+      "reading": "L L D D D D",
+      "notes": [
+        {
+          "id": "positional",
+          "en": "Multiple samples narrowed one or more positions, such as a column that is always a digit, always a letter, or always the same character.",
+          "ur": "Kai samples se kuch positions tang ho gayi hain, maslan koi column hamesha digit, hamesha letter, ya hamesha wahi character."
+        },
+        {
+          "id": "ilou-unknown",
+          "en": "Letters I, L, O, and U do not appear in these samples. There are not enough samples to exclude them, so those letters stay allowed where the mask allows letters.",
+          "ur": "In samples mein I, L, O, aur U nahi aaye. Itne samples nahi ke unhein hata diya jaye, is liye jahan mask letters allow karta hai wahan yeh letters rehte hain."
+        }
+      ]
+    },
+    {
+      "name": "no-literal-with-two",
+      "samples": [
+        "QQ1234",
+        "ZZ9876"
+      ],
+      "mask": "[A-Z0-9]{6}",
+      "symbol": "A A A A A A",
+      "plainEN": "6 uppercase letters or digits (A-Z, 0-9).",
+      "plainUR": "6 bare harf ya digits (A-Z, 0-9).",
+      "reading": "L L D D D D",
+      "notes": [
+        {
+          "id": "ilou-unknown",
+          "en": "Letters I, L, O, and U do not appear in these samples. There are not enough samples to exclude them, so those letters stay allowed where the mask allows letters.",
+          "ur": "In samples mein I, L, O, aur U nahi aaye. Itne samples nahi ke unhein hata diya jaye, is liye jahan mask letters allow karta hai wahan yeh letters rehte hain."
+        }
+      ]
+    },
+    {
+      "name": "variable",
+      "samples": [
+        "QM12",
+        "QM1234ZZ"
+      ],
+      "mask": "[A-Z0-9]{4,8}",
+      "symbol": "A{4,8}",
+      "plainEN": "between 4 and 8 uppercase letters or digits (A-Z, 0-9).",
+      "plainUR": "4 se 8 bare harf ya digits (A-Z, 0-9).",
+      "reading": "L L D D",
+      "notes": [
+        {
+          "id": "variable",
+          "en": "Sample lengths are not all the same, so the length is a range.",
+          "ur": "Samples ki lambai ek jaisi nahi, is liye lambai ek range hai."
+        },
+        {
+          "id": "ilou-unknown",
+          "en": "Letters I, L, O, and U do not appear in these samples. There are not enough samples to exclude them, so those letters stay allowed where the mask allows letters.",
+          "ur": "In samples mein I, L, O, aur U nahi aaye. Itne samples nahi ke unhein hata diya jaye, is liye jahan mask letters allow karta hai wahan yeh letters rehte hain."
+        }
+      ]
+    },
+    {
+      "name": "luhn",
+      "samples": [
+        "12345674",
+        "76543214",
+        "31415920"
+      ],
+      "mask": "[0-9]{8}",
+      "symbol": "D D D D D D D D",
+      "plainEN": "8 digits (0-9).",
+      "plainUR": "8 adad (0-9).",
+      "reading": "D D D D D D D D",
+      "checks": [
+        {
+          "id": "luhn",
+          "en": "Every sample passes a Luhn check on a final digit.",
+          "ur": "Har sample ke aakhri digit par Luhn check pass hota hai."
+        }
+      ]
+    },
+    {
+      "name": "sum10",
+      "samples": [
+        "246800",
+        "135795",
+        "908175"
+      ],
+      "mask": "[0-9]{6}",
+      "symbol": "D D D D D D",
+      "plainEN": "6 digits (0-9).",
+      "plainUR": "6 adad (0-9).",
+      "reading": "D D D D D D",
+      "checks": [
+        {
+          "id": "sum-mod-10",
+          "en": "Every sample's last digit equals the sum of the earlier digits modulo 10.",
+          "ur": "Har sample ka aakhri digit pehle digits ke sum ka mod 10 hai."
+        }
+      ]
+    },
+    {
+      "name": "sum36",
+      "samples": [
+        "QM7K03",
+        "A1B2C0",
+        "Z9Y8XB"
+      ],
+      "mask": "[A-Z0-9]{6}",
+      "symbol": "A A A A A A",
+      "plainEN": "6 uppercase letters or digits (A-Z, 0-9).",
+      "plainUR": "6 bare harf ya digits (A-Z, 0-9).",
+      "reading": "L L D L D D",
+      "notes": [
+        {
+          "id": "ilou-unknown",
+          "en": "Letters I, L, O, and U do not appear in these samples. There are not enough samples to exclude them, so those letters stay allowed where the mask allows letters.",
+          "ur": "In samples mein I, L, O, aur U nahi aaye. Itne samples nahi ke unhein hata diya jaye, is liye jahan mask letters allow karta hai wahan yeh letters rehte hain."
+        }
+      ],
+      "checks": [
+        {
+          "id": "sum-mod-36",
+          "en": "Every sample's last character equals the sum of the earlier base36 values modulo 36.",
+          "ur": "Har sample ka aakhri harf pehle base36 values ke sum ka mod 36 hai."
+        }
+      ]
+    },
+    {
+      "name": "part-missing",
+      "samples": [
+        "anything/myproject_details/8DMAZ4HJ60KJC02QC7NX?anything\u0026anything"
+      ],
+      "part": "NOT-IN-SAMPLE",
+      "error": "part-not-found"
+    },
+    {
+      "name": "part-ambiguous",
+      "samples": [
+        "aaaXaaa"
+      ],
+      "part": "aaa",
+      "error": "part-ambiguous"
+    },
+    {
+      "name": "shape",
+      "samples": [
+        "AB-12",
+        "ABCD"
+      ],
+      "error": "sample-shape"
+    },
+    {
+      "name": "non-ascii",
+      "samples": [
+        "codé1234"
+      ],
+      "error": "non-ascii"
+    }
+  ]
+}
