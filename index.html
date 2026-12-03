@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F9FC">
+  <meta name="description" content="Log and use pictures on this device. Base64 is created only when you ask. Nothing is uploaded unless you sync.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <title>Pictures</title>
+  <link rel="icon" href="icons/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/favicon.png" width="40" height="40" alt="">
+      <div>
+        <p class="kicker">Devistic</p>
+        <h1 data-i18n="appName">Pictures</h1>
+        <p class="privacy" data-i18n="privacy">Pictures stay on this device unless you choose to sync.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="search">
+        <span class="sr" data-i18n="search">Search</span>
+        <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Name, note, or tag">
+      </label>
+      <div class="seg" role="group" data-i18n-aria="language" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ur" aria-pressed="false">Roman</button>
+      </div>
+      <div class="seg" role="group" data-i18n-aria="theme" aria-label="Theme">
+        <button type="button" data-theme-choice="light" data-i18n="light">Light</button>
+        <button type="button" data-theme-choice="dark" data-i18n="dark">Dark</button>
+        <button type="button" data-theme-choice="system" data-i18n="system">System</button>
+      </div>
+      <button type="button" id="install" class="ghost" hidden data-i18n="install">Install app</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <nav class="views" aria-label="Views">
+      <button type="button" data-view="gallery" aria-pressed="true" data-i18n="gallery">Gallery</button>
+      <button type="button" data-view="timeline" aria-pressed="false" data-i18n="timeline">Timeline</button>
+      <button type="button" data-view="favourites" aria-pressed="false" data-i18n="favourites">Favourites</button>
+      <button type="button" data-view="albums" aria-pressed="false" data-i18n="albums">Albums</button>
+      <button type="button" data-view="decoder" aria-pressed="false" data-i18n="decoder">Decoder</button>
+      <button type="button" data-view="sync" aria-pressed="false" data-i18n="sync">Sync</button>
+    </nav>
+
+    <section id="view-gallery">
+      <p class="help" data-i18n="savedAs">Saved as image files in this browser. Base64 is made only when you copy it.</p>
+      <div id="drop" class="drop">
+        <p data-i18n="dropHint">Drop pictures here, or paste from the clipboard.</p>
+        <div class="row">
+          <button type="button" id="pick" class="primary" data-i18n="choose">Choose files</button>
+          <button type="button" id="camera" class="ghost" data-i18n="camera">Camera</button>
+        </div>
+        <input id="file-input" class="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif" multiple>
+        <input id="camera-input" class="file" type="file" accept="image/*" capture="environment">
+        <div class="options">
+          <label class="field"><span data-i18n="output">Output</span>
+            <select id="format">
+              <option value="image/webp">WebP</option>
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/png">PNG</option>
+              <option value="original">Original</option>
+            </select>
+          </label>
+          <label class="field"><span><span data-i18n="quality">Quality</span> <output id="quality-out">0.82</output></span>
+            <input id="quality" type="range" min="0.1" max="1" step="0.01" value="0.82">
+          </label>
+          <label class="field"><span><span data-i18n="maxEdge">Max edge</span> <output id="edge-out">1920</output></span>
+            <input id="max-edge" type="range" min="0" max="4096" step="128" value="1920">
+          </label>
+          <label class="check"><input id="strip" type="checkbox" checked> <span data-i18n="strip">Strip EXIF and text metadata</span></label>
+        </div>
+      </div>
+      <div id="review" class="review" hidden>
+        <h2 data-i18n="reviewTitle">Ready to save</h2>
+        <ul id="review-list"></ul>
+        <div class="row">
+          <button type="button" id="save-review" class="primary" data-i18n="saveDevice">Save on this device</button>
+          <button type="button" id="cancel-review" class="ghost" data-i18n="cancel">Cancel</button>
+        </div>
+      </div>
+      <p id="count-line" class="count"></p>
+      <div id="grid"></div>
+    </section>
+
+    <section id="view-timeline" hidden>
+      <div class="seg" role="group" data-i18n-aria="groupBy" aria-label="Group by">
+        <button type="button" data-group="day" aria-pressed="true" data-i18n="day">Day</button>
+        <button type="button" data-group="week" aria-pressed="false" data-i18n="week">Week</button>
+        <button type="button" data-group="month" aria-pressed="false" data-i18n="month">Month</button>
+      </div>
+      <div id="timeline"></div>
+    </section>
+
+    <section id="view-favourites" hidden>
+      <div id="fav-grid"></div>
+    </section>
+
+    <section id="view-albums" hidden>
+      <form id="album-form" class="row">
+        <label class="field"><span class="sr" data-i18n="album">Album</span>
+          <input id="album-name" maxlength="80" required data-i18n-placeholder="albumPlaceholder" placeholder="Album name">
+        </label>
+        <button type="submit" class="primary" data-i18n="addAlbum">Add album</button>
+      </form>
+      <p class="help" data-i18n="removeAlbumNote">Pictures stay. Only the album is removed.</p>
+      <div id="album-list"></div>
+      <div id="album-grid"></div>
+    </section>
+
+    <section id="view-decoder" hidden>
+      <div class="panel">
+        <h2 data-i18n="decoder">Decoder</h2>
+        <p class="help" data-i18n="decoderHelp">Paste a data URI or raw Base64. It is decoded in this browser.</p>
+        <textarea id="decoder-input" spellcheck="false"></textarea>
+        <div class="row">
+          <button type="button" id="decoder-preview" class="primary" data-i18n="preview">Preview</button>
+        </div>
+        <div id="decoder-result" hidden>
+          <img id="decoder-img" class="preview" alt="">
+          <p id="decoder-meta"></p>
+          <p id="decoder-warn" class="warn" hidden></p>
+          <button type="button" id="decoder-save" class="primary" data-i18n="decoderSave">Save decoded picture</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-sync" hidden>
+      <div class="panel">
+        <h2 data-i18n="exportZip">Download ZIP</h2>
+        <p class="help" data-i18n="exportHelp">Exports the pictures in this view.</p>
+        <div class="row">
+          <button type="button" id="export-zip" class="primary" data-i18n="exportZip">Download ZIP</button>
+          <button type="button" id="export-json" class="ghost" data-i18n="exportJson">Download JSON backup</button>
+        </div>
+        <p id="export-warn" class="warn" hidden></p>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="importTitle">Import JSON backup</h2>
+        <p class="help" data-i18n="importHelp">Choose a backup made by this app.</p>
+        <label class="ghost file-label"><span data-i18n="importFile">Choose backup</span>
+          <input id="import-file" type="file" accept="application/json,.json">
+        </label>
+        <div id="import-summary" hidden>
+          <p id="import-summary-text"></p>
+          <p id="import-warn" class="warn" hidden></p>
+          <p class="help" data-i18n="replaceAsk">Replace removes the pictures and albums already on this device.</p>
+          <div class="row">
+            <button type="button" id="load-merge" class="primary" data-i18n="loadMerge">Merge into this library</button>
+            <button type="button" id="load-replace" class="ghost" data-i18n="loadReplace">Replace this library</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="whenLoading">When loading</h2>
+        <label class="check"><input type="radio" name="load-mode" value="merge" checked> <span data-i18n="merge">Merge</span></label>
+        <label class="check"><input type="radio" name="load-mode" value="replace"> <span data-i18n="replace">Replace library</span></label>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="encryption">Optional encryption</h2>
+        <label class="stack"><span data-i18n="passphrase">Passphrase</span>
+          <input id="passphrase" type="password" autocomplete="new-password" spellcheck="false">
+        </label>
+        <p class="help" data-i18n="passHelp">Leave this empty to write plain files.</p>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="folderTitle">Folder on this computer</h2>
+        <p class="help" data-i18n="folderHelp">Chromium only. Files are written on your disk. Nothing is uploaded.</p>
+        <p id="folder-unsupported" class="help" hidden data-i18n="unsupportedFolder">This browser cannot write a folder. Download a ZIP instead.</p>
+        <div id="folder-actions" class="row">
+          <button type="button" id="pick-folder" class="primary" data-i18n="chooseFolder">Choose folder</button>
+          <button type="button" id="sync-folder" class="ghost" data-i18n="syncFolder">Write library to folder</button>
+          <button type="button" id="pull-folder" class="ghost" data-i18n="pullFolder">Load library from folder</button>
+        </div>
+        <p id="folder-status" class="help" role="status"></p>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="githubTitle">Your GitHub repository</h2>
+        <p class="help" data-i18n="githubHelp">The token stays in this browser.</p>
+        <p class="help" data-i18n="syncNote">Sync writes pics/ and removes older pics/ files that are no longer in this library.</p>
+        <p id="token-note" class="help"></p>
+        <label class="stack"><span data-i18n="token">Token</span>
+          <input id="gh-token" type="password" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="row">
+          <button type="button" id="gh-save-token" class="ghost" data-i18n="saveToken">Save token on this device</button>
+          <button type="button" id="gh-clear-token" class="ghost" data-i18n="forgetToken">Forget token</button>
+        </div>
+        <label class="stack"><span data-i18n="owner">Owner</span><input id="gh-owner" autocomplete="off" spellcheck="false"></label>
+        <label class="stack"><span data-i18n="repo">Repository</span><input id="gh-repo" autocomplete="off" spellcheck="false"></label>
+        <label class="stack"><span data-i18n="branch">Branch</span><input id="gh-branch" value="main" autocomplete="off" spellcheck="false"></label>
+        <div class="row">
+          <button type="button" id="gh-push" class="primary" data-i18n="syncGitHub">Sync to GitHub</button>
+          <button type="button" id="gh-pull" class="ghost" data-i18n="loadGitHub">Load from GitHub</button>
+        </div>
+        <p id="github-status" class="help" role="status"></p>
+      </div>
+    </section>
+  </div>
+
+  <button type="button" id="scrim" class="scrim" hidden data-i18n-aria="close" aria-label="Close"></button>
+  <aside id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="use-title">
+    <div class="head">
+      <h2 id="use-title" data-i18n="use">Use</h2>
+      <button type="button" id="drawer-close" class="ghost" data-i18n="close">Close</button>
+    </div>
+    <img id="drawer-img" class="preview" alt="">
+    <p id="size-line"></p>
+    <p id="exif-line" class="help"></p>
+    <p id="base64-size"></p>
+    <p id="large-warn" class="warn" hidden></p>
+    <div class="use-grid">
+      <button type="button" class="ghost" data-copy="dataUri" data-i18n="copyDataUri">Copy data URI</button>
+      <button type="button" class="ghost" data-copy="raw" data-i18n="copyRaw">Copy raw Base64</button>
+      <button type="button" class="ghost" data-copy="html" data-i18n="copyHtml">Copy HTML</button>
+      <button type="button" class="ghost" data-copy="markdown" data-i18n="copyMd">Copy Markdown</button>
+      <button type="button" class="ghost" data-copy="css" data-i18n="copyCss">Copy CSS</button>
+      <button type="button" id="download" class="primary" data-i18n="download">Download file</button>
+    </div>
+    <label class="field"><span data-i18n="name">Name</span><input id="field-name" maxlength="180"></label>
+    <label class="field"><span data-i18n="notes">Notes</span><textarea id="field-notes" maxlength="4000" rows="3"></textarea></label>
+    <label class="field"><span data-i18n="tags">Tags</span><input id="field-tags" maxlength="400" data-i18n-placeholder="tagsHint" placeholder="Comma separated"></label>
+    <label class="field"><span data-i18n="album">Album</span><select id="field-album"></select></label>
+    <label class="field"><span data-i18n="logDate">Log date</span><input id="field-date" type="datetime-local"></label>
+    <label class="check"><input id="field-fav" type="checkbox"> <span data-i18n="favourite">Favourite</span></label>
+    <button type="button" id="delete" class="ghost" data-i18n="delete">Delete</button>
+    <div id="delete-confirm" class="danger" hidden>
+      <p data-i18n="deleteAsk">Delete this picture from this device?</p>
+      <div class="row">
+        <button type="button" id="delete-yes" class="primary" data-i18n="delete">Delete</button>
+        <button type="button" id="delete-no" class="ghost" data-i18n="keep">Keep</button>
+      </div>
+    </div>
+  </aside>
+  <p id="toast" class="toast" role="status" hidden></p>
+  <noscript>
+    <p>Pictures needs JavaScript. It still stays on this device. There is no account and no tracker.</p>
+    <p>Tasveerain ke liye JavaScript chahiye. Phir bhi yeh isi device par rehti hain. Koi account ya tracker nahi.</p>
+  </noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
