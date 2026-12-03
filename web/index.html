@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pattern Gen</title>
+<style>
+  :root {
+    --paper: #f3ecdf;
+    --card: #fffaf3;
+    --ink: #241c15;
+    --muted: #6d6256;
+    --line: #e2d3bc;
+    --stamp: #0c6b4c;
+    --stamp-ink: #f4fff9;
+    --warn-bg: #f8e4d4;
+    --warn-ink: #7a3410;
+    --bad: #8d1d18;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 18px 64px; }
+  header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+  h1 { font-size: 28px; line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.03em; }
+  .lede { margin: 0; color: var(--muted); max-width: 40rem; }
+  label.lang { font-size: 13px; color: var(--muted); }
+  select, input, textarea, button { font: inherit; color: inherit; }
+  select, input[type="text"], input[type="number"], textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  textarea { min-height: 88px; resize: vertical; }
+  .mono { font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace; }
+  .warn {
+    margin: 18px 0;
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  h2 { margin: 0 0 10px; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  button {
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 16px;
+    background: var(--stamp);
+    color: var(--stamp-ink);
+    cursor: pointer;
+  }
+  button.quiet { background: transparent; color: var(--stamp); border: 1px solid var(--stamp); }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+  .field { margin: 10px 0; }
+  .field span, .checkline { display: block; margin-bottom: 6px; }
+  .out { white-space: pre-wrap; }
+  .note { margin: 6px 0; }
+  .err { color: var(--bad); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr 140px; gap: 10px; }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    header { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 id="title">Pattern Gen</h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <label class="lang">Language
+      <select id="lang">
+        <option value="en">English</option>
+        <option value="ur">Roman Urdu</option>
+      </select>
+    </label>
+  </header>
+  <p class="warn" id="banner"></p>
+
+  <section>
+    <h2 id="step1"></h2>
+    <div class="field">
+      <span id="labSamples"></span>
+      <textarea id="samples" class="mono" spellcheck="false"></textarea>
+    </div>
+    <div class="field">
+      <span id="labPart"></span>
+      <input id="part" class="mono" type="text" spellcheck="false" autocomplete="off">
+    </div>
+    <div class="row">
+      <button id="infer" type="button"></button>
+      <button id="example" class="quiet" type="button"></button>
+    </div>
+    <p id="inferErr" class="err"></p>
+  </section>
+
+  <section id="review" hidden>
+    <h2 id="step2"></h2>
+    <p id="plain"></p>
+    <div id="notes"></div>
+    <div id="checks"></div>
+    <p id="checkLine"></p>
+    <p id="template" class="mono"></p>
+    <div class="field">
+      <span id="labMask"></span>
+      <input id="mask" class="mono" type="text" spellcheck="false" autocomplete="off">
+    </div>
+    <p><span id="labSymbol"></span> <span id="symbol" class="mono"></span></p>
+    <p><span id="labReading"></span> <span id="reading" class="mono"></span></p>
+  </section>
+
+  <section id="make" hidden>
+    <h2 id="step3"></h2>
+    <div class="grid">
+      <div class="field">
+        <span id="labCount"></span>
+        <input id="count" type="number" min="1" step="1" value="10">
+      </div>
+    </div>
+    <label class="checkline"><input id="embed" type="checkbox" checked> <span id="labEmbed"></span></label>
+    <label class="checkline"><input id="keep" type="checkbox" checked> <span id="labKeep"></span></label>
+    <label class="checkline"><input id="apply" type="checkbox"> <span id="labApply"></span></label>
+    <div class="field" id="algRow" hidden>
+      <span id="labAlg"></span>
+      <select id="alg"></select>
+    </div>
+    <div class="field">
+      <span id="labExclude"></span>
+      <textarea id="exclude" class="mono" spellcheck="false"></textarea>
+    </div>
+    <div class="row">
+      <button id="go" type="button"></button>
+      <button id="download" class="quiet" type="button" hidden></button>
+    </div>
+    <p id="genStatus"></p>
+    <textarea id="output" class="mono out" readonly spellcheck="false"></textarea>
+  </section>
+</main>
+<script id="pattern-gen-core">
+(function () {
+  const CROCKFORD_MIN_SAMPLES = 5;
+  const CROCKFORD_MIN_CHARS = 40;
+  const LITERAL_MIN_SAMPLES = 3;
+  const STRUCTURE_MIN_SAMPLES = 5;
+  const RFC_MIN_LENGTH = 8;
+  const HEX_NO_DIGIT_MIN_LENGTH = 8;
+  const MAX_ATOM = 4096;
+  const ENUM_LIMIT = 2000000;
+  const DIGITS = "0123456789";
+  const LOWER = "abcdefghijklmnopqrstuvwxyz";
+  const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  const CLASSES = [
+    ["digit", "0123456789", "[0-9]", "D", "digit (0-9)", "digits (0-9)", "adad (0-9)", "adad (0-9)"],
+    ["hex-lower", "0123456789abcdef", "[0-9a-f]", "h", "lowercase hex character (0-9, a-f)", "lowercase hex characters (0-9, a-f)", "lowercase hex harf (0-9, a-f)", "lowercase hex harf (0-9, a-f)"],
+    ["hex-upper", "0123456789ABCDEF", "[0-9A-F]", "H", "uppercase hex character (0-9, A-F)", "uppercase hex characters (0-9, A-F)", "uppercase hex harf (0-9, A-F)", "uppercase hex harf (0-9, A-F)"],
+    ["hex-mixed", "0123456789ABCDEFabcdef", "[0-9A-Fa-f]", "X", "mixed-case hex character (0-9, A-F, a-f)", "mixed-case hex characters (0-9, A-F, a-f)", "mixed-case hex harf (0-9, A-F, a-f)", "mixed-case hex harf (0-9, A-F, a-f)"],
+    ["crockford-upper", "0123456789ABCDEFGHJKMNPQRSTVWXYZ", "[0-9A-HJKMNP-TV-Z]", "C", "Crockford base32 character (0-9, A-Z except I, L, O, U)", "Crockford base32 characters (0-9, A-Z except I, L, O, U)", "Crockford base32 harf (0-9, A-Z, baghair I, L, O, U)", "Crockford base32 harf (0-9, A-Z, baghair I, L, O, U)"],
+    ["crockford-lower", "0123456789abcdefghjkmnpqrstvwxyz", "[0-9a-hjkmnp-tv-z]", "c", "Crockford base32 character (0-9, a-z except i, l, o, u)", "Crockford base32 characters (0-9, a-z except i, l, o, u)", "Crockford base32 harf (0-9, a-z, baghair i, l, o, u)", "Crockford base32 harf (0-9, a-z, baghair i, l, o, u)"],
+    ["rfc4648-upper", "234567ABCDEFGHIJKLMNOPQRSTUVWXYZ", "[A-Z2-7]", "R", "RFC 4648 base32 character (A-Z, 2-7)", "RFC 4648 base32 characters (A-Z, 2-7)", "RFC 4648 base32 harf (A-Z, 2-7)", "RFC 4648 base32 harf (A-Z, 2-7)"],
+    ["rfc4648-lower", "234567abcdefghijklmnopqrstuvwxyz", "[a-z2-7]", "r", "RFC 4648 base32 character (a-z, 2-7)", "RFC 4648 base32 characters (a-z, 2-7)", "RFC 4648 base32 harf (a-z, 2-7)", "RFC 4648 base32 harf (a-z, 2-7)"],
+    ["upper", UPPER, "[A-Z]", "L", "uppercase letter (A-Z)", "uppercase letters (A-Z)", "bara harf (A-Z)", "bare harf (A-Z)"],
+    ["lower", LOWER, "[a-z]", "l", "lowercase letter (a-z)", "lowercase letters (a-z)", "chhota harf (a-z)", "chhote harf (a-z)"],
+    ["alpha", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", "[A-Za-z]", "M", "letter of either case (A-Z, a-z)", "letters of either case (A-Z, a-z)", "kisi bhi case ka harf (A-Z, a-z)", "kisi bhi case ke harf (A-Z, a-z)"],
+    ["base36-upper", "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ", "[A-Z0-9]", "A", "uppercase letter or digit (A-Z, 0-9)", "uppercase letters or digits (A-Z, 0-9)", "bara harf ya digit (A-Z, 0-9)", "bare harf ya digits (A-Z, 0-9)"],
+    ["base36-lower", "0123456789abcdefghijklmnopqrstuvwxyz", "[a-z0-9]", "a", "lowercase letter or digit (a-z, 0-9)", "lowercase letters or digits (a-z, 0-9)", "chhota harf ya digit (a-z, 0-9)", "chhote harf ya digits (a-z, 0-9)"],
+    ["base62", "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", "[A-Za-z0-9]", "W", "letter or digit (A-Z, a-z, 0-9)", "letters or digits (A-Z, a-z, 0-9)", "harf ya digit (A-Z, a-z, 0-9)", "harf ya digits (A-Z, a-z, 0-9)"]
+  ];
+  const BY_ID = {};
+  CLASSES.forEach(function (c) {
+    BY_ID[c[0]] = { id: c[0], alpha: c[1], mask: c[2], symbol: c[3], oneEN: c[4], manyEN: c[5], oneUR: c[6], manyUR: c[7] };
+  });
+
+  function fail(code) {
+    const e = new Error(code);
+    e.code = code;
+    throw e;
+  }
+  function Charset() { this.bits = new Uint8Array(128); }
+  Charset.prototype.add = function (s) {
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      if (c >= 128) return false;
+      this.bits[c] = 1;
+    }
+    return true;
+  };
+  Charset.prototype.empty = function () {
+    for (let i = 0; i < 128; i++) if (this.bits[i]) return false;
+    return true;
+  };
+  Charset.prototype.subset = function (alpha) {
+    const allow = new Uint8Array(128);
+    for (let i = 0; i < alpha.length; i++) allow[alpha.charCodeAt(i)] = 1;
+    for (let i = 0; i < 128; i++) if (this.bits[i] && !allow[i]) return false;
+    return true;
+  };
+  Charset.prototype.intersects = function (chars) {
+    for (let i = 0; i < chars.length; i++) {
+      const c = chars.charCodeAt(i);
+      if (c < 128 && this.bits[c]) return true;
+    }
+    return false;
+  };
+  function isAlnum(c) {
+    return (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122);
+  }
+  function countOf(s, part) {
+    if (!part) return 0;
+    let n = 0;
+    let i = 0;
+    while (true) {
+      const at = s.indexOf(part, i);
+      if (at < 0) return n;
+      n++;
+      i = at + part.length;
+    }
+  }
+  function cleanLines(list) {
+    const out = [];
+    for (let i = 0; i < list.length; i++) {
+      const s = String(list[i]).trim();
+      if (s) out.push(s);
+    }
+    return out;
+  }
+  function classAtom(id, min, max) {
+    return { literal: "", class: id, alphabet: BY_ID[id].alpha, min: min, max: max };
+  }
+  function litAtom(text, min, max) {
+    return { literal: text, class: "", alphabet: "", min: min, max: max };
+  }
+  function goQuote(s) {
+    let o = '"';
+    for (let i = 0; i < s.length; i++) {
+      const ch = s.charAt(i);
+      if (ch === "\\" || ch === '"') o += "\\" + ch;
+      else o += ch;
+    }
+    return o + '"';
+  }
+  function splitSegments(s) {
+    const out = [];
+    let i = 0;
+    while (i < s.length) {
+      const c = s.charCodeAt(i);
+      if (isAlnum(c)) {
+        let j = i + 1;
+        while (j < s.length && isAlnum(s.charCodeAt(j))) j++;
+        out.push({ block: true, text: s.slice(i, j) });
+        i = j;
+      } else {
+        let j = i + 1;
+        while (j < s.length && !isAlnum(s.charCodeAt(j))) j++;
+        out.push({ block: false, text: s.slice(i, j) });
+        i = j;
+      }
+    }
+    return out;
+  }
+  function alnumRuns(s) {
+    const out = [];
+    let i = 0;
+    while (i < s.length) {
+      if (isAlnum(s.charCodeAt(i))) {
+        let j = i + 1;
+        while (j < s.length && isAlnum(s.charCodeAt(j))) j++;
+        out.push(s.slice(i, j));
+        i = j;
+      } else i++;
+    }
+    return out;
+  }
+  function isRepeatedEqualBlocks(s) {
+    const segs = splitSegments(s);
+    let blocks = 0;
+    let width = 0;
+    let sep = "";
+    for (let i = 0; i < segs.length; i++) {
+      const seg = segs[i];
+      if (seg.block) {
+        blocks++;
+        if (!width) width = seg.text.length;
+        else if (seg.text.length !== width) return false;
+      } else if (!sep) sep = seg.text;
+      else if (seg.text !== sep) return false;
+    }
+    return blocks >= 2 && sep !== "";
+  }
+  function pathPortion(sample) {
+    let s = sample;
+    const scheme = s.indexOf("://");
+    if (scheme >= 0) {
+      const rest = s.slice(scheme + 3);
+      const slash = rest.indexOf("/");
+      if (slash < 0) return "";
+      s = rest.slice(slash);
+    }
+    const cut = s.search(/[?#]/);
+    if (cut >= 0) s = s.slice(0, cut);
+    return s;
+  }
+  function autodetect(sample) {
+    if (!sample) fail("empty-input");
+    if (!/[/?#&]/.test(sample) && sample.indexOf("://") < 0) return sample;
+    const path = pathPortion(sample);
+    if (!path) fail("part-not-found");
+    if (isRepeatedEqualBlocks(path) && !/[?#]/.test(sample) && sample.indexOf("://") < 0) return sample;
+    const runs = alnumRuns(path);
+    if (!runs.length) fail("part-not-found");
+    let max = 0;
+    for (let i = 0; i < runs.length; i++) if (runs[i].length > max) max = runs[i].length;
+    const cands = [];
+    for (let i = 0; i < runs.length; i++) if (runs[i].length === max) cands.push(runs[i]);
+    return cands[cands.length - 1];
+  }
+  function takeCode(s, prefix, suffix) {
+    s = s.trim();
+    if (s.startsWith(prefix) && s.endsWith(suffix) && s.length >= prefix.length + suffix.length) {
+      const mid = s.slice(prefix.length, s.length - suffix.length);
+      if (mid && !/[?#]/.test(mid) && mid.indexOf("://") < 0) return mid;
+    }
+    if (!/[?#&]/.test(s) && s.indexOf("://") < 0 && s.indexOf("/") < 0) return s;
+    if (isRepeatedEqualBlocks(s) && !/[?#]/.test(s) && s.indexOf("://") < 0) return s;
+    return "";
+  }
+  function extract(samples, part) {
+    if (!part) part = autodetect(samples[0]);
+    if (!part) fail("part-not-found");
+    const first = samples[0];
+    const n = countOf(first, part);
+    if (n === 0) fail("part-not-found");
+    if (n > 1) fail("part-ambiguous");
+    const idx = first.indexOf(part);
+    const prefix = first.slice(0, idx);
+    const suffix = first.slice(idx + part.length);
+    const codes = [part];
+    for (let i = 1; i < samples.length; i++) {
+      const code = takeCode(samples[i], prefix, suffix);
+      if (!code) fail("sample-shape");
+      codes.push(code);
+    }
+    return { codes: codes, prefix: prefix, suffix: suffix, part: part };
+  }
+  function structureError(all) {
+    const first = all[0];
+    for (let idx = 1; idx < all.length; idx++) {
+      const segs = all[idx];
+      if (segs.length !== first.length) fail("sample-shape");
+      for (let i = 0; i < first.length; i++) {
+        if (segs[i].block !== first[i].block || (!segs[i].block && segs[i].text !== first[i].text)) fail("sample-shape");
+      }
+    }
+  }
+  function uuidSegs(segs) {
+    const want = [8, 4, 4, 4, 12];
+    if (segs.length !== 9) return false;
+    let bi = 0;
+    for (let i = 0; i < segs.length; i++) {
+      const seg = segs[i];
+      if (i % 2 === 0) {
+        if (!seg.block || seg.text.length !== want[bi]) return false;
+        bi++;
+      } else if (seg.block || seg.text !== "-") return false;
+    }
+    return true;
+  }
+  function uuidFamily(all) {
+    for (let i = 0; i < all.length; i++) if (!uuidSegs(all[i])) return "";
+    const u = new Charset();
+    for (let i = 0; i < all.length; i++) {
+      for (let j = 0; j < all[i].length; j++) if (all[i][j].block) u.add(all[i][j].text);
+    }
+    const hexMixed = BY_ID["hex-mixed"].alpha;
+    if (!u.subset(hexMixed) || !u.intersects("abcdefABCDEF")) return "";
+    const hasL = u.intersects("abcdef");
+    const hasU = u.intersects("ABCDEF");
+    if (hasL && hasU) return "hex-mixed";
+    if (hasL) return "hex-lower";
+    return "hex-upper";
+  }
+  function crockfordEvidence(codes) {
+    const u = new Charset();
+    let total = 0;
+    for (let i = 0; i < codes.length; i++) {
+      const code = codes[i];
+      for (let j = 0; j < code.length; j++) {
+        if (isAlnum(code.charCodeAt(j))) {
+          u.add(code.charAt(j));
+          total++;
+        }
+      }
+    }
+    if (codes.length < CROCKFORD_MIN_SAMPLES || total < CROCKFORD_MIN_CHARS) return { up: false, lo: false };
+    return {
+      up: !u.intersects(LOWER) && u.subset(BY_ID["crockford-upper"].alpha) && !u.intersects("ILOU") && u.intersects(DIGITS) && u.intersects("GHJKMNPQRSTVWXYZ"),
+      lo: !u.intersects(UPPER) && u.subset(BY_ID["crockford-lower"].alpha) && !u.intersects("ilou") && u.intersects(DIGITS) && u.intersects("ghjkmnpqrstvwxyz")
+    };
+  }
+  function hexEvidence(hasDigit, n, minL, maxL) {
+    if (hasDigit) return true;
+    if (minL !== maxL) return false;
+    if (minL >= HEX_NO_DIGIT_MIN_LENGTH) return true;
+    return n >= 2 && minL >= 4;
+  }
+  function pickClass(u, n, minL, maxL, crock) {
+    const hasLower = u.intersects(LOWER);
+    const hasUpper = u.intersects(UPPER);
+    const hasDigit = u.intersects(DIGITS);
+    if (u.subset(DIGITS)) return "digit";
+    const hexOK = hexEvidence(hasDigit, n, minL, maxL);
+    if (u.subset(BY_ID["hex-mixed"].alpha) && u.intersects("abcdef") && u.intersects("ABCDEF") && hexOK) return "hex-mixed";
+    if (u.subset(BY_ID["hex-lower"].alpha) && u.intersects("abcdef") && !hasUpper && hexOK) return "hex-lower";
+    if (u.subset(BY_ID["hex-upper"].alpha) && u.intersects("ABCDEF") && !hasLower && hexOK) return "hex-upper";
+    const rfcOK = n >= 2 || (minL === maxL && minL >= RFC_MIN_LENGTH);
+    if (rfcOK && u.subset(BY_ID["rfc4648-upper"].alpha) && u.intersects("234567") && !hasLower) return "rfc4648-upper";
+    if (rfcOK && u.subset(BY_ID["rfc4648-lower"].alpha) && u.intersects("234567") && !hasUpper) return "rfc4648-lower";
+    if (!hasDigit && hasUpper && !hasLower && u.subset(UPPER)) return "upper";
+    if (!hasDigit && hasLower && !hasUpper && u.subset(LOWER)) return "lower";
+    if (!hasDigit && hasUpper && hasLower && u.subset(BY_ID.alpha.alpha)) return "alpha";
+    if (crock && !hasLower && u.subset(BY_ID["crockford-upper"].alpha) && hasDigit && u.intersects("GHJKMNPQRSTVWXYZ")) return "crockford-upper";
+    if (crock && !hasUpper && u.subset(BY_ID["crockford-lower"].alpha) && hasDigit && u.intersects("ghjkmnpqrstvwxyz")) return "crockford-lower";
+    if (!hasLower && u.subset(BY_ID["base36-upper"].alpha)) return "base36-upper";
+    if (!hasUpper && u.subset(BY_ID["base36-lower"].alpha)) return "base36-lower";
+    return "base62";
+  }
+  function blockClass(parts, fam, crockUp, crockLo) {
+    if (fam) return fam;
+    const u = new Charset();
+    let minL = parts[0].length;
+    let maxL = parts[0].length;
+    for (let i = 0; i < parts.length; i++) {
+      if (parts[i].length < minL) minL = parts[i].length;
+      if (parts[i].length > maxL) maxL = parts[i].length;
+      if (!u.add(parts[i])) fail("non-ascii");
+    }
+    let crock = false;
+    if (crockUp && !u.intersects(LOWER)) crock = true;
+    if (crockLo && !u.intersects(UPPER)) crock = true;
+    return pickClass(u, parts.length, minL, maxL, crock);
+  }
+  function atomsForBlock(parts, cls) {
+    let minL = parts[0].length;
+    let maxL = parts[0].length;
+    for (let i = 1; i < parts.length; i++) {
+      if (parts[i].length < minL) minL = parts[i].length;
+      if (parts[i].length > maxL) maxL = parts[i].length;
+    }
+    if (minL !== maxL || parts.length < LITERAL_MIN_SAMPLES) return { atoms: [classAtom(cls, minL, maxL)], changed: false };
+    const width = minL;
+    const cols = [];
+    let anyLit = false;
+    let anyDigit = false;
+    let anyLetter = false;
+    for (let pos = 0; pos < width; pos++) {
+      const first = parts[0].charCodeAt(pos);
+      let allEq = true;
+      let pureD = true;
+      let pureU = true;
+      let pureL = true;
+      for (let i = 0; i < parts.length; i++) {
+        const c = parts[i].charCodeAt(pos);
+        if (c !== first) allEq = false;
+        if (c < 48 || c > 57) pureD = false;
+        if (c < 65 || c > 90) pureU = false;
+        if (c < 97 || c > 122) pureL = false;
+      }
+      cols.push({ lit: allEq, ch: String.fromCharCode(first), pureD: pureD, pureU: pureU, pureL: pureL });
+      if (allEq) anyLit = true;
+      else if (pureD) anyDigit = true;
+      else if (pureU || pureL) anyLetter = true;
+    }
+    const canStructure = cls === "base36-upper" || cls === "base36-lower" || cls === "base62";
+    const structured = canStructure && parts.length >= STRUCTURE_MIN_SAMPLES && anyDigit && anyLetter;
+    if (!structured && !anyLit) return { atoms: [classAtom(cls, width, width)], changed: false };
+    const out = [];
+    let changed = false;
+    for (let i = 0; i < cols.length; i++) {
+      const c = cols[i];
+      if (c.lit) {
+        out.push(litAtom(c.ch, 1, 1));
+        changed = true;
+      } else if (structured && c.pureD && cls !== "digit") {
+        out.push(classAtom("digit", 1, 1));
+        changed = true;
+      } else if (structured && c.pureU && cls !== "upper") {
+        out.push(classAtom("upper", 1, 1));
+        changed = true;
+      } else if (structured && c.pureL && cls !== "lower") {
+        out.push(classAtom("lower", 1, 1));
+        changed = true;
+      } else out.push(classAtom(cls, 1, 1));
+    }
+    return { atoms: out, changed: changed };
+  }
+  function mergeAtoms(input) {
+    if (!input.length) return [];
+    const out = [Object.assign({}, input[0])];
+    for (let i = 1; i < input.length; i++) {
+      const a = input[i];
+      const last = out[out.length - 1];
+      if (last.literal && a.literal && last.min === 1 && last.max === 1 && a.min === 1 && a.max === 1) {
+        last.literal += a.literal;
+        continue;
+      }
+      if (!last.literal && !a.literal && last.class === a.class && last.alphabet === a.alphabet && last.min === last.max && a.min === a.max) {
+        last.min += a.min;
+        last.max += a.max;
+        continue;
+      }
+      out.push(Object.assign({}, a));
+    }
+    return out;
+  }
+  function repeatedInfo(atoms) {
+    const classes = [];
+    const lits = [];
+    for (let i = 0; i < atoms.length; i++) {
+      if (atoms[i].literal) lits.push(atoms[i].literal);
+      else classes.push(atoms[i]);
+    }
+    if (classes.length < 2 || !lits.length) return null;
+    const first = classes[0];
+    for (let i = 1; i < classes.length; i++) {
+      const c = classes[i];
+      if (c.class !== first.class || c.min !== first.min || c.max !== first.max) return null;
+    }
+    for (let i = 1; i < lits.length; i++) if (lits[i] !== lits[0]) return null;
+    return { n: classes.length, sep: lits[0] };
+  }
+  function ilouNote(codes, atoms) {
+    const u = new Charset();
+    for (let i = 0; i < codes.length; i++) {
+      for (let j = 0; j < codes[i].length; j++) if (isAlnum(codes[i].charCodeAt(j))) u.add(codes[i].charAt(j));
+    }
+    const seen = u.intersects("ILOUilou");
+    const hasLetter = u.intersects(UPPER) || u.intersects(LOWER);
+    let usesCrock = false;
+    let allows = false;
+    for (let i = 0; i < atoms.length; i++) {
+      const id = atoms[i].class;
+      if (id === "crockford-upper" || id === "crockford-lower") usesCrock = true;
+      if (id === "upper" || id === "lower" || id === "alpha" || id === "base36-upper" || id === "base36-lower" || id === "base62") allows = true;
+    }
+    if (usesCrock && !seen) {
+      return { id: "ilou-excluded", en: "Letters I, L, O, and U never appear across these samples. The mask uses Crockford base32, which leaves them out.", ur: "In samples mein I, L, O, aur U kabhi nahi aaye. Mask Crockford base32 hai, jo in letters ko bahar rakhta hai." };
+    }
+    if (allows && !seen && hasLetter) {
+      return { id: "ilou-unknown", en: "Letters I, L, O, and U do not appear in these samples. There are not enough samples to exclude them, so those letters stay allowed where the mask allows letters.", ur: "In samples mein I, L, O, aur U nahi aaye. Itne samples nahi ke unhein hata diya jaye, is liye jahan mask letters allow karta hai wahan yeh letters rehte hain." };
+    }
+    if (allows && seen) {
+      return { id: "ilou-present", en: "At least one of the letters I, L, O, or U appears, so Crockford base32 is not used.", ur: "I, L, O, ya U mein se kam az kam aik harf maujood hai, is liye Crockford base32 istemal nahi hota." };
+    }
+    return null;
+  }
+  function buildNotes(codes, atoms, uuid, narrowed) {
+    const notes = [];
+    if (uuid) notes.push({ id: "uuid", en: "Separator layout matches a UUID (8-4-4-4-12 hexadecimal).", ur: "Separator layout UUID jaisa hai (8-4-4-4-12 hexadecimal)." });
+    const rep = repeatedInfo(atoms);
+    if (rep) notes.push({ id: "repeated", en: "The same block repeats " + rep.n + " times, separated by " + goQuote(rep.sep) + ".", ur: "Wahi block " + rep.n + " martaba dohrata hai, darmiyan mein " + goQuote(rep.sep) + "." });
+    let variable = false;
+    for (let i = 0; i < atoms.length; i++) if (atoms[i].min !== atoms[i].max) variable = true;
+    if (variable) notes.push({ id: "variable", en: "Sample lengths are not all the same, so the length is a range.", ur: "Samples ki lambai ek jaisi nahi, is liye lambai ek range hai." });
+    if (narrowed) notes.push({ id: "positional", en: "Multiple samples narrowed one or more positions, such as a column that is always a digit, always a letter, or always the same character.", ur: "Kai samples se kuch positions tang ho gayi hain, maslan koi column hamesha digit, hamesha letter, ya hamesha wahi character." });
+    const ilou = ilouNote(codes, atoms);
+    if (ilou) notes.push(ilou);
+    return notes;
+  }
+  function inferAtoms(codes) {
+    const all = [];
+    for (let i = 0; i < codes.length; i++) {
+      const code = codes[i];
+      if (!code) fail("empty-input");
+      for (let j = 0; j < code.length; j++) if (code.charCodeAt(j) >= 128) fail("non-ascii");
+      const segs = splitSegments(code);
+      if (!segs.length) fail("empty-input");
+      all.push(segs);
+    }
+    structureError(all);
+    const fam = uuidFamily(all);
+    const crock = crockfordEvidence(codes);
+    let atoms = [];
+    let narrowed = false;
+    for (let si = 0; si < all[0].length; si++) {
+      const seg = all[0][si];
+      if (!seg.block) {
+        atoms.push(litAtom(seg.text, 1, 1));
+        continue;
+      }
+      const parts = [];
+      for (let i = 0; i < all.length; i++) parts.push(all[i][si].text);
+      const cls = blockClass(parts, fam, crock.up, crock.lo);
+      const built = atomsForBlock(parts, cls);
+      if (built.changed) narrowed = true;
+      atoms = atoms.concat(built.atoms);
+    }
+    atoms = mergeAtoms(atoms);
+    if (!atoms.length) fail("empty-input");
+    return { atoms: atoms, notes: buildNotes(codes, atoms, fam !== "", narrowed) };
+  }
+  function describeAtom(a, lang) {
+    const ur = lang === "ur";
+    if (a.literal) {
+      if (a.literal.length === 1 && a.min === 1 && a.max === 1) return (ur ? "literal character " : "the literal character ") + goQuote(a.literal);
+      if (a.min === 1 && a.max === 1) return (ur ? "literal text " : "the literal text ") + goQuote(a.literal);
+      return (ur ? "literal text " : "the literal text ") + goQuote(a.literal) + ", " + lengthPhrase(a.min, a.max, ur);
+    }
+    const info = BY_ID[a.class];
+    const one = info ? (ur ? info.oneUR : info.oneEN) : (ur ? "custom set ka harf" : "character from a custom set");
+    const many = info ? (ur ? info.manyUR : info.manyEN) : (ur ? "custom set ke harf" : "characters from a custom set");
+    if (a.min === a.max && a.min === 1) return "1 " + one;
+    if (a.min === a.max) return a.min + " " + many;
+    if (ur) return a.min + " se " + a.max + " " + many;
+    return "between " + a.min + " and " + a.max + " " + many;
+  }
+  function lengthPhrase(min, max, ur) {
+    if (min === max) return min + (ur ? " martaba" : " times");
+    return ur ? (min + " se " + max + " martaba") : ("between " + min + " and " + max + " times");
+  }
+  function plain(atoms, lang) {
+    const sep = lang === "ur" ? "; phir " : "; then ";
+    const parts = [];
+    for (let i = 0; i < atoms.length; i++) parts.push(describeAtom(atoms[i], lang));
+    return parts.join(sep) + ".";
+  }
+  function writeQuant(min, max) {
+    if (min === 1 && max === 1) return "";
+    if (min === max) return "{" + min + "}";
+    return "{" + min + "," + max + "}";
+  }
+  function escapeLiteral(s) {
+    let o = "";
+    for (let i = 0; i < s.length; i++) {
+      const ch = s.charAt(i);
+      if (ch === "\\" || ch === "[" || ch === "]" || ch === "{" || ch === "}") o += "\\";
+      o += ch;
+    }
+    return o;
+  }
+  function renderCustom(alpha) {
+    let o = "[";
+    for (let i = 0; i < alpha.length; ) {
+      let j = i;
+      while (j + 1 < alpha.length && alpha.charCodeAt(j + 1) === alpha.charCodeAt(j) + 1) j++;
+      if (j - i >= 2) o += alpha.charAt(i) + "-" + alpha.charAt(j);
+      else {
+        for (let k = i; k <= j; k++) {
+          const ch = alpha.charAt(k);
+          if (ch === "\\" || ch === "-" || ch === "]" || ch === "[") o += "\\";
+          o += ch;
+        }
+      }
+      i = j + 1;
+    }
+    return o + "]";
+  }
+  function format(atoms) {
+    let o = "";
+    for (let i = 0; i < atoms.length; i++) {
+      const a = atoms[i];
+      if (a.literal) o += escapeLiteral(a.literal);
+      else if (BY_ID[a.class]) o += BY_ID[a.class].mask;
+      else o += renderCustom(a.alphabet);
+      o += writeQuant(a.min, a.max);
+    }
+    return o;
+  }
+  function symbol(atoms) {
+    const toks = [];
+    for (let i = 0; i < atoms.length; i++) {
+      const a = atoms[i];
+      if (a.literal) {
+        if (a.min !== a.max) toks.push(a.literal + "{" + a.min + "," + a.max + "}");
+        else for (let n = 0; n < a.min; n++) for (let k = 0; k < a.literal.length; k++) toks.push(a.literal.charAt(k));
+        continue;
+      }
+      const sym = BY_ID[a.class] ? BY_ID[a.class].symbol : "*";
+      if (a.min !== a.max) toks.push(sym + "{" + a.min + "," + a.max + "}");
+      else for (let n = 0; n < a.min; n++) toks.push(sym);
+    }
+    return toks.join(" ");
+  }
+  function reading(code) {
+    const toks = [];
+    for (let i = 0; i < code.length; i++) {
+      const c = code.charCodeAt(i);
+      if (c >= 48 && c <= 57) toks.push("D");
+      else if (c >= 65 && c <= 90) toks.push("L");
+      else if (c >= 97 && c <= 122) toks.push("l");
+      else toks.push(code.charAt(i));
+    }
+    return toks.join(" ");
+  }
+  function b36(c) {
+    if (c >= 48 && c <= 57) return c - 48;
+    if (c >= 65 && c <= 90) return c - 65 + 10;
+    if (c >= 97 && c <= 122) return c - 97 + 10;
+    return -1;
+  }
+  function luhnOK(s) {
+    let sum = 0;
+    let alt = false;
+    for (let i = s.length - 1; i >= 0; i--) {
+      let d = s.charCodeAt(i) - 48;
+      if (d < 0 || d > 9) return false;
+      if (alt) {
+        d *= 2;
+        if (d > 9) d -= 9;
+      }
+      sum += d;
+      alt = !alt;
+    }
+    return sum % 10 === 0;
+  }
+  function luhnDigit(body) {
+    let sum = 0;
+    let alt = true;
+    for (let i = body.length - 1; i >= 0; i--) {
+      let d = body.charCodeAt(i) - 48;
+      if (alt) {
+        d *= 2;
+        if (d > 9) d -= 9;
+      }
+      sum += d;
+      alt = !alt;
+    }
+    return String.fromCharCode(48 + ((10 - (sum % 10)) % 10));
+  }
+  function sum10Digit(body) {
+    let sum = 0;
+    for (let i = 0; i < body.length; i++) sum += body.charCodeAt(i) - 48;
+    return String.fromCharCode(48 + (sum % 10));
+  }
+  function sum36Char(body) {
+    let sum = 0;
+    for (let i = 0; i < body.length; i++) sum += b36(body.charCodeAt(i));
+    const v = sum % 36;
+    return v < 10 ? String.fromCharCode(48 + v) : String.fromCharCode(65 + v - 10);
+  }
+  function allDigits(codes) {
+    for (let i = 0; i < codes.length; i++) for (let j = 0; j < codes[i].length; j++) {
+      const c = codes[i].charCodeAt(j);
+      if (c < 48 || c > 57) return false;
+    }
+    return true;
+  }
+  function allBase36(codes) {
+    for (let i = 0; i < codes.length; i++) for (let j = 0; j < codes[i].length; j++) if (b36(codes[i].charCodeAt(j)) < 0) return false;
+    return true;
+  }
+  function detectChecks(codes) {
+    if (codes.length < 3 || codes[0].length < 2) return [];
+    for (let i = 1; i < codes.length; i++) if (codes[i].length !== codes[0].length) return [];
+    const out = [];
+    if (allDigits(codes) && codes.every(luhnOK)) out.push({ id: "luhn", en: "Every sample passes a Luhn check on a final digit.", ur: "Har sample ke aakhri digit par Luhn check pass hota hai." });
+    if (allDigits(codes) && codes.every(function (s) { return sum10Digit(s.slice(0, -1)) === s.charAt(s.length - 1); })) {
+      out.push({ id: "sum-mod-10", en: "Every sample's last digit equals the sum of the earlier digits modulo 10.", ur: "Har sample ka aakhri digit pehle digits ke sum ka mod 10 hai." });
+    }
+    if (allBase36(codes) && codes.every(function (s) { return sum36Char(s.slice(0, -1)) === s.charAt(s.length - 1).toUpperCase(); })) {
+      out.push({ id: "sum-mod-36", en: "Every sample's last character equals the sum of the earlier base36 values modulo 36.", ur: "Har sample ka aakhri harf pehle base36 values ke sum ka mod 36 hai." });
+    }
+    return out;
+  }
+  function infer(samples, part) {
+    try {
+      const cleaned = cleanLines(samples || []);
+      if (!cleaned.length) fail("empty-input");
+      const ex = extract(cleaned, (part || "").trim());
+      const built = inferAtoms(ex.codes);
+      const checks = detectChecks(ex.codes);
+      return {
+        mask: format(built.atoms),
+        symbol: symbol(built.atoms),
+        plainEN: plain(built.atoms, "en"),
+        plainUR: plain(built.atoms, "ur"),
+        reading: reading(ex.codes[0]),
+        prefix: ex.prefix,
+        suffix: ex.suffix,
+        part: ex.part,
+        codes: ex.codes,
+        notes: built.notes,
+        checks: checks,
+        atoms: built.atoms
+      };
+    } catch (e) {
+      if (e && e.code) return { error: e.code };
+      throw e;
+    }
+  }
+  function normAlpha(s) {
+    const seen = new Uint8Array(128);
+    const arr = [];
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      if (c >= 128 || seen[c]) continue;
+      seen[c] = 1;
+      arr.push(c);
+    }
+    arr.sort(function (a, b) { return a - b; });
+    return String.fromCharCode.apply(null, arr);
+  }
+  function classID(alpha) {
+    for (let i = 0; i < CLASSES.length; i++) if (CLASSES[i][1] === alpha) return CLASSES[i][0];
+    return "custom";
+  }
+  function parse(mask) {
+    try {
+      if (!mask || !String(mask).trim()) fail("bad-mask");
+      const atoms = [];
+      let i = 0;
+      while (i < mask.length) {
+        if (mask.charAt(i) === "[") {
+          const parsed = parseClass(mask, i);
+          i = parsed.next;
+          let min = 1;
+          let max = 1;
+          if (i < mask.length && mask.charAt(i) === "{") {
+            const q = parseQuant(mask, i);
+            min = q.min; max = q.max; i = q.next;
+          }
+          const alpha = parsed.alpha;
+          atoms.push({ literal: "", class: classID(alpha), alphabet: alpha, min: min, max: max });
+          continue;
+        }
+        if (mask.charAt(i) === "{") fail("bad-mask");
+        let ch = mask.charAt(i);
+        i++;
+        if (ch === "\\") {
+          if (i >= mask.length) fail("bad-mask");
+          ch = mask.charAt(i);
+          i++;
+        }
+        let min = 1;
+        let max = 1;
+        if (i < mask.length && mask.charAt(i) === "{") {
+          const q = parseQuant(mask, i);
+          min = q.min; max = q.max; i = q.next;
+        }
+        atoms.push(litAtom(ch, min, max));
+      }
+      if (!atoms.length) fail("bad-mask");
+      return { atoms: mergeAtoms(atoms) };
+    } catch (e) {
+      if (e && e.code) return { error: e.code };
+      throw e;
+    }
+  }
+  function parseClass(mask, i) {
+    i++;
+    let chars = "";
+    if (i >= mask.length || mask.charAt(i) === "]") fail("bad-mask");
+    while (i < mask.length && mask.charAt(i) !== "]") {
+      if (mask.charAt(i) === "\\") {
+        if (i + 1 >= mask.length) fail("bad-mask");
+        chars += mask.charAt(i + 1);
+        i += 2;
+        continue;
+      }
+      if (i + 2 < mask.length && mask.charAt(i + 1) === "-" && mask.charAt(i + 2) !== "]") {
+        const start = mask.charCodeAt(i);
+        const end = mask.charCodeAt(i + 2);
+        if (end < start) fail("bad-mask");
+        for (let c = start; c <= end; c++) chars += String.fromCharCode(c);
+        i += 3;
+        continue;
+      }
+      chars += mask.charAt(i);
+      i++;
+    }
+    if (i >= mask.length || mask.charAt(i) !== "]") fail("bad-mask");
+    const alpha = normAlpha(chars);
+    if (!alpha) fail("bad-mask");
+    return { alpha: alpha, next: i + 1 };
+  }
+  function parseQuant(mask, i) {
+    i++;
+    const start = i;
+    while (i < mask.length && mask.charCodeAt(i) >= 48 && mask.charCodeAt(i) <= 57) i++;
+    if (i === start) fail("bad-mask");
+    let min = parseInt(mask.slice(start, i), 10);
+    let max = min;
+    if (i < mask.length && mask.charAt(i) === ",") {
+      i++;
+      const s2 = i;
+      while (i < mask.length && mask.charCodeAt(i) >= 48 && mask.charCodeAt(i) <= 57) i++;
+      if (i === s2) fail("bad-mask");
+      max = parseInt(mask.slice(s2, i), 10);
+    }
+    if (i >= mask.length || mask.charAt(i) !== "}" || min > max || max > MAX_ATOM) fail("bad-mask");
+    return { min: min, max: max, next: i + 1 };
+  }
+  function matches(atoms, s) {
+    function rec(i, rest) {
+      if (i === atoms.length) return rest === "";
+      const a = atoms[i];
+      if (a.literal) {
+        for (let n = a.min; n <= a.max; n++) {
+          const need = a.literal.repeat(n);
+          if (rest.startsWith(need) && rec(i + 1, rest.slice(need.length))) return true;
+        }
+        return false;
+      }
+      let limit = 0;
+      while (limit < rest.length && limit < a.max && a.alphabet.indexOf(rest.charAt(limit)) >= 0) limit++;
+      if (a.min > limit) return false;
+      for (let k = a.min; k <= limit; k++) if (rec(i + 1, rest.slice(k))) return true;
+      return false;
+    }
+    return rec(0, s);
+  }
+  function atomWays(a) {
+    if (a.literal) return BigInt(a.max - a.min + 1);
+    const n = BigInt(a.alphabet.length);
+    let sum = 0n;
+    for (let k = a.min; k <= a.max; k++) sum += k === 0 ? 1n : n ** BigInt(k);
+    return sum;
+  }
+  function spaceOf(atoms) {
+    let total = 1n;
+    for (let i = 0; i < atoms.length; i++) total *= atomWays(atoms[i]);
+    return total;
+  }
+  function outputSpace(atoms, apply) {
+    const s = spaceOf(atoms);
+    if (!apply || !atoms.length) return s;
+    const last = atoms[atoms.length - 1];
+    if (last.literal || last.min !== last.max || last.min < 1 || !last.alphabet) return s;
+    return s / BigInt(last.alphabet.length);
+  }
+  function randIndex(n) {
+    if (n <= 1) return 0;
+    if (n <= 256) {
+      const limit = 256 - (256 % n);
+      const buf = new Uint8Array(1);
+      while (true) {
+        crypto.getRandomValues(buf);
+        if (buf[0] < limit) return buf[0] % n;
+      }
+    }
+    const buf = new Uint32Array(1);
+    const max32 = 4294967296;
+    const limit = max32 - (max32 % n);
+    while (true) {
+      crypto.getRandomValues(buf);
+      if (buf[0] < limit) return buf[0] % n;
+    }
+  }
+  function randBelow(limit) {
+    if (limit <= 1n) return 0n;
+    const bits = limit.toString(2).length;
+    const bytes = Math.ceil(bits / 8);
+    const buf = new Uint8Array(bytes);
+    const max = 1n << BigInt(bytes * 8);
+    const reject = max - (max % limit);
+    while (true) {
+      crypto.getRandomValues(buf);
+      let n = 0n;
+      for (let i = 0; i < buf.length; i++) n = (n << 8n) | BigInt(buf[i]);
+      if (n < reject) return n % limit;
+    }
+  }
+  function pickLen(a) {
+    if (a.min === a.max) return a.min;
+    if (a.literal) return a.min + randIndex(a.max - a.min + 1);
+    let total = 0n;
+    const weights = [];
+    const base = BigInt(a.alphabet.length);
+    for (let k = a.min; k <= a.max; k++) {
+      const w = k === 0 ? 1n : base ** BigInt(k);
+      weights.push(w);
+      total += w;
+    }
+    let r = randBelow(total);
+    for (let i = 0; i < weights.length; i++) {
+      if (r < weights[i]) return a.min + i;
+      r -= weights[i];
+    }
+    return a.max;
+  }
+  function randomString(atoms) {
+    let s = "";
+    for (let i = 0; i < atoms.length; i++) {
+      const a = atoms[i];
+      const k = pickLen(a);
+      if (a.literal) s += a.literal.repeat(k);
+      else for (let n = 0; n < k; n++) s += a.alphabet.charAt(randIndex(a.alphabet.length));
+    }
+    return s;
+  }
+  function applyCheck(s, id) {
+    if (s.length < 2) return "";
+    const body = s.slice(0, -1);
+    if (id === "luhn") return allDigits([body]) ? body + luhnDigit(body) : "";
+    if (id === "sum-mod-10") return allDigits([body]) ? body + sum10Digit(body) : "";
+    if (id === "sum-mod-36") return allBase36([body]) ? body + sum36Char(body) : "";
+    return "";
+  }
+  function countsAgainst(code, id, apply) {
+    if (!apply) return true;
+    if (id === "luhn") return luhnOK(code);
+    if (id === "sum-mod-10") return sum10Digit(code.slice(0, -1)) === code.charAt(code.length - 1);
+    if (id === "sum-mod-36") return sum36Char(code.slice(0, -1)) === code.charAt(code.length - 1).toUpperCase();
+    return true;
+  }
+  function asCode(res, line) {
+    if (matches(res.atoms, line)) return line;
+    if ((res.prefix || res.suffix) && line.startsWith(res.prefix) && line.endsWith(res.suffix) && line.length >= res.prefix.length + res.suffix.length) {
+      const mid = line.slice(res.prefix.length, line.length - res.suffix.length);
+      if (matches(res.atoms, mid)) return mid;
+    }
+    return "";
+  }
+  function enumerate(atoms) {
+    const out = [];
+    const buf = [];
+    function rec(i) {
+      if (i === atoms.length) {
+        out.push(buf.join(""));
+        return;
+      }
+      const a = atoms[i];
+      if (a.literal) {
+        for (let k = a.min; k <= a.max; k++) {
+          const start = buf.length;
+          for (let t = 0; t < k; t++) buf.push(a.literal);
+          rec(i + 1);
+          buf.length = start;
+        }
+        return;
+      }
+      function walk(left) {
+        if (left === 0) {
+          rec(i + 1);
+          return;
+        }
+        for (let j = 0; j < a.alphabet.length; j++) {
+          buf.push(a.alphabet.charAt(j));
+          walk(left - 1);
+          buf.pop();
+        }
+      }
+      for (let k = a.min; k <= a.max; k++) walk(k);
+    }
+    rec(0);
+    return out;
+  }
+  function generate(res, opts) {
+    opts = opts || {};
+    const count = opts.count | 0;
+    if (count <= 0) return { error: "bad-count" };
+    if (!res || !res.atoms || !res.atoms.length) return { error: "empty-input" };
+    const apply = opts.check === "apply";
+    let checkID = "";
+    if (apply) {
+      const checks = res.checks || [];
+      if (!checks.length) return { error: "no-checksum" };
+      if (opts.checkID) {
+        if (!checks.some(function (c) { return c.id === opts.checkID; })) return { error: "bad-check" };
+        checkID = opts.checkID;
+      } else if (checks.length > 1) return { error: "many-checksums" };
+      else checkID = checks[0].id;
+    }
+    const forbidden = {};
+    let ignored = 0;
+    const lines = []
+      .concat(opts.exclude || [])
+      .concat(opts.keepSamples === false ? [] : (res.codes || []));
+    for (let i = 0; i < lines.length; i++) {
+      const line = String(lines[i]).trim();
+      if (!line) continue;
+      const code = asCode(res, line);
+      if (code) forbidden[code] = true;
+      else ignored++;
+    }
+    const space = outputSpace(res.atoms, apply);
+    let used = 0;
+    Object.keys(forbidden).forEach(function (code) { if (countsAgainst(code, checkID, apply)) used++; });
+    const remain = space - BigInt(used);
+    if (remain < BigInt(count)) {
+      return { error: "space", count: count, mask: format(res.atoms), space: space.toString(), used: used, remain: (remain < 0n ? 0n : remain).toString(), ignored: ignored };
+    }
+    const formatSpace = spaceOf(res.atoms);
+    let picked;
+    if (formatSpace <= BigInt(ENUM_LIMIT)) {
+      const all = enumerate(res.atoms);
+      const uniq = [];
+      const seen = {};
+      for (let i = 0; i < all.length; i++) {
+        let s = all[i];
+        if (apply) s = applyCheck(s, checkID);
+        if (!s || seen[s] || forbidden[s]) {
+          if (s) seen[s] = true;
+          continue;
+        }
+        seen[s] = true;
+        uniq.push(s);
+      }
+      if (uniq.length < count) return { error: "space", ignored: ignored };
+      for (let i = 0; i < count; i++) {
+        const j = i + randIndex(uniq.length - i);
+        const tmp = uniq[i];
+        uniq[i] = uniq[j];
+        uniq[j] = tmp;
+      }
+      picked = uniq.slice(0, count);
+    } else {
+      const seen = Object.assign({}, forbidden);
+      picked = [];
+      let streak = 0;
+      while (picked.length < count) {
+        let s = randomString(res.atoms);
+        if (apply) s = applyCheck(s, checkID);
+        if (!s || seen[s]) {
+          streak++;
+          if (streak > 100000) return { error: "too-dense", ignored: ignored };
+          continue;
+        }
+        streak = 0;
+        seen[s] = true;
+        picked.push(s);
+      }
+    }
+    const bare = !!opts.bare;
+    const embed = !bare && !!(res.prefix || res.suffix);
+    const out = [];
+    for (let i = 0; i < picked.length; i++) out.push(embed ? res.prefix + picked[i] + res.suffix : picked[i]);
+    return { lines: out, codes: picked, ignored: ignored };
+  }
+
+  const PatternGen = { infer: infer, generate: generate, matches: matches, parse: parse, format: format, luhnOK: luhnOK };
+  globalThis.PatternGen = PatternGen;
+
+  if (typeof document === "undefined") return;
+
+  const UI = {
+    en: {
+      lede: "Read a sample code or URL, review the pattern, then issue new strings in that same shape.",
+      banner: "These codes match a format. They are random, and they are not automatically valid. Store what you issue, and let your own server decide at redemption. Nothing on this page contacts the network. Secret signatures and HMACs are not guessed.",
+      step1: "1. Samples",
+      step2: "2. Pattern",
+      step3: "3. New codes",
+      samples: "Sample strings or URLs, one per line",
+      part: "Part to vary (leave blank to let the page choose)",
+      infer: "Show pattern",
+      example: "Use the example",
+      mask: "Mask (edit it before generating)",
+      symbol: "Symbol:",
+      reading: "Reading:",
+      count: "How many new codes?",
+      embed: "Put each new code back into the sample text",
+      keep: "Keep the samples out of the new list",
+      apply: "Calculate a detected public checksum (still not proof a code is valid)",
+      alg: "Which checksum",
+      exclude: "Already-issued codes, one per line",
+      go: "Generate",
+      download: "Download",
+      none: "No simple checksum detected (Luhn, digit sum, or base36 sum).",
+      formatOnly: "A checksum was detected. Leave the box above unchecked to keep the format only.",
+      template: "Template:",
+      tooMany: "This page stops at 1,000,000 codes. Use the pattern-gen command for more.",
+      working: "Generating…",
+      done: "Wrote ",
+      err: {
+        "empty-input": "Give at least one sample.",
+        "part-not-found": "That part is not in the sample.",
+        "part-ambiguous": "That part appears more than once. Choose a longer piece.",
+        "sample-shape": "The samples do not share a separator layout.",
+        "non-ascii": "Only ASCII codes are supported.",
+        "bad-mask": "That mask could not be read.",
+        "bad-count": "Quantity must be a whole number greater than zero.",
+        "space": "That quantity does not fit in the pattern.",
+        "no-checksum": "No public checksum was detected.",
+        "many-checksums": "More than one checksum matches. Choose one.",
+        "bad-check": "Unknown checksum.",
+        "too-dense": "Ask for fewer codes."
+      }
+    },
+    ur: {
+      lede: "Sample code ya URL dein, pattern dekhein, phir usi shakal ke naye strings banayein.",
+      banner: "Yeh codes sirf format match karte hain. Yeh random hain, aur khud-ba-khud valid nahi. Jo issue karein woh save karein, aur redemption par aapka server faisla kare. Is page se koi network call nahi hoti. Secret signature ya HMAC ka andaza nahi lagaya jata.",
+      step1: "1. Samples",
+      step2: "2. Pattern",
+      step3: "3. Naye codes",
+      samples: "Sample strings ya URL, har line par aik",
+      part: "Badalne wala hissa (khali chorain to page khud chunega)",
+      infer: "Pattern dikhayein",
+      example: "Example istemal karein",
+      mask: "Mask (generate se pehle badal sakte hain)",
+      symbol: "Nishaan:",
+      reading: "Padhai:",
+      count: "Kitne naye codes chahiye?",
+      embed: "Har naya code sample ke text mein wapas bithayein",
+      keep: "Samples nayi list mein na aayein",
+      apply: "Mila hua public checksum hisaab karein (yeh valid hone ki daleel nahi)",
+      alg: "Kaun sa checksum",
+      exclude: "Pehle se jaari codes, har line par aik",
+      go: "Banayein",
+      download: "Download",
+      none: "Koi sada checksum nahi mila (Luhn, digit sum, ya base36 sum).",
+      formatOnly: "Checksum mila hai. Sirf format rakhne ke liye upar wala khana khali chorain.",
+      template: "Template:",
+      tooMany: "Yeh page 1,000,000 codes par rukta hai. Us se zyada ke liye pattern-gen command istemal karein.",
+      working: "Ban rahe hain…",
+      done: "Likh diye: ",
+      err: {
+        "empty-input": "Kam az kam aik sample dein.",
+        "part-not-found": "Yeh hissa sample mein nahi mila.",
+        "part-ambiguous": "Yeh hissa ek se zyada dafa hai. Lamba hissa chunein.",
+        "sample-shape": "Samples ka separator layout aik jaisa nahi.",
+        "non-ascii": "Sirf ASCII codes chalenge.",
+        "bad-mask": "Mask parha nahi ja saka.",
+        "bad-count": "Miqdar sifar se bari mukammal adad honi chahiye.",
+        "space": "Itne codes is pattern mein nahi ban sakte.",
+        "no-checksum": "Koi public checksum nahi mila.",
+        "many-checksums": "Ek se zyada checksum match hote hain. Aik chunein.",
+        "bad-check": "Checksum ghalat hai.",
+        "too-dense": "Kam codes mangein."
+      }
+    }
+  };
+
+  const EXAMPLE = "anything/myproject_details/8DMAZ4HJ60KJC02QC7NX?anything&anything";
+  const EXAMPLE_PART = "8DMAZ4HJ60KJC02QC7NX";
+  let last = null;
+  let lastBlob = "";
+
+  function lang() { return document.getElementById("lang").value === "ur" ? "ur" : "en"; }
+  function T() { return UI[lang()]; }
+  function textOf(note) { return lang() === "ur" ? note.ur : note.en; }
+
+  function paintChrome() {
+    const t = T();
+    document.getElementById("lede").textContent = t.lede;
+    document.getElementById("banner").textContent = t.banner;
+    document.getElementById("step1").textContent = t.step1;
+    document.getElementById("step2").textContent = t.step2;
+    document.getElementById("step3").textContent = t.step3;
+    document.getElementById("labSamples").textContent = t.samples;
+    document.getElementById("labPart").textContent = t.part;
+    document.getElementById("infer").textContent = t.infer;
+    document.getElementById("example").textContent = t.example;
+    document.getElementById("labMask").textContent = t.mask;
+    document.getElementById("labSymbol").textContent = t.symbol;
+    document.getElementById("labReading").textContent = t.reading;
+    document.getElementById("labCount").textContent = t.count;
+    document.getElementById("labEmbed").textContent = t.embed;
+    document.getElementById("labKeep").textContent = t.keep;
+    document.getElementById("labApply").textContent = t.apply;
+    document.getElementById("labAlg").textContent = t.alg;
+    document.getElementById("labExclude").textContent = t.exclude;
+    document.getElementById("go").textContent = t.go;
+    document.getElementById("download").textContent = t.download;
+    if (last && !last.error) showResult(last);
+  }
+
+  function showResult(res) {
+    const t = T();
+    document.getElementById("plain").textContent = lang() === "ur" ? res.plainUR : res.plainEN;
+    const notes = document.getElementById("notes");
+    notes.textContent = "";
+    (res.notes || []).forEach(function (n) {
+      const p = document.createElement("p");
+      p.className = "note";
+      p.textContent = textOf(n);
+      notes.appendChild(p);
+    });
+    const checks = document.getElementById("checks");
+    checks.textContent = "";
+    (res.checks || []).forEach(function (n) {
+      const p = document.createElement("p");
+      p.className = "note";
+      p.textContent = textOf(n);
+      checks.appendChild(p);
+    });
+    document.getElementById("checkLine").textContent = (res.checks || []).length ? t.formatOnly : t.none;
+    document.getElementById("symbol").textContent = res.symbol;
+    document.getElementById("reading").textContent = res.reading;
+    const mask = document.getElementById("mask");
+    if (document.activeElement !== mask) mask.value = res.mask;
+    const tmpl = document.getElementById("template");
+    if (res.prefix || res.suffix) tmpl.textContent = t.template + " " + res.prefix + "{code}" + res.suffix;
+    else tmpl.textContent = "";
+    const alg = document.getElementById("alg");
+    alg.textContent = "";
+    (res.checks || []).forEach(function (c) {
+      const opt = document.createElement("option");
+      opt.value = c.id;
+      opt.textContent = c.id;
+      alg.appendChild(opt);
+    });
+    document.getElementById("algRow").hidden = (res.checks || []).length < 2;
+    document.getElementById("apply").disabled = !(res.checks || []).length;
+    document.getElementById("review").hidden = false;
+    document.getElementById("make").hidden = false;
+  }
+
+  function doInfer() {
+    const samples = document.getElementById("samples").value.split(/\r?\n/);
+    const part = document.getElementById("part").value;
+    const res = PatternGen.infer(samples, part);
+    const err = document.getElementById("inferErr");
+    if (res.error) {
+      last = null;
+      err.textContent = T().err[res.error] || res.error;
+      document.getElementById("review").hidden = true;
+      document.getElementById("make").hidden = true;
+      return;
+    }
+    err.textContent = "";
+    last = res;
+    document.getElementById("mask").value = res.mask;
+    if (!document.getElementById("part").value) document.getElementById("part").value = res.part;
+    showResult(res);
+  }
+
+  function doGenerate() {
+    const t = T();
+    const status = document.getElementById("genStatus");
+    if (!last) return;
+    const count = parseInt(document.getElementById("count").value, 10);
+    if (!count || count < 1) {
+      status.textContent = t.err["bad-count"];
+      return;
+    }
+    if (count > 1000000) {
+      status.textContent = t.tooMany;
+      return;
+    }
+    const parsed = PatternGen.parse(document.getElementById("mask").value.trim());
+    if (parsed.error) {
+      status.textContent = t.err["bad-mask"];
+      return;
+    }
+    const res = Object.assign({}, last, { atoms: parsed.atoms, mask: PatternGen.format(parsed.atoms) });
+    document.getElementById("mask").value = res.mask;
+    status.textContent = t.working;
+    const exclude = document.getElementById("exclude").value.split(/\r?\n/);
+    const bare = !document.getElementById("embed").checked;
+    const keep = document.getElementById("keep").checked;
+    const check = document.getElementById("apply").checked ? "apply" : "format";
+    const checkID = document.getElementById("alg").value;
+    setTimeout(function () {
+      const made = PatternGen.generate(res, {
+        count: count,
+        exclude: exclude,
+        bare: bare,
+        keepSamples: keep,
+        check: check,
+        checkID: checkID
+      });
+      if (made.error) {
+        let msg = t.err[made.error] || made.error;
+        if (made.error === "space" && made.remain !== undefined) msg += " (" + made.remain + ")";
+        status.textContent = msg;
+        return;
+      }
+      const text = made.lines.join("\n") + "\n";
+      const shown = made.lines.length > 200 ? made.lines.slice(0, 100).join("\n") + "\n…" : text;
+      document.getElementById("output").value = shown;
+      lastBlob = text;
+      document.getElementById("download").hidden = false;
+      status.textContent = t.done + made.lines.length;
+    }, 0);
+  }
+
+  function download() {
+    if (!lastBlob) return;
+    const blob = new Blob([lastBlob], { type: "text/plain" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "codes.txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  document.getElementById("lang").addEventListener("change", paintChrome);
+  document.getElementById("infer").addEventListener("click", doInfer);
+  document.getElementById("example").addEventListener("click", function () {
+    document.getElementById("samples").value = EXAMPLE;
+    document.getElementById("part").value = EXAMPLE_PART;
+    doInfer();
+  });
+  document.getElementById("go").addEventListener("click", doGenerate);
+  document.getElementById("download").addEventListener("click", download);
+  paintChrome();
+})();
+</script>
+</body>
+</html>
