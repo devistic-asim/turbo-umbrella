@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-06T06:41:08.212Z",
+  "syncedAt": "2026-12-06T20:07:08.962Z",
   "mode": "snapshot",
   "country": "Pakistan",
   "keywords": "",
@@ -79,8 +79,8 @@
       "id": "fpsc",
       "name": "FPSC",
       "href": "https://fpsc.gov.pk/",
-      "status": "error",
-      "reason": "fetch failed",
+      "status": "not_available",
+      "reason": "HTTPS certificate could not be verified, so the site was not fetched. unable to verify the first certificate",
       "parserHealth": "failed",
       "fetched": 0,
       "kept": 0
@@ -99,8 +99,8 @@
       "id": "rozee",
       "name": "Rozee.pk",
       "href": "https://www.rozee.pk/government-jobs",
-      "status": "error",
-      "reason": "HTTP 404",
+      "status": "blocked",
+      "reason": "The site returned a bot challenge. It was not bypassed.",
       "parserHealth": "failed",
       "fetched": 0,
       "kept": 0
@@ -119,8 +119,8 @@
       "id": "njp",
       "name": "National Job Portal",
       "href": "https://njp.gov.pk/",
-      "status": "error",
-      "reason": "fetch failed",
+      "status": "not_available",
+      "reason": "HTTPS certificate could not be verified, so the site was not fetched. unable to verify the first certificate",
       "parserHealth": "failed",
       "fetched": 0,
       "kept": 0
