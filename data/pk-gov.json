@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-10T13:49:38.501Z",
+  "syncedAt": "2026-12-11T09:01:31.477Z",
   "mode": "snapshot",
   "country": "Pakistan",
   "keywords": "",
@@ -30,9 +30,9 @@
       "name": "SPSC",
       "href": "https://spsc.gov.pk/",
       "status": "empty",
-      "reason": "The page was read (7 items) but none are open under the date rules. robots.txt allows this path.",
+      "reason": "The page was read (8 items) but none are open under the date rules. robots.txt allows this path.",
       "parserHealth": "ok",
-      "fetched": 7,
+      "fetched": 8,
       "kept": 0
     },
     {
@@ -100,7 +100,7 @@
       "name": "Rozee.pk",
       "href": "https://www.rozee.pk/government-jobs",
       "status": "error",
-      "reason": "HTTP 404",
+      "reason": "The request timed out.",
       "parserHealth": "failed",
       "fetched": 0,
       "kept": 0
