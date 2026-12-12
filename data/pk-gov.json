@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-11T09:01:31.477Z",
+  "syncedAt": "2026-12-12T05:31:40.092Z",
   "mode": "snapshot",
   "country": "Pakistan",
   "keywords": "",
@@ -59,9 +59,9 @@
       "id": "nts",
       "name": "NTS",
       "href": "https://www.nts.org.pk/new/",
-      "status": "not_available",
-      "reason": "The public NTS page lists tests and products, not dated government vacancies.",
-      "parserHealth": "ok",
+      "status": "blocked",
+      "reason": "The site returned a bot challenge. It was not bypassed.",
+      "parserHealth": "failed",
       "fetched": 0,
       "kept": 0
     },
@@ -99,8 +99,8 @@
       "id": "rozee",
       "name": "Rozee.pk",
       "href": "https://www.rozee.pk/government-jobs",
-      "status": "error",
-      "reason": "The request timed out.",
+      "status": "blocked",
+      "reason": "The site returned a bot challenge. It was not bypassed.",
       "parserHealth": "failed",
       "fetched": 0,
       "kept": 0
