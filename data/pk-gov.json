@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-17T05:14:04.110Z",
+  "syncedAt": "2026-12-17T12:41:37.394Z",
   "mode": "snapshot",
   "country": "Pakistan",
   "keywords": "",
@@ -22,7 +22,7 @@
       "status": "ok",
       "reason": "No usable robots.txt was published.",
       "parserHealth": "ok",
-      "fetched": 10,
+      "fetched": 11,
       "kept": 1
     },
     {
