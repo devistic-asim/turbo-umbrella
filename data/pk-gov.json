@@ -1,19 +1,19 @@
 {
-  "syncedAt": "2026-12-18T12:16:59.192Z",
+  "syncedAt": "2026-12-18T21:44:17.008Z",
   "mode": "snapshot",
   "country": "Pakistan",
   "keywords": "",
-  "jobCount": 2,
+  "jobCount": 0,
   "sources": [
     {
       "id": "jobs-gov-pk",
       "name": "jobs.gov.pk",
       "href": "https://jobs.gov.pk/JobSeeker/JobSeekerJobs",
-      "status": "ok",
+      "status": "empty",
       "reason": "No CV keywords were available, so the public live list was used.",
       "parserHealth": "ok",
-      "fetched": 18,
-      "kept": 2
+      "fetched": 16,
+      "kept": 0
     },
     {
       "id": "kppsc",
@@ -50,9 +50,9 @@
       "name": "ETEA",
       "href": "https://www.etea.edu.pk/",
       "status": "not_available",
-      "reason": "Found 6 advertisement titles in the page, but the closing dates are only inside images, so none are listed.",
-      "parserHealth": "degraded",
-      "fetched": 6,
+      "reason": "No machine-readable advertisement list was found.",
+      "parserHealth": "failed",
+      "fetched": 0,
       "kept": 0
     },
     {
@@ -99,8 +99,8 @@
       "id": "rozee",
       "name": "Rozee.pk",
       "href": "https://www.rozee.pk/government-jobs",
-      "status": "blocked",
-      "reason": "The site returned a bot challenge. It was not bypassed.",
+      "status": "error",
+      "reason": "HTTP 404",
       "parserHealth": "failed",
       "fetched": 0,
       "kept": 0
@@ -126,38 +126,5 @@
       "kept": 0
     }
   ],
-  "jobs": [
-    {
-      "title": "Short-Term Consultant (Admn. & Operations)",
-      "company": "National Vocational And Technical Training Commission",
-      "sector": "government",
-      "mode": "onsite",
-      "location": "Islamabad, Pakistan",
-      "postedAt": "2026-12-03",
-      "expiresAt": "2026-12-18",
-      "url": "https://jobs.gov.pk/JobSeeker/ViewJobDetails/129acf20-6a5c-49e8-ae1a-08dcc051e55e?orgId=49679fd7-ecff-4ba7-9567-7e5d9321d175&jobId=9f8efb08-7e04-49cd-607c-08df510c26b3",
-      "source": "jobs.gov.pk",
-      "tags": [],
-      "grade": null,
-      "country": "Pakistan",
-      "dateBasis": "posted"
-    },
-    {
-      "title": "Director General (BS-20)",
-      "company": "National Vocational And Technical Training Commission",
-      "sector": "government",
-      "mode": "onsite",
-      "location": "Any where in Pakistan",
-      "postedAt": "2026-12-03",
-      "expiresAt": "2026-12-18",
-      "url": "https://jobs.gov.pk/JobSeeker/ViewJobDetails/129acf20-6a5c-49e8-ae1a-08dcc051e55e?orgId=49679fd7-ecff-4ba7-9567-7e5d9321d175&jobId=e7792289-c255-48a3-607d-08df510c26b3",
-      "source": "jobs.gov.pk",
-      "tags": [
-        "BPS-20"
-      ],
-      "grade": "BPS-20",
-      "country": "Pakistan",
-      "dateBasis": "posted"
-    }
-  ]
+  "jobs": []
 }
