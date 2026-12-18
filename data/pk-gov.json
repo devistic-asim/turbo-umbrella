@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-18T04:40:38.637Z",
+  "syncedAt": "2026-12-18T12:16:59.192Z",
   "mode": "snapshot",
   "country": "Pakistan",
   "keywords": "",
@@ -20,9 +20,9 @@
       "name": "KPPSC",
       "href": "https://www.kppsc.gov.pk/advertisement",
       "status": "empty",
-      "reason": "The page was read (7 items) but none are open under the date rules. No usable robots.txt was published.",
+      "reason": "The page was read (8 items) but none are open under the date rules. No usable robots.txt was published.",
       "parserHealth": "ok",
-      "fetched": 7,
+      "fetched": 8,
       "kept": 0
     },
     {
@@ -99,8 +99,8 @@
       "id": "rozee",
       "name": "Rozee.pk",
       "href": "https://www.rozee.pk/government-jobs",
-      "status": "error",
-      "reason": "HTTP 404",
+      "status": "blocked",
+      "reason": "The site returned a bot challenge. It was not bypassed.",
       "parserHealth": "failed",
       "fetched": 0,
       "kept": 0
