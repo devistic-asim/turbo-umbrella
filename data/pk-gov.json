@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-17T21:55:15.331Z",
+  "syncedAt": "2026-12-18T04:40:38.637Z",
   "mode": "snapshot",
   "country": "Pakistan",
   "keywords": "",
-  "jobCount": 3,
+  "jobCount": 2,
   "sources": [
     {
       "id": "jobs-gov-pk",
@@ -19,11 +19,11 @@
       "id": "kppsc",
       "name": "KPPSC",
       "href": "https://www.kppsc.gov.pk/advertisement",
-      "status": "ok",
-      "reason": "No usable robots.txt was published.",
+      "status": "empty",
+      "reason": "The page was read (7 items) but none are open under the date rules. No usable robots.txt was published.",
       "parserHealth": "ok",
-      "fetched": 11,
-      "kept": 1
+      "fetched": 7,
+      "kept": 0
     },
     {
       "id": "spsc",
@@ -99,8 +99,8 @@
       "id": "rozee",
       "name": "Rozee.pk",
       "href": "https://www.rozee.pk/government-jobs",
-      "status": "blocked",
-      "reason": "The site returned a bot challenge. It was not bypassed.",
+      "status": "error",
+      "reason": "HTTP 404",
       "parserHealth": "failed",
       "fetched": 0,
       "kept": 0
@@ -158,21 +158,6 @@
       "grade": "BPS-20",
       "country": "Pakistan",
       "dateBasis": "posted"
-    },
-    {
-      "title": "ADVERTISEMENT NO. 10/2026 [Last Date & Time: 17-12-2026 at 05:00 PM]",
-      "company": "Khyber Pakhtunkhwa Public Service Commission",
-      "sector": "government",
-      "mode": "onsite",
-      "location": "Khyber Pakhtunkhwa, Pakistan",
-      "postedAt": null,
-      "expiresAt": "2026-12-17",
-      "url": "https://www.kppsc.gov.pk/public/assets/adarchive/files/Advertisement_No_10_2026.pdf",
-      "source": "KPPSC",
-      "tags": [],
-      "grade": null,
-      "country": "Pakistan",
-      "dateBasis": "closing"
     }
   ]
 }
