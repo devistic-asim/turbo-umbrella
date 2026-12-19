@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-19T16:46:43.624Z",
+  "syncedAt": "2026-12-19T21:01:19.008Z",
   "mode": "snapshot",
   "country": "Pakistan",
   "keywords": "",
@@ -40,7 +40,7 @@
       "name": "BPSC",
       "href": "https://bpsc.gob.pk/BPSC/pages?jobs",
       "status": "empty",
-      "reason": "The page was read (60 items) but none are open under the date rules. robots.txt could not be read (The operation was aborted due to timeout).",
+      "reason": "The page was read (60 items) but none are open under the date rules. No usable robots.txt was published.",
       "parserHealth": "ok",
       "fetched": 60,
       "kept": 0
@@ -50,9 +50,9 @@
       "name": "ETEA",
       "href": "https://www.etea.edu.pk/",
       "status": "not_available",
-      "reason": "Found 6 advertisement titles in the page, but the closing dates are only inside images, so none are listed.",
-      "parserHealth": "degraded",
-      "fetched": 6,
+      "reason": "No machine-readable advertisement list was found.",
+      "parserHealth": "failed",
+      "fetched": 0,
       "kept": 0
     },
     {
