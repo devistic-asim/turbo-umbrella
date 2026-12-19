@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-19T11:42:30.041Z",
+  "syncedAt": "2026-12-19T16:46:43.624Z",
   "mode": "snapshot",
   "country": "Pakistan",
   "keywords": "",
@@ -40,7 +40,7 @@
       "name": "BPSC",
       "href": "https://bpsc.gob.pk/BPSC/pages?jobs",
       "status": "empty",
-      "reason": "The page was read (60 items) but none are open under the date rules. No usable robots.txt was published.",
+      "reason": "The page was read (60 items) but none are open under the date rules. robots.txt could not be read (The operation was aborted due to timeout).",
       "parserHealth": "ok",
       "fetched": 60,
       "kept": 0
