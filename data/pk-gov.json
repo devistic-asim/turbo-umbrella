@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-21T04:47:54.433Z",
+  "syncedAt": "2026-12-21T14:40:30.313Z",
   "mode": "snapshot",
   "country": "Pakistan",
   "keywords": "",
@@ -50,9 +50,9 @@
       "name": "ETEA",
       "href": "https://www.etea.edu.pk/",
       "status": "not_available",
-      "reason": "No machine-readable advertisement list was found.",
-      "parserHealth": "failed",
-      "fetched": 0,
+      "reason": "Found 6 advertisement titles in the page, but the closing dates are only inside images, so none are listed.",
+      "parserHealth": "degraded",
+      "fetched": 6,
       "kept": 0
     },
     {
