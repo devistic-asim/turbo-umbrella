@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T14:39:40.002Z",
+  "generatedAt": "2026-12-22T00:13:47.545Z",
   "monthLabel": "December 2026",
   "sources": [
     {
@@ -9,8 +9,8 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2026-12-21T14:39:33.052Z",
-      "jobCount": 129,
+      "fetchedAt": "2026-12-22T00:13:41.411Z",
+      "jobCount": 128,
       "note": "No Access-Control-Allow-Origin header, so the browser cannot call Himalayas. This snapshot searched 12 recent pages for software, developer, and devops."
     },
     {
@@ -20,9 +20,9 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2026-12-21T14:39:37.482Z",
-      "jobCount": 18,
-      "note": "No CORS header. The public feed is small. Only software-engineering titles from the current month are kept (20 matched a software title before the date filter)."
+      "fetchedAt": "2026-12-22T00:13:46.895Z",
+      "jobCount": 19,
+      "note": "No CORS header. The public feed is small. Only software-engineering titles from the current month are kept (21 matched a software title before the date filter)."
     },
     {
       "id": "arbeitnow-uk",
@@ -31,8 +31,8 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2026-12-21T14:39:38.022Z",
-      "jobCount": 16,
+      "fetchedAt": "2026-12-22T00:13:47.376Z",
+      "jobCount": 20,
       "note": "A browser request is rejected (403 and no CORS header when an Origin is sent). The scheduled job reads the first page directly and keeps software titles from the current month."
     },
     {
@@ -129,41 +129,45 @@
       ]
     },
     {
-      "title": "Product Test Engineer",
-      "company": "Cirruslogic",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "Edinburgh",
-      "postedAt": "2026-12-20T15:55:51.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/cirruslogic/product-test-engineer-edinburgh-273622",
-      "source": "Arbeitnow UK",
-      "tags": []
-    },
-    {
-      "title": "Software Engineer II - Kibana Platform Security",
-      "company": "Elastic",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "United Kingdom",
-      "postedAt": "2026-12-20T15:55:49.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/elastic/software-engineer-ii-kibana-platform-security-439503",
-      "source": "Arbeitnow UK",
-      "tags": []
-    },
-    {
-      "title": "Forward Deployed Software Engineer",
-      "company": "Encord",
+      "title": "Site Reliability Engineer",
+      "company": "Deepl",
       "sector": "private",
       "mode": "onsite",
       "location": "London",
-      "postedAt": "2026-12-20T09:40:17.000Z",
+      "postedAt": "2026-12-21T18:40:19.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/encord/forward-deployed-software-engineer-london-464635",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/deepl/site-reliability-engineer-london-318547",
       "source": "Arbeitnow UK",
       "tags": [
-        "GTM"
+        "SRE"
+      ]
+    },
+    {
+      "title": "Engineering Manager - Unified Platform",
+      "company": "Deliveroo",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2026-12-21T21:55:27.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/deliveroo/engineering-manager-unified-platform-london-330066",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Support Engineering"
+      ]
+    },
+    {
+      "title": "Software Platform Engineer, EU Traffic",
+      "company": "Deliveroo",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2026-12-21T21:55:27.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/deliveroo/software-platform-engineer-eu-traffic-london-466495",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Engineering (Infra)"
       ]
     },
     {
@@ -181,17 +185,17 @@
       ]
     },
     {
-      "title": "AI Engineer",
-      "company": "Juro",
+      "title": "Senior FullStack Engineer",
+      "company": "Gorgias",
       "sector": "private",
       "mode": "onsite",
-      "location": "London (UK)",
-      "postedAt": "2026-12-20T09:40:14.000Z",
+      "location": "United Kingdom | Remote",
+      "postedAt": "2026-12-21T18:40:23.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/juro/ai-engineer-london-28767",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/gorgias/senior-fullstack-engineer-uk-242548",
       "source": "Arbeitnow UK",
       "tags": [
-        "PDE"
+        "Engineering"
       ]
     },
     {
@@ -223,17 +227,59 @@
       ]
     },
     {
-      "title": "Senior Software Engineer, AeroParker",
-      "company": "Metropolis",
+      "title": "Senior Software Engineer (Agentic Search) – Web Rendering (Chromium)",
+      "company": "Nebius",
       "sector": "private",
       "mode": "onsite",
-      "location": "Stockport",
-      "postedAt": "2026-12-20T15:55:51.000Z",
+      "location": "United Kingdom",
+      "postedAt": "2026-12-21T21:55:30.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/metropolis/senior-software-engineer-aeroparker-stockport-323771",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/nebius/senior-software-engineer-agentic-search-web-rendering-chromium-45044",
       "source": "Arbeitnow UK",
       "tags": [
-        "Application Development"
+        "Agentic Search"
+      ]
+    },
+    {
+      "title": "Future Opportunity: Solutions Architect - Consultant",
+      "company": "Opencast",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Hybrid - Newcastle, Edinburgh, Glasgow, Leeds, Manchester, Birmingham, Bristol, London",
+      "postedAt": "2026-12-21T18:27:00.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/opencast/future-opportunity-solutions-architect-consultant-hybrid-newcastle-edinburgh-glasgow-leeds-manchester-birmingham-bristol-london-18728",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Solutions Architecture"
+      ]
+    },
+    {
+      "title": "Data Solutions Architect",
+      "company": "Peregrine",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "United Kingdom",
+      "postedAt": "2026-12-21T15:55:26.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/peregrine/data-solutions-architect-66147",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Experienced - Technology"
+      ]
+    },
+    {
+      "title": "ERP Solutions Architect",
+      "company": "Peregrine",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "United Kingdom",
+      "postedAt": "2026-12-21T15:55:26.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/peregrine/erp-solutions-architect-234429",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Experienced - Technology"
       ]
     },
     {
@@ -265,6 +311,20 @@
       ]
     },
     {
+      "title": "Senior Software Engineer (.NET)",
+      "company": "Ripple",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2026-12-21T18:55:28.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/ripple/senior-software-engineer-net-london-312245",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "C#"
+      ]
+    },
+    {
       "title": "Senior Machine Learning Engineer, Search & Recommendations",
       "company": "Roku",
       "sector": "private",
@@ -279,31 +339,31 @@
       ]
     },
     {
-      "title": "Senior Data Platform Engineer",
-      "company": "Schonfeld",
+      "title": "Lead/Principal Data Engineer",
+      "company": "Sahajsoftware",
       "sector": "private",
       "mode": "onsite",
       "location": "London",
-      "postedAt": "2026-12-20T09:55:18.000Z",
+      "postedAt": "2026-12-21T21:55:30.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/schonfeld/senior-data-platform-engineer-london-114374",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/sahajsoftware/lead-principal-data-engineer-london-183016",
       "source": "Arbeitnow UK",
       "tags": [
         "Data Engineering"
       ]
     },
     {
-      "title": "Infrastructure Engineer, Data",
-      "company": "Telnyx",
+      "title": "Lead / Principal Engineer - Full Stack",
+      "company": "Sahajsoftware",
       "sector": "private",
       "mode": "onsite",
       "location": "London",
-      "postedAt": "2026-12-20T09:55:22.000Z",
+      "postedAt": "2026-12-21T21:55:30.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/telnyx/infrastructure-engineer-data-london-48914",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/sahajsoftware/lead-principal-engineer-full-stack-london-305883",
       "source": "Arbeitnow UK",
       "tags": [
-        "Infrastructure Engineering"
+        "Full Stack Development"
       ]
     },
     {
@@ -394,6 +454,38 @@
         "Azure",
         "DevOps",
         "SRE"
+      ]
+    },
+    {
+      "title": "Real-Time Software Engineer",
+      "company": "Allot",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Spain",
+      "postedAt": "2026-12-21T20:30:26.000Z",
+      "expiresAt": "2027-02-19T20:30:26.000Z",
+      "url": "https://himalayas.app/companies/allot/jobs/real-time-software-engineer?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Real-Time-Systems-Engineer",
+        "Software-Engineer",
+        "Network-Software-Engineer",
+        "Systems-Software-Engineer",
+        "C-C++-Developer"
+      ]
+    },
+    {
+      "title": "Software Engineer – Linux Systems & Cloud Platform",
+      "company": "Allot",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Spain",
+      "postedAt": "2026-12-21T17:11:40.000Z",
+      "expiresAt": "2027-02-19T17:11:40.000Z",
+      "url": "https://himalayas.app/companies/allot/jobs/software-engineer-linux-systems-cloud-platform?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Linux"
       ]
     },
     {
@@ -721,20 +813,6 @@
       ]
     },
     {
-      "title": "Software Engineer | Remoto (Sao Paulo, São Paulo, BR Brasil, 4711-130)",
-      "company": "Cargill",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Brazil",
-      "postedAt": "2026-12-20T04:20:23.000Z",
-      "expiresAt": "2027-02-18T04:20:23.000Z",
-      "url": "https://himalayas.app/companies/cargill/jobs/software-engineer-remoto-sao-paulo-sao-paulo-br-brasil-4711-130?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "DevOps"
-      ]
-    },
-    {
       "title": "Software Engineer | Remoto (Sao Paulo, Sao Paulo, BR Brazil, 4711-130)",
       "company": "Cargill",
       "sector": "private",
@@ -798,23 +876,6 @@
         "BI-Developer",
         "Data-Analyst",
         "Reporting-Developer"
-      ]
-    },
-    {
-      "title": "Full Stack Developer",
-      "company": "Client First Technologies",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-20T10:34:17.000Z",
-      "expiresAt": "2027-02-18T10:34:16.000Z",
-      "url": "https://himalayas.app/companies/client-first-technologies/jobs/full-stack-developer?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Full-Stack-Developer",
-        "Software-Engineer",
-        "Web-Developer",
-        "Test-Engineer"
       ]
     },
     {
@@ -904,21 +965,6 @@
       "source": "Himalayas",
       "tags": [
         "C#"
-      ]
-    },
-    {
-      "title": "Desenvolvedor(a) Mobile Sênior (iOS / Android) [Remoto - Brasil]",
-      "company": "DB Services",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Brazil",
-      "postedAt": "2026-12-20T04:56:53.000Z",
-      "expiresAt": "2027-02-18T04:56:52.000Z",
-      "url": "https://himalayas.app/companies/db-services/jobs/desenvolvedor-a-mobile-senior-ios-android-remoto-brasil?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Android",
-        "iOS"
       ]
     },
     {
@@ -1091,23 +1137,6 @@
       ]
     },
     {
-      "title": "Principal Engineer, Product Software",
-      "company": "Equinix",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-20T11:47:58.000Z",
-      "expiresAt": "2027-02-18T11:47:57.000Z",
-      "url": "https://himalayas.app/companies/equinix/jobs/principal-engineer-product-software?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Principal-Engineer",
-        "Software-Engineer",
-        "Platform-Engineer",
-        "Infrastructure-Engineer"
-      ]
-    },
-    {
       "title": "Junior Infrastructure Engineer",
       "company": "Equitable Earth",
       "sector": "private",
@@ -1228,6 +1257,35 @@
       ]
     },
     {
+      "title": "Staff Backend Engineer (Go), Application Lifecycle",
+      "company": "GitLab",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United Kingdom",
+      "postedAt": "2026-12-21T20:01:10.000Z",
+      "expiresAt": "2027-02-19T20:01:09.000Z",
+      "url": "https://himalayas.app/companies/gitlab-com/jobs/staff-backend-engineer-go-application-lifecycle?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Git",
+        "DevOps"
+      ]
+    },
+    {
+      "title": "Staff Software Engineer (Go), Security Platform: Secrets Manager",
+      "company": "GitLab",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Poland",
+      "postedAt": "2026-12-21T23:32:36.000Z",
+      "expiresAt": "2027-02-19T23:32:35.000Z",
+      "url": "https://himalayas.app/companies/gitlab-com/jobs/staff-software-engineer-go-security-platform-secrets-manager?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Git"
+      ]
+    },
+    {
       "title": "Automation Engineer (m/w/d)",
       "company": "group24 AG",
       "sector": "private",
@@ -1255,20 +1313,6 @@
         "Analytics-Engineer",
         "Software-Engineer",
         "Data-Engineer"
-      ]
-    },
-    {
-      "title": "Analista Programador iOS SR",
-      "company": "Grupo SysMap",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Brazil",
-      "postedAt": "2026-12-20T10:37:34.000Z",
-      "expiresAt": "2027-02-18T10:37:34.000Z",
-      "url": "https://himalayas.app/companies/grupo-sysmap/jobs/analista-programador-ios-sr?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "iOS"
       ]
     },
     {
@@ -1457,6 +1501,20 @@
       ]
     },
     {
+      "title": "Amazon Connect Developer",
+      "company": "Miratech",
+      "sector": "private",
+      "mode": "remote",
+      "location": "India",
+      "postedAt": "2026-12-21T23:09:46.000Z",
+      "expiresAt": "2027-02-19T23:09:45.000Z",
+      "url": "https://himalayas.app/companies/miratech/jobs/amazon-connect-developer?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "AWS"
+      ]
+    },
+    {
       "title": "Junior DevOps Engineer",
       "company": "Miratech",
       "sector": "private",
@@ -1468,6 +1526,22 @@
       "source": "Himalayas",
       "tags": [
         "DevOps"
+      ]
+    },
+    {
+      "title": "Site Reliability Engineer - AWS & Observability",
+      "company": "Miratech",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2026-12-21T15:56:21.000Z",
+      "expiresAt": "2027-02-19T15:56:20.000Z",
+      "url": "https://himalayas.app/companies/miratech/jobs/site-reliability-engineer-aws-observability?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "AWS",
+        "DevOps",
+        "SRE"
       ]
     },
     {
@@ -1719,22 +1793,6 @@
       ]
     },
     {
-      "title": "RPA Developer – Microsoft Power Automate (Remote/WFH)",
-      "company": "PLACE",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Philippines",
-      "postedAt": "2026-12-20T17:20:38.000Z",
-      "expiresAt": "2027-02-18T17:20:37.000Z",
-      "url": "https://himalayas.app/companies/place/jobs/rpa-developer-microsoft-power-automate-remote-wfh?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "RPA-Developer",
-        "Automation-Engineer",
-        "Power-Platform-Developer"
-      ]
-    },
-    {
       "title": "Senior ServiceNow Developer",
       "company": "PLATO",
       "sector": "private",
@@ -1747,6 +1805,24 @@
       "tags": [
         "ServiceNow-Developer",
         "ServiceNow-Engineer"
+      ]
+    },
+    {
+      "title": "Back-End Software and Database Engineer",
+      "company": "Prima Chefs Inc",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2026-12-21T14:35:51.000Z",
+      "expiresAt": "2027-02-19T14:35:50.000Z",
+      "url": "https://himalayas.app/companies/prima-chefs-inc/jobs/back-end-software-and-database-engineer?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Backend-Engineer",
+        "Database-Engineer",
+        "Software-Engineer",
+        "Cloud-Software-Engineer",
+        "API-Engineer"
       ]
     },
     {
@@ -1824,20 +1900,6 @@
       "source": "Himalayas",
       "tags": [
         "C#"
-      ]
-    },
-    {
-      "title": "SQL / Power BI Developer - TIS",
-      "company": "Semper Valens Solutions",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-20T11:09:48.000Z",
-      "expiresAt": "2027-02-18T11:09:48.000Z",
-      "url": "https://himalayas.app/companies/semper-valens-solutions/jobs/sql-power-bi-developer-tis?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "SQL"
       ]
     },
     {
@@ -2228,21 +2290,6 @@
       ]
     },
     {
-      "title": "Analista Devops Sênior",
-      "company": "V8 Tech",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Brazil",
-      "postedAt": "2026-12-20T03:27:04.000Z",
-      "expiresAt": "2027-02-18T03:27:03.000Z",
-      "url": "https://himalayas.app/companies/v8-tech/jobs/analista-devops-senior?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "CI/CD",
-        "DevOps"
-      ]
-    },
-    {
       "title": "Senior ServiceNow Front-End / UI Builder Developer",
       "company": "Valleysoft",
       "sector": "private",
@@ -2622,6 +2669,22 @@
         "AWS",
         "GCP",
         "Linux"
+      ]
+    },
+    {
+      "title": "Senior Data Engineer",
+      "company": "lemon.io",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Europe, Latin America, APAC, Middle East, USA, Canada, Morocco, South Africa",
+      "postedAt": "2026-12-21T14:42:35-05:00",
+      "expiresAt": null,
+      "url": "https://www.workingnomads.com/job/go/2115893/",
+      "source": "Working Nomads",
+      "tags": [
+        "Python",
+        "AWS",
+        "GCP"
       ]
     }
   ]
