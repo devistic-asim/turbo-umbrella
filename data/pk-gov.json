@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-23T05:26:23.259Z",
+  "syncedAt": "2026-12-23T13:24:12.600Z",
   "mode": "snapshot",
   "country": "Pakistan",
   "keywords": "",
@@ -29,10 +29,10 @@
       "id": "spsc",
       "name": "SPSC",
       "href": "https://spsc.gov.pk/",
-      "status": "empty",
-      "reason": "The page was read (9 items) but none are open under the date rules. robots.txt allows this path.",
-      "parserHealth": "ok",
-      "fetched": 9,
+      "status": "not_available",
+      "reason": "HTTPS certificate could not be verified, so the site was not fetched. Hostname/IP does not match certificate's altnames: Host: spsc.gov.pk. is not in the cert's altnames: DNS:spsc.gos.pk",
+      "parserHealth": "failed",
+      "fetched": 0,
       "kept": 0
     },
     {
