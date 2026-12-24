@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:42:02.338Z",
+  "generatedAt": "2026-12-24T05:29:18.971Z",
   "monthLabel": "December 2026",
   "sources": [
     {
@@ -9,8 +9,8 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2026-12-23T22:41:56.662Z",
-      "jobCount": 126,
+      "fetchedAt": "2026-12-24T05:29:12.858Z",
+      "jobCount": 125,
       "note": "No Access-Control-Allow-Origin header, so the browser cannot call Himalayas. This snapshot searched 12 recent pages for software, developer, and devops."
     },
     {
@@ -20,7 +20,7 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2026-12-23T22:42:00.906Z",
+      "fetchedAt": "2026-12-24T05:29:17.334Z",
       "jobCount": 19,
       "note": "No CORS header. The public feed is small. Only software-engineering titles from the current month are kept (21 matched a software title before the date filter)."
     },
@@ -31,8 +31,8 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2026-12-23T22:42:01.136Z",
-      "jobCount": 18,
+      "fetchedAt": "2026-12-24T05:29:17.651Z",
+      "jobCount": 19,
       "note": "A browser request is rejected (403 and no CORS header when an Origin is sent). The scheduled job reads the first page directly and keeps software titles from the current month."
     },
     {
@@ -129,6 +129,34 @@
       ]
     },
     {
+      "title": "Software Engineer",
+      "company": "Axle Careers",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2026-12-24T00:40:11.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/axle-careers/software-engineer-london-283894",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Engineering"
+      ]
+    },
+    {
+      "title": "Senior Software Engineer (Backend) - C&C",
+      "company": "Bazaarvoice",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Belfast",
+      "postedAt": "2026-12-24T00:27:14.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/bazaarvoice/senior-software-engineer-backend-cc-belfast-487867",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Engineering - General"
+      ]
+    },
+    {
       "title": "Engineering Manager - Consumer AI",
       "company": "Checkatrade",
       "sector": "private",
@@ -143,125 +171,74 @@
       ]
     },
     {
-      "title": "Analytics Engineering Manager",
-      "company": "Deliveroo",
+      "title": "Full Stack Developer - Java & React (f/m/d)",
+      "company": "ecosio",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Austria, Germany, Spain, Italy, Hungary, Portugal, Croatia - Remote",
+      "postedAt": "2026-12-24T00:55:26.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/ecosio/remote-full-stack-developer-java-react-262610",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "React",
+        "Java"
+      ]
+    },
+    {
+      "title": "Senior Machine Learning Engineer",
+      "company": "Encord",
       "sector": "private",
       "mode": "onsite",
       "location": "London",
-      "postedAt": "2026-12-23T18:55:28.000Z",
+      "postedAt": "2026-12-24T00:40:11.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/deliveroo/analytics-engineering-manager-london-24615",
-      "source": "Arbeitnow UK",
-      "tags": []
-    },
-    {
-      "title": "Analytics Engineering Manager",
-      "company": "Deliveroo",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "London, England, United Kingdom",
-      "postedAt": "2026-12-23T15:45:24.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/deliveroo/analytics-engineering-manager-london-321482",
-      "source": "Arbeitnow UK",
-      "tags": []
-    },
-    {
-      "title": "AI Engineer, UK",
-      "company": "Distyl",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "London, UK",
-      "postedAt": "2026-12-23T18:40:20.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/distyl/ai-engineer-uk-london-uk-393814",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/encord/senior-machine-learning-engineer-london-417190",
       "source": "Arbeitnow UK",
       "tags": [
-        "Engineering"
+        "Machine learning"
       ]
     },
     {
-      "title": "Senior AI Infrastructure Engineer, Kubernetes",
-      "company": "Firmus",
+      "title": "Engineering Manager, Trigger and Catalogue",
+      "company": "gitlab",
       "sector": "private",
-      "mode": "onsite",
-      "location": "Sydney, Australia",
-      "postedAt": "2026-12-23T18:55:31.000Z",
+      "mode": "remote",
+      "location": "Remote",
+      "postedAt": "2026-12-24T00:55:26.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/firmus/senior-ai-infrastructure-engineer-kubernetes-sydney-australia-252261",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-engineering-manager-trigger-and-catalogue-284809",
       "source": "Arbeitnow UK",
       "tags": [
-        "Kubernetes"
+        "Architecture Engineering"
       ]
     },
     {
-      "title": "Senior Security Engineer, Application",
-      "company": "Firmus",
+      "title": "Staff Backend Engineer (Go), Async",
+      "company": "gitlab",
       "sector": "private",
-      "mode": "onsite",
-      "location": "Sydney, Australia",
-      "postedAt": "2026-12-23T18:55:32.000Z",
+      "mode": "remote",
+      "location": "Remote",
+      "postedAt": "2026-12-24T00:55:26.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/firmus/senior-security-engineer-application-sydney-australia-638",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-staff-backend-engineer-go-async-137904",
       "source": "Arbeitnow UK",
       "tags": [
-        "Platform Engineering"
+        "Architecture Engineering"
       ]
     },
     {
-      "title": "Lead Software Engineer",
-      "company": "Hipagesgroup",
+      "title": "Senior Engineering Manager",
+      "company": "Hargreaves Lansdown",
       "sector": "private",
       "mode": "onsite",
-      "location": "Sydney, Australia",
-      "postedAt": "2026-12-23T18:55:32.000Z",
+      "location": "Bristol",
+      "postedAt": "2026-12-24T03:40:16.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/hipagesgroup/lead-software-engineer-sydney-australia-290627",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/hargreaves-lansdown/senior-engineering-manager-bristol-26445",
       "source": "Arbeitnow UK",
       "tags": [
-        "Engineering"
-      ]
-    },
-    {
-      "title": "Principal Software Engineer",
-      "company": "Hipagesgroup",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "Sydney, Australia",
-      "postedAt": "2026-12-23T18:55:32.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/hipagesgroup/principal-software-engineer-sydney-australia-339307",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "Engineering"
-      ]
-    },
-    {
-      "title": "Software Engineer",
-      "company": "Investa",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "London",
-      "postedAt": "2026-12-23T18:40:20.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/investa/software-engineer-london-207691",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "Engineering"
-      ]
-    },
-    {
-      "title": "Principal Software Architect",
-      "company": "ionq",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "Oxford",
-      "postedAt": "2026-12-23T18:55:31.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/ionq/principal-software-architect-oxford-337718",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "Compute - Engineering"
+        "Digital"
       ]
     },
     {
@@ -321,45 +298,85 @@
       ]
     },
     {
-      "title": "AppSec Staff Engineer",
-      "company": "Kaluza",
+      "title": "Senior Fullstack Engineer",
+      "company": "Kpler",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "United Kingdom",
+      "postedAt": "2026-12-24T03:27:10.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/kpler/senior-fullstack-engineer-united-kingdom-325006",
+      "source": "Arbeitnow UK",
+      "tags": []
+    },
+    {
+      "title": "Backend Engineer",
+      "company": "Lever Implementation Training Environment",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London, England",
+      "postedAt": "2026-12-24T03:27:12.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/lever-implementation-training-environment/backend-engineer-london-england-228515",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Back End"
+      ]
+    },
+    {
+      "title": "Applied AI Engineer, Digital Natives",
+      "company": "Openai",
       "sector": "private",
       "mode": "onsite",
       "location": "London, UK",
-      "postedAt": "2026-12-23T15:40:23.000Z",
+      "postedAt": "2026-12-24T03:40:15.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/kaluza/appsec-staff-engineer-london-95633",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/openai/applied-ai-engineer-digital-natives-london-450536",
       "source": "Arbeitnow UK",
       "tags": [
-        "Engineering"
+        "Go To Market"
       ]
     },
     {
-      "title": "Senior Staff Security Engineer, AI Security",
-      "company": "Ripple",
+      "title": "Senior Backend Software Engineer – PayPal Integration (m/f/d)",
+      "company": "Sport Alliance GmbH",
       "sector": "private",
       "mode": "onsite",
-      "location": "London",
-      "postedAt": "2026-12-23T15:55:26.000Z",
+      "location": "Remote (United Kingdom)",
+      "postedAt": "2026-12-24T00:27:15.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/ripple/senior-staff-security-engineer-ai-security-london-295687",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/sport-alliance-gmbh/remote-senior-backend-software-engineer-paypal-integration-353295",
       "source": "Arbeitnow UK",
       "tags": [
-        "Engineering"
+        "R&D | Engineering"
       ]
     },
     {
-      "title": "Machine Learning Engineer",
-      "company": "SKAIY",
+      "title": "Senior Backend Software Engineer – Stripe POS Integration (m/f/d)",
+      "company": "Sport Alliance GmbH",
       "sector": "private",
       "mode": "onsite",
-      "location": "Southampton",
-      "postedAt": "2026-12-23T17:00:50.000Z",
+      "location": "Remote (United Kingdom)",
+      "postedAt": "2026-12-24T00:27:15.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/skaiy/machine-learning-engineer-southampton-83007",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/sport-alliance-gmbh/remote-senior-backend-software-engineer-stripe-pos-integration-474338",
       "source": "Arbeitnow UK",
       "tags": [
-        "Machine learning"
+        "R&D | Engineering"
+      ]
+    },
+    {
+      "title": "Engineering Manager, Model Development Platform",
+      "company": "Wayve",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London, United Kingdom",
+      "postedAt": "2026-12-24T03:40:13.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/wayve/engineering-manager-model-development-platform-london-367836",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "AI Platform"
       ]
     },
     {
@@ -442,23 +459,6 @@
       ]
     },
     {
-      "title": "Staff Software Engineer - Procurement Integrations",
-      "company": "Agiloft",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-22T18:02:47.000Z",
-      "expiresAt": "2027-02-20T18:02:46.000Z",
-      "url": "https://himalayas.app/companies/agiloft/jobs/staff-software-engineer-procurement-integrations?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Software-Engineer",
-        "Integration-Engineer",
-        "Backend-Engineer",
-        "Cloud-Engineer"
-      ]
-    },
-    {
       "title": "Frontend Engineer",
       "company": "Airalo",
       "sector": "private",
@@ -473,37 +473,6 @@
         "Front-End-Developer",
         "Web-Developer",
         "UI-Engineer"
-      ]
-    },
-    {
-      "title": "Manager Software Development Engineer in Test",
-      "company": "Akamai Technologies",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Poland",
-      "postedAt": "2026-12-22T21:39:00.000Z",
-      "expiresAt": "2027-02-20T21:39:00.000Z",
-      "url": "https://himalayas.app/companies/akamai-technologies/jobs/manager-software-development-engineer-in-test?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Engineering-Manager",
-        "QA-Engineering-Manager",
-        "Test-Automation-Manager"
-      ]
-    },
-    {
-      "title": "Java + Angular SDE",
-      "company": "Akvelon",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Croatia, Poland, Portugal, Serbia",
-      "postedAt": "2026-12-22T18:36:50.000Z",
-      "expiresAt": "2027-02-20T18:36:49.000Z",
-      "url": "https://himalayas.app/companies/akvelon/jobs/java-angular-sde?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Angular",
-        "Java"
       ]
     },
     {
@@ -522,6 +491,20 @@
       ]
     },
     {
+      "title": "Senior Platform Engineer, Databricks, MLOps and GenAI Ops",
+      "company": "American Red Cross",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2026-12-24T01:21:06.000Z",
+      "expiresAt": "2027-02-22T01:21:06.000Z",
+      "url": "https://himalayas.app/companies/american-red-cross/jobs/senior-platform-engineer-databricks-mlops-and-genai-ops?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "DevOps"
+      ]
+    },
+    {
       "title": "Data Engineer (GCP / BigQuery)",
       "company": "Applaudo",
       "sector": "private",
@@ -536,6 +519,40 @@
       ]
     },
     {
+      "title": "Mobile QA Engineer",
+      "company": "ART2HIRE",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Ukraine",
+      "postedAt": "2026-12-23T18:51:50.000Z",
+      "expiresAt": "2027-02-21T18:51:49.000Z",
+      "url": "https://himalayas.app/companies/art2hire/jobs/mobile-qa-engineer?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Mobile-QA-Engineer",
+        "Mobile-Test-Engineer",
+        "Quality-Assurance-Engineer",
+        "Software-Test-Engineer"
+      ]
+    },
+    {
+      "title": "Engenheiro(a) de Software Full Stack Pleno (People Analytics)",
+      "company": "Asaas",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Brazil",
+      "postedAt": "2026-12-23T19:09:25.000Z",
+      "expiresAt": "2027-02-21T19:09:24.000Z",
+      "url": "https://himalayas.app/companies/asaas/jobs/engenheiro-a-de-software-full-stack-pleno-people-analytics?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Full-Stack-Engineer",
+        "Software-Engineer",
+        "Backend-Engineer",
+        "Web-Developer"
+      ]
+    },
+    {
       "title": "Senior Software Engineer / Solutions Architect",
       "company": "ASG Company",
       "sector": "private",
@@ -547,38 +564,6 @@
       "source": "Himalayas",
       "tags": [
         "C#"
-      ]
-    },
-    {
-      "title": "Senior Developer (UK Wide, GB)",
-      "company": "Atos",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United Kingdom",
-      "postedAt": "2026-12-22T04:20:42.000Z",
-      "expiresAt": "2027-02-20T04:20:42.000Z",
-      "url": "https://himalayas.app/companies/atos/jobs/senior-developer-uk-wide-gb?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "C#"
-      ]
-    },
-    {
-      "title": "Staff Software Engineer – Platform (US - Remote)",
-      "company": "BEARCloud, Inc.",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-22T20:14:05.000Z",
-      "expiresAt": "2027-02-20T20:14:05.000Z",
-      "url": "https://himalayas.app/companies/bearcloud-inc/jobs/staff-software-engineer-platform-us-remote?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Software-Engineer",
-        "Principal-Software-Engineer",
-        "Platform-Engineer",
-        "Backend-Engineer",
-        "Software-Architect"
       ]
     },
     {
@@ -598,6 +583,107 @@
       ]
     },
     {
+      "title": "Engineering Manager",
+      "company": "Bjak",
+      "sector": "private",
+      "mode": "remote",
+      "location": "South Korea",
+      "postedAt": "2026-12-23T03:04:40.000Z",
+      "expiresAt": "2027-02-21T03:04:39.000Z",
+      "url": "https://himalayas.app/companies/bjak/jobs/engineering-manager-3403393640?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Engineering-Manager",
+        "IT-Engineering-Manager",
+        "Search-Engineering-Manager",
+        "Engineering-Management",
+        "Product-Engineering-Manager"
+      ]
+    },
+    {
+      "title": "Engineering Manager",
+      "company": "Bjak",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2026-12-23T03:23:13.000Z",
+      "expiresAt": "2027-02-21T03:23:12.000Z",
+      "url": "https://himalayas.app/companies/bjak/jobs/engineering-manager-7087122125?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Engineering-Manager",
+        "IT-Engineering-Manager",
+        "Search-Engineering-Manager",
+        "Engineering-Management",
+        "Product-Engineering-Manager"
+      ]
+    },
+    {
+      "title": "Engineering Manager",
+      "company": "Bjak",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Philippines",
+      "postedAt": "2026-12-23T03:53:57.000Z",
+      "expiresAt": "2027-02-21T03:53:56.000Z",
+      "url": "https://himalayas.app/companies/bjak/jobs/engineering-manager-9097928418?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Engineering-Manager",
+        "IT-Engineering-Manager",
+        "Search-Engineering-Manager",
+        "Engineering-Management",
+        "Product-Engineering-Manager"
+      ]
+    },
+    {
+      "title": "Engineering Manager - Stock Trading App",
+      "company": "Bjak",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2026-12-23T04:07:20.000Z",
+      "expiresAt": "2027-02-21T04:07:20.000Z",
+      "url": "https://himalayas.app/companies/bjak/jobs/engineering-manager-stock-trading-app-1125824986?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Engineering-Manager",
+        "Trading-Engineering",
+        "Engineering-Management",
+        "Mobile-Engineering-Manager"
+      ]
+    },
+    {
+      "title": "Engineering Manager - Stock Trading App",
+      "company": "Bjak",
+      "sector": "private",
+      "mode": "remote",
+      "location": "South Korea",
+      "postedAt": "2026-12-23T03:44:52.000Z",
+      "expiresAt": "2027-02-21T03:44:52.000Z",
+      "url": "https://himalayas.app/companies/bjak/jobs/engineering-manager-stock-trading-app-6118667217?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Engineering-Manager",
+        "Engineering-Management"
+      ]
+    },
+    {
+      "title": "Engineering Manager - Wealth Management App",
+      "company": "Bjak",
+      "sector": "private",
+      "mode": "remote",
+      "location": "South Korea",
+      "postedAt": "2026-12-23T01:54:58.000Z",
+      "expiresAt": "2027-02-21T01:54:58.000Z",
+      "url": "https://himalayas.app/companies/bjak/jobs/engineering-manager-wealth-management-app-307648250?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Fintech-Engineering-Manager",
+        "Engineering-Manager"
+      ]
+    },
+    {
       "title": "Middle DevOps | TechCore",
       "company": "Boosta",
       "sector": "private",
@@ -609,23 +695,6 @@
       "source": "Himalayas",
       "tags": [
         "DevOps"
-      ]
-    },
-    {
-      "title": "Senior Software Developer (AI focused)",
-      "company": "Buckhill",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Croatia",
-      "postedAt": "2026-12-22T18:41:46.000Z",
-      "expiresAt": "2027-02-20T18:41:45.000Z",
-      "url": "https://himalayas.app/companies/buckhill/jobs/senior-software-developer-ai-focused?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Software-Developer",
-        "Backend-Engineer",
-        "Full-Stack-Developer",
-        "Fintech-Software-Engineer"
       ]
     },
     {
@@ -675,39 +744,6 @@
       ]
     },
     {
-      "title": "Full-Stack Salesforce Developer",
-      "company": "CACI International Inc",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-22T21:29:36.000Z",
-      "expiresAt": "2027-02-20T21:29:35.000Z",
-      "url": "https://himalayas.app/companies/caci-international-inc/jobs/full-stack-salesforce-developer?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Salesforce-Developer",
-        "Full-Stack-Developer",
-        "Salesforce-Engineer",
-        "Cloud-Application-Developer"
-      ]
-    },
-    {
-      "title": "SAP Integration Suite Senior Developer",
-      "company": "CACI International Inc",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-23T00:26:54.000Z",
-      "expiresAt": "2027-02-21T00:26:53.000Z",
-      "url": "https://himalayas.app/companies/caci-international-inc/jobs/sap-integration-suite-senior-developer?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "SAP-Integration-Developer",
-        "Sap-Developer",
-        "Integration-Developer"
-      ]
-    },
-    {
       "title": "Senior Applications Programmer",
       "company": "CACI International Inc",
       "sector": "private",
@@ -725,20 +761,49 @@
       ]
     },
     {
-      "title": "Software Engineer",
-      "company": "CACI International Inc",
+      "title": "Senior Lead DevOps Engineer (Remote, US)",
+      "company": "CenturyLink",
       "sector": "private",
       "mode": "remote",
       "location": "United States",
-      "postedAt": "2026-12-22T23:05:05.000Z",
-      "expiresAt": "2027-02-20T23:05:05.000Z",
-      "url": "https://himalayas.app/companies/caci-international-inc/jobs/software-engineer-1800007916?utm_source=api",
+      "postedAt": "2026-12-22T21:41:49.000Z",
+      "expiresAt": "2027-02-20T21:41:48.000Z",
+      "url": "https://himalayas.app/companies/centurylink/jobs/senior-lead-devops-engineer-remote-us?utm_source=api",
       "source": "Himalayas",
       "tags": [
-        "Software-Engineer",
-        "Data-Platform-Engineer",
-        "Cloud-Software-Engineer",
-        "API-Engineer"
+        "DevOps"
+      ]
+    },
+    {
+      "title": "Security Engineer, Product Security",
+      "company": "Chainlink Labs",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2026-12-23T03:43:07.000Z",
+      "expiresAt": "2027-02-21T03:43:07.000Z",
+      "url": "https://himalayas.app/companies/chainlink-labs/jobs/security-engineer-product-security-6419418399?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Product-Security-Engineer",
+        "Software-Security-Engineer",
+        "Security-Engineer",
+        "Cybersecurity-Engineer"
+      ]
+    },
+    {
+      "title": "SENIOR AI SOFTWARE ENGINEER – KOTLIN/JAVA (F/M/D)",
+      "company": "CHARACTERS CONNECTION LTD",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Faroe Islands, Finland, France, Germ…",
+      "postedAt": "2026-12-23T22:59:39.000Z",
+      "expiresAt": "2027-02-21T22:59:38.000Z",
+      "url": "https://himalayas.app/companies/characters-connection-ltd/jobs/senior-ai-software-engineer-kotlin-java-f-m-d?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Java",
+        "Kotlin"
       ]
     },
     {
@@ -755,6 +820,54 @@
         "Power-BI-Developer",
         "Data-Developer",
         "Analytics-Developer"
+      ]
+    },
+    {
+      "title": "Machine Learning Engineer",
+      "company": "Clera",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2026-12-23T02:45:49.000Z",
+      "expiresAt": "2027-02-21T02:45:49.000Z",
+      "url": "https://himalayas.app/companies/clera/jobs/machine-learning-engineer?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Machine learning"
+      ]
+    },
+    {
+      "title": "Senior Full-Stack Engineer, AI Applications",
+      "company": "Clera",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2026-12-23T03:25:39.000Z",
+      "expiresAt": "2027-02-21T03:25:39.000Z",
+      "url": "https://himalayas.app/companies/clera/jobs/senior-full-stack-engineer-ai-applications?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "Python"
+      ]
+    },
+    {
+      "title": "Senior / Principal Network Automation Engineer (Data Center)",
+      "company": "CodiLime",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Brazil",
+      "postedAt": "2026-12-23T18:30:09.000Z",
+      "expiresAt": "2027-02-21T18:30:08.000Z",
+      "url": "https://himalayas.app/companies/codilime/jobs/senior-principal-network-automation-engineer-data-center-46523332?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Network-Automation-Engineer",
+        "Network-Engineer",
+        "Network-Software-Engineer",
+        "Network-Architect"
       ]
     },
     {
@@ -833,53 +946,6 @@
       ]
     },
     {
-      "title": "Sr. Firmware Developer",
-      "company": "Copeland",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-22T18:41:58.000Z",
-      "expiresAt": "2027-02-20T18:41:57.000Z",
-      "url": "https://himalayas.app/companies/copeland/jobs/sr-firmware-developer?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Firmware-Developer",
-        "Firmware-Engineer",
-        "Embedded-Software-Engineer",
-        "IoT-Firmware-Engineer"
-      ]
-    },
-    {
-      "title": "Curriculum Developer, Falcon Complete (Remote, GBR)",
-      "company": "Crowdstrike",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United Kingdom",
-      "postedAt": "2026-12-22T21:19:35.000Z",
-      "expiresAt": "2027-02-20T21:19:35.000Z",
-      "url": "https://himalayas.app/companies/crowdstrike/jobs/curriculum-developer-falcon-complete-remote-gbr?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Curriculum-Developer",
-        "Instructional-Designer"
-      ]
-    },
-    {
-      "title": "1053 - Backend Engineer (Python/GCP/Event-Driven) · Senior · Remote · LATAM",
-      "company": "Darwoft",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Anguilla, Antigua and Barbuda, Argentina, Aruba, Bahamas, Barbados, Belize, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Brazil, Cayman Islands, Chile,…",
-      "postedAt": "2026-12-22T21:46:37.000Z",
-      "expiresAt": "2027-02-20T21:46:36.000Z",
-      "url": "https://himalayas.app/companies/darwoft/jobs/1053-backend-engineer-python-gcp-event-driven-senior-remote-latam?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Python",
-        "GCP"
-      ]
-    },
-    {
       "title": "Android Developer (Senior)",
       "company": "Digital Forms",
       "sector": "private",
@@ -891,22 +957,6 @@
       "source": "Himalayas",
       "tags": [
         "Android"
-      ]
-    },
-    {
-      "title": "Backend Developer (Mid)",
-      "company": "Digital Forms",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Poland",
-      "postedAt": "2026-12-23T00:33:28.000Z",
-      "expiresAt": "2027-02-21T00:33:28.000Z",
-      "url": "https://himalayas.app/companies/digitalforms/jobs/backend-developer-mid?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Backend-Engineer",
-        "Software-Engineer",
-        "API-Developer"
       ]
     },
     {
@@ -923,20 +973,6 @@
         "Backend-Engineer",
         "API-Developer",
         "Software-Engineer"
-      ]
-    },
-    {
-      "title": "iOS Developer (Mid)",
-      "company": "Digital Forms",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Poland",
-      "postedAt": "2026-12-22T22:52:59.000Z",
-      "expiresAt": "2027-02-20T22:52:58.000Z",
-      "url": "https://himalayas.app/companies/digitalforms/jobs/ios-developer-mid?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "iOS"
       ]
     },
     {
@@ -968,36 +1004,6 @@
         "React Native",
         "Android",
         "iOS"
-      ]
-    },
-    {
-      "title": "React Native Developer (Senior)",
-      "company": "Digital Forms",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Poland",
-      "postedAt": "2026-12-23T00:59:21.000Z",
-      "expiresAt": "2027-02-21T00:59:21.000Z",
-      "url": "https://himalayas.app/companies/digitalforms/jobs/react-native-developer-senior?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "React",
-        "React Native"
-      ]
-    },
-    {
-      "title": "Développeur(se) Java Back-end Spring (H/F)",
-      "company": "DIGWAY",
-      "sector": "private",
-      "mode": "remote",
-      "location": "France",
-      "postedAt": "2026-12-22T21:23:36.000Z",
-      "expiresAt": "2027-02-20T21:23:35.000Z",
-      "url": "https://himalayas.app/companies/digway/jobs/developpeur-se-java-back-end-spring-h-f?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Java",
-        "Spring"
       ]
     },
     {
@@ -1048,22 +1054,6 @@
       ]
     },
     {
-      "title": "Software Engineer",
-      "company": "Emprise Bank",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-22T20:37:48.000Z",
-      "expiresAt": "2027-02-20T20:37:48.000Z",
-      "url": "https://himalayas.app/companies/emprise-bank/jobs/software-engineer?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Software-Engineer",
-        "Backend-Engineer",
-        "Full-Stack-Developer"
-      ]
-    },
-    {
       "title": "Senior Software Engineer - API & IAM",
       "company": "ENSEK",
       "sector": "private",
@@ -1099,20 +1089,51 @@
       ]
     },
     {
-      "title": "Senior Software Developer",
-      "company": "EXP",
+      "title": "Sage X3 developer/Reporting",
+      "company": "Ergomed",
       "sector": "private",
       "mode": "remote",
-      "location": "Canada",
-      "postedAt": "2026-12-22T20:22:59.000Z",
-      "expiresAt": "2027-02-20T20:22:58.000Z",
-      "url": "https://himalayas.app/companies/exp/jobs/senior-software-developer?utm_source=api",
+      "location": "India",
+      "postedAt": "2026-12-23T19:07:03.000Z",
+      "expiresAt": "2027-02-21T19:07:02.000Z",
+      "url": "https://himalayas.app/companies/ergomedplc/jobs/sage-x3-developer-reporting?utm_source=api",
       "source": "Himalayas",
       "tags": [
-        "Software-Developer",
-        "Software-Engineer",
-        "Backend-Engineer",
-        "Full-Stack-Developer"
+        "ERP-Developer",
+        "ERP-Consultant",
+        "Financial-Reporting-Analyst",
+        "Systems-Analyst"
+      ]
+    },
+    {
+      "title": "Ingeniero/a DevOps Junior. 100% Remoto. Inglés B2",
+      "company": "Experience IT",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Spain",
+      "postedAt": "2026-12-22T03:40:52.000Z",
+      "expiresAt": "2027-02-20T03:40:52.000Z",
+      "url": "https://himalayas.app/companies/experience-it/jobs/ingeniero-a-devops-junior-100-remoto-ingles-b2?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "DevOps"
+      ]
+    },
+    {
+      "title": "Arquiteto(a) de Software – Security by Design e DevSecOps (IA)",
+      "company": "FCamara",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Brazil",
+      "postedAt": "2026-12-23T18:19:35.000Z",
+      "expiresAt": "2027-02-21T18:19:35.000Z",
+      "url": "https://himalayas.app/companies/fcamara/jobs/arquiteto-a-de-software-security-by-design-e-devsecops-ia?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Software-Architect",
+        "Security-Architect",
+        "DevSecOps-Engineer",
+        "Cloud-Security-Architect"
       ]
     },
     {
@@ -1133,37 +1154,22 @@
       ]
     },
     {
-      "title": "Desenvolvedor Fullstack - Júnior",
-      "company": "FCamara",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Brazil",
-      "postedAt": "2026-12-23T14:07:42.000Z",
-      "expiresAt": "2027-02-21T14:07:41.000Z",
-      "url": "https://himalayas.app/companies/fcamara/jobs/desenvolvedor-fullstack-junior?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Full-Stack-Developer",
-        "Software-Developer",
-        "Front-End-Developer",
-        "Backend-Engineer"
-      ]
-    },
-    {
-      "title": "Software Engineer, Fulfillment Ecosystem",
-      "company": "FCP Euro",
+      "title": "Lead Salesforce Developer",
+      "company": "FUNDINGO",
       "sector": "private",
       "mode": "remote",
       "location": "United States",
-      "postedAt": "2026-12-22T18:35:27.000Z",
-      "expiresAt": "2027-02-20T18:35:26.000Z",
-      "url": "https://himalayas.app/companies/fcp-euro/jobs/software-engineer-fulfillment-ecosystem?utm_source=api",
+      "postedAt": "2026-12-23T01:48:01.000Z",
+      "expiresAt": "2027-02-21T01:48:01.000Z",
+      "url": "https://himalayas.app/companies/fundingo/jobs/lead-salesforce-developer?utm_source=api",
       "source": "Himalayas",
       "tags": [
-        "Software-Engineer",
-        "Backend-Engineer",
-        "Integration-Engineer",
-        "Data-Platform-Engineer"
+        "Salesforce-Development-Lead",
+        "Salesforce-Developer-Lead",
+        "Salesforce-Engineer",
+        "Salesforce-Technical-Lead",
+        "Salesforce-Developer",
+        "Salesforce-Technology-Lead"
       ]
     },
     {
@@ -1181,23 +1187,6 @@
         "Instructional-Designer",
         "Training-Specialist",
         "Curriculum-Developer"
-      ]
-    },
-    {
-      "title": "Full Stack Engineer Senior",
-      "company": "General Dynamics Information Technology",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-23T01:27:49.000Z",
-      "expiresAt": "2027-02-21T01:27:48.000Z",
-      "url": "https://himalayas.app/companies/general-dynamics-information-technology/jobs/full-stack-engineer-senior-9136149044?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "JavaScript",
-        "React",
-        "Java",
-        "PostgreSQL"
       ]
     },
     {
@@ -1233,6 +1222,20 @@
       ]
     },
     {
+      "title": "Senior Platform Engineer",
+      "company": "GenLogs Corporation",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2026-12-23T15:29:02.000Z",
+      "expiresAt": "2027-02-21T15:29:02.000Z",
+      "url": "https://himalayas.app/companies/genlogs-corporation/jobs/senior-platform-engineer?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "DevOps"
+      ]
+    },
+    {
       "title": "Senior Automation Engineer, IT",
       "company": "GitLab",
       "sector": "private",
@@ -1248,18 +1251,36 @@
       ]
     },
     {
-      "title": "Staff Backend Engineer (Go), Application Lifecycle",
+      "title": "Staff Backend Engineer (Go), Async",
       "company": "GitLab",
       "sector": "private",
       "mode": "remote",
       "location": "United Kingdom",
-      "postedAt": "2026-12-21T20:01:10.000Z",
-      "expiresAt": "2027-02-19T20:01:09.000Z",
-      "url": "https://himalayas.app/companies/gitlab-com/jobs/staff-backend-engineer-go-application-lifecycle?utm_source=api",
+      "postedAt": "2026-12-23T23:00:57.000Z",
+      "expiresAt": "2027-02-21T23:00:56.000Z",
+      "url": "https://himalayas.app/companies/gitlab-com/jobs/staff-backend-engineer-go-async?utm_source=api",
       "source": "Himalayas",
       "tags": [
-        "Git",
-        "DevOps"
+        "Git"
+      ]
+    },
+    {
+      "title": "Senior AI Platform Engineer",
+      "company": "Hire Hangar",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Argentina, Belize, Chile, Colombia, Dominican Republic, Ecuador, Egypt, Honduras, Jamaica, Mexico, Panama, Paraguay, Peru, Poland, South Africa, Ukraine, Urugu…",
+      "postedAt": "2026-12-23T01:57:45.000Z",
+      "expiresAt": "2027-02-21T01:57:45.000Z",
+      "url": "https://himalayas.app/companies/hire-hangar/jobs/senior-ai-platform-engineer-8058737113?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "AI-Platform-Engineer",
+        "ML-Platform-Engineer",
+        "Platform-AI-Engineer",
+        "AI-Infrastructure-Engineer",
+        "ML-Infrastructure-Engineer",
+        "Platform-Engineer"
       ]
     },
     {
@@ -1277,20 +1298,6 @@
         "Technical-Lead",
         "Developer",
         "Software-Developer"
-      ]
-    },
-    {
-      "title": "Senior Software Engineer (Java) - Carrier Enablers",
-      "company": "InPost",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Poland",
-      "postedAt": "2026-12-22T21:57:45.000Z",
-      "expiresAt": "2027-02-20T21:57:44.000Z",
-      "url": "https://himalayas.app/companies/inpost/jobs/senior-software-engineer-java-carrier-enablers?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Java"
       ]
     },
     {
@@ -1387,20 +1394,6 @@
       ]
     },
     {
-      "title": "Sr. Software Engineer (.Net / C#)",
-      "company": "IXOPAY",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-22T23:14:39.000Z",
-      "expiresAt": "2027-02-20T23:14:38.000Z",
-      "url": "https://himalayas.app/companies/ixopay/jobs/sr-software-engineer-net-c?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "C#"
-      ]
-    },
-    {
       "title": "Cloud Infrastructure Engineer",
       "company": "Job Mobz",
       "sector": "private",
@@ -1413,6 +1406,23 @@
       "tags": [
         "AWS",
         "DevOps"
+      ]
+    },
+    {
+      "title": "Unreal Engine デベロッパー",
+      "company": "Keywords Studios Plc",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Japan",
+      "postedAt": "2026-12-23T20:44:21.000Z",
+      "expiresAt": "2027-02-21T20:44:20.000Z",
+      "url": "https://himalayas.app/companies/keywords-studios-plc/jobs/unreal-engine-9125546439?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Unreal-Engine-Developer",
+        "Game-Developer",
+        "C++-Developer",
+        "Gameplay-Programmer"
       ]
     },
     {
@@ -1447,6 +1457,23 @@
       ]
     },
     {
+      "title": "Developer Relations & Technical Content Lead, AI Infrastructure (San Mateo, CA,",
+      "company": "Lavendo",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2026-12-23T03:15:26.000Z",
+      "expiresAt": "2027-02-21T03:15:26.000Z",
+      "url": "https://himalayas.app/companies/lavendo/jobs/developer-relations-technical-content-lead-ai-infrastructure-san-mateo-ca?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Developer-Relations-Lead",
+        "Developer-Relations",
+        "Content-Lead",
+        "Technical-Content-Writer"
+      ]
+    },
+    {
       "title": "Senior React Full-stack Developer",
       "company": "lemon.io",
       "sector": "private",
@@ -1459,22 +1486,6 @@
       "tags": [
         "React",
         "Node.js"
-      ]
-    },
-    {
-      "title": "#147104 - Senior Java Software Engineer (Spring, AWS) - Platform Migration",
-      "company": "Lifted (an Upwork Company)",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Anguilla, Antigua and Barbuda, Argentina, Aruba, Bahamas, Barbados, Belize, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Brazil, Cayman Islands, Chile,…",
-      "postedAt": "2026-12-22T20:51:15.000Z",
-      "expiresAt": "2027-02-20T20:51:14.000Z",
-      "url": "https://himalayas.app/companies/lifted-an-upwork-company/jobs/147104-senior-java-software-engineer-spring-aws-platform-migration?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Java",
-        "AWS",
-        "Spring"
       ]
     },
     {
@@ -1525,6 +1536,20 @@
       ]
     },
     {
+      "title": "Android Developer - macOS Specialist",
+      "company": "Mercor",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, B…",
+      "postedAt": "2026-12-23T23:13:20.000Z",
+      "expiresAt": "2027-02-21T23:13:20.000Z",
+      "url": "https://himalayas.app/companies/mercor/jobs/android-developer-macos-specialist-4551858102?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Android"
+      ]
+    },
+    {
       "title": "Health Curriculum Developer",
       "company": "Miaplaza",
       "sector": "private",
@@ -1538,6 +1563,41 @@
         "Curriculum-Developer",
         "Instructional-Designer",
         "Online-Curriculum-Design"
+      ]
+    },
+    {
+      "title": "Software Engineer, Product Engineering",
+      "company": "micro1",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2026-12-22T06:20:43.000Z",
+      "expiresAt": "2027-02-20T06:20:43.000Z",
+      "url": "https://himalayas.app/companies/micro1/jobs/software-engineer-product-engineering?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Product-Software-Engineer",
+        "Product-Engineer",
+        "Software-Engineer",
+        "Software-Developer",
+        "Developer"
+      ]
+    },
+    {
+      "title": "Junior AI Automation Engineer",
+      "company": "Miratech",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Canada, United States",
+      "postedAt": "2026-12-23T19:51:30.000Z",
+      "expiresAt": "2027-02-21T19:51:29.000Z",
+      "url": "https://himalayas.app/companies/miratech/jobs/junior-ai-automation-engineer?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "AI-Automation-Engineer",
+        "Automation-Engineer",
+        "AI-Engineer",
+        "Software-Engineer"
       ]
     },
     {
@@ -1556,17 +1616,17 @@
       ]
     },
     {
-      "title": "Junior DevOps Engineer",
+      "title": "Senior Back-End Java Engineer (CX domain)",
       "company": "Miratech",
       "sector": "private",
       "mode": "remote",
-      "location": "India",
-      "postedAt": "2026-12-21T06:42:55.000Z",
-      "expiresAt": "2027-02-19T06:42:54.000Z",
-      "url": "https://himalayas.app/companies/miratech/jobs/junior-devops-engineer?utm_source=api",
+      "location": "Canada",
+      "postedAt": "2026-12-24T04:44:57.000Z",
+      "expiresAt": "2027-02-22T04:44:56.000Z",
+      "url": "https://himalayas.app/companies/miratech/jobs/senior-back-end-java-engineer-cx-domain-4188458396?utm_source=api",
       "source": "Himalayas",
       "tags": [
-        "DevOps"
+        "Java"
       ]
     },
     {
@@ -1578,22 +1638,6 @@
       "postedAt": "2026-12-22T15:12:53.000Z",
       "expiresAt": "2027-02-20T15:12:52.000Z",
       "url": "https://himalayas.app/companies/miratech/jobs/site-reliability-engineer-aws-observability-1015905936?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "AWS",
-        "DevOps",
-        "SRE"
-      ]
-    },
-    {
-      "title": "Site Reliability Engineer - AWS & Observability",
-      "company": "Miratech",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-21T15:56:21.000Z",
-      "expiresAt": "2027-02-19T15:56:20.000Z",
-      "url": "https://himalayas.app/companies/miratech/jobs/site-reliability-engineer-aws-observability?utm_source=api",
       "source": "Himalayas",
       "tags": [
         "AWS",
@@ -1632,23 +1676,6 @@
       ]
     },
     {
-      "title": "Analista QA Junior",
-      "company": "MTP Métodos e Tecnologia – Brasil",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Brazil",
-      "postedAt": "2026-12-23T10:25:10.000Z",
-      "expiresAt": "2027-02-21T10:25:10.000Z",
-      "url": "https://himalayas.app/companies/mtp-metodos-e-tecnologia-brasil/jobs/analista-qa-junior?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "QA-Analyst",
-        "Quality-Analyst",
-        "Automation-Testing",
-        "Software-Tester"
-      ]
-    },
-    {
       "title": "DreamWorks Technology - Senior AI Software Engineer",
       "company": "NBCUniversal",
       "sector": "private",
@@ -1661,6 +1688,23 @@
       "tags": [
         "Kubernetes",
         "DevOps"
+      ]
+    },
+    {
+      "title": "Senior Staff AI Engineer - Mural",
+      "company": "NBCUniversal",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2026-12-23T02:33:59.000Z",
+      "expiresAt": "2027-02-21T02:33:58.000Z",
+      "url": "https://himalayas.app/companies/nbcuniversal/jobs/senior-staff-ai-engineer-mural?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "AI-Engineer",
+        "Machine-Learning-Engineer",
+        "Software-Engineer",
+        "AI-Platform-Engineer"
       ]
     },
     {
@@ -1714,38 +1758,6 @@
       ]
     },
     {
-      "title": "Middle Manual QA Engineer - Fintech",
-      "company": "Paysend",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Faroe Islands, Finland, France, Germ…",
-      "postedAt": "2026-12-22T22:43:46.000Z",
-      "expiresAt": "2027-02-20T22:43:45.000Z",
-      "url": "https://himalayas.app/companies/paysend/jobs/middle-manual-qa-engineer-fintech?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "QA-Engineer",
-        "Software-Test-Engineer",
-        "Manual-QA-Engineer",
-        "Quality-Assurance-Engineer",
-        "Payments-QA-Engineer"
-      ]
-    },
-    {
-      "title": "Senior Full Stack Engineer (Back End)",
-      "company": "Physician Care Coordination Consultants",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-22T23:33:20.000Z",
-      "expiresAt": "2027-02-20T23:33:19.000Z",
-      "url": "https://himalayas.app/companies/physician-care-coordination-consultants/jobs/senior-full-stack-engineer-back-end?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Python"
-      ]
-    },
-    {
       "title": "Senior Full Stack Engineer (Front End)",
       "company": "Physician Care Coordination Consultants",
       "sector": "private",
@@ -1777,6 +1789,22 @@
       ]
     },
     {
+      "title": "Senior Platform Engineer (AWS & Kubernetes)",
+      "company": "Premier Global Links",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2026-12-24T00:15:31.000Z",
+      "expiresAt": "2027-02-22T00:15:30.000Z",
+      "url": "https://himalayas.app/companies/premier-global-links/jobs/senior-platform-engineer-aws-kubernetes?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "AWS",
+        "Kubernetes",
+        "DevOps"
+      ]
+    },
+    {
       "title": "Full stack .NET Developer (Data Management solutions)",
       "company": "PSI CRO",
       "sector": "private",
@@ -1788,6 +1816,25 @@
       "source": "Himalayas",
       "tags": [
         "C#"
+      ]
+    },
+    {
+      "title": "Senior AI Engineer",
+      "company": "Refold AI",
+      "sector": "private",
+      "mode": "remote",
+      "location": "India",
+      "postedAt": "2026-12-23T03:29:46.000Z",
+      "expiresAt": "2027-02-21T03:29:46.000Z",
+      "url": "https://himalayas.app/companies/refold-ai/jobs/senior-ai-engineer-5081359612?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "AI-Engineer",
+        "AI-Engineering",
+        "Senior-Lead-AI-Engineer",
+        "AI-ML-Engineer",
+        "Software-AI-Engineer",
+        "Applied-AI-Engineer"
       ]
     },
     {
@@ -1915,59 +1962,6 @@
       ]
     },
     {
-      "title": "Software Engineer II – Full Stack & Geospatial Applications",
-      "company": "Select Source Solutions",
-      "sector": "private",
-      "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-22T18:18:00.000Z",
-      "expiresAt": "2027-02-20T18:17:59.000Z",
-      "url": "https://himalayas.app/companies/select-source-solutions/jobs/software-engineer-ii-full-stack-geospatial-applications?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Software-Engineer",
-        "Full-Stack-Engineer",
-        "Cloud-Software-Engineer",
-        "GIS-Software-Engineer"
-      ]
-    },
-    {
-      "title": "Senior Software Engineer",
-      "company": "Shippit",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Indonesia",
-      "postedAt": "2026-12-22T23:16:37.000Z",
-      "expiresAt": "2027-02-20T23:16:36.000Z",
-      "url": "https://himalayas.app/companies/shippit-com/jobs/senior-software-engineer?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Software-Engineer",
-        "Full-Stack-Engineer",
-        "Backend-Engineer",
-        "Frontend-Engineer",
-        "Platform-Engineer"
-      ]
-    },
-    {
-      "title": "CAS | Engenharia de Software PL - Foco em Plataforma de IA",
-      "company": "Sicredi",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Brazil",
-      "postedAt": "2026-12-22T22:44:07.000Z",
-      "expiresAt": "2027-02-20T22:44:06.000Z",
-      "url": "https://himalayas.app/companies/sicredi/jobs/cas-engenharia-de-software-pl-foco-em-plataforma-de-ia?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Software-Engineer",
-        "Backend-Engineer",
-        "Front-End-Developer",
-        "Full-Stack-Developer",
-        "Platform-Engineer"
-      ]
-    },
-    {
       "title": "Junior DevOps Engineer (IoT)",
       "company": "Sigma Software",
       "sector": "private",
@@ -1989,17 +1983,50 @@
       ]
     },
     {
-      "title": "Full-Stack Software Engineer",
-      "company": "SkyCell AG",
+      "title": "Senior Data Engineer (Databricks Migration)",
+      "company": "Sigma Software",
       "sector": "private",
       "mode": "remote",
-      "location": "Poland, Romania, Spain",
-      "postedAt": "2026-12-23T00:45:38.000Z",
-      "expiresAt": "2027-02-21T00:45:38.000Z",
-      "url": "https://himalayas.app/companies/skycell-ag/jobs/full-stack-software-engineer?utm_source=api",
+      "location": "Ukraine",
+      "postedAt": "2026-12-23T01:07:53.000Z",
+      "expiresAt": "2027-02-21T01:07:53.000Z",
+      "url": "https://himalayas.app/companies/sigma-software-e561c036-16e4-4b2c-aa28-a33af9f3750b/jobs/senior-data-engineer-databricks-migration-4995090876?utm_source=api",
       "source": "Himalayas",
       "tags": [
-        "Java"
+        "SQL",
+        "Spark"
+      ]
+    },
+    {
+      "title": "QA Engineer",
+      "company": "SoftDesign",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Brazil",
+      "postedAt": "2026-12-23T18:17:11.000Z",
+      "expiresAt": "2027-02-21T18:17:11.000Z",
+      "url": "https://himalayas.app/companies/softdesign/jobs/qa-engineer-6769489399?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "QA-Engineer",
+        "Software-QA-Engineer",
+        "Software-Test-Engineer",
+        "Automation-Testing"
+      ]
+    },
+    {
+      "title": "Desenvolvedor(a) Full Stack Pleno (PHP/ReactJS)",
+      "company": "SoftExpert",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Brazil",
+      "postedAt": "2026-12-23T17:17:39.000Z",
+      "expiresAt": "2027-02-21T17:17:38.000Z",
+      "url": "https://himalayas.app/companies/softexpert/jobs/desenvolvedor-a-full-stack-pleno-php-reactjs?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "React",
+        "PHP"
       ]
     },
     {
@@ -2021,49 +2048,30 @@
       ]
     },
     {
-      "title": "Software Quality Engineer",
-      "company": "Sphera",
+      "title": "Application Security Engineer (m/f/d) - Spain",
+      "company": "SoSafe",
       "sector": "private",
       "mode": "remote",
-      "location": "Poland",
-      "postedAt": "2026-12-22T23:59:14.000Z",
-      "expiresAt": "2027-02-20T23:59:14.000Z",
-      "url": "https://himalayas.app/companies/sphera/jobs/software-quality-engineer?utm_source=api",
+      "location": "Spain",
+      "postedAt": "2026-12-23T03:53:56.000Z",
+      "expiresAt": "2027-02-21T03:53:56.000Z",
+      "url": "https://himalayas.app/companies/sosafe/jobs/application-security-engineer-m-f-d-spain?utm_source=api",
       "source": "Himalayas",
       "tags": [
-        "Software-Quality-Engineer",
-        "Software-QA-Engineer",
-        "Automation-Testing",
-        "Software-Test-Engineer",
-        "QA-Engineer"
+        "Software-Security-Engineer",
+        "Cybersecurity-Engineer",
+        "Security-Engineer"
       ]
     },
     {
-      "title": "QA Analyst Lead",
-      "company": "Strategic Education, Inc.",
+      "title": "Backend Developer",
+      "company": "Stefanini",
       "sector": "private",
       "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-22T18:58:42.000Z",
-      "expiresAt": "2027-02-20T18:58:41.000Z",
-      "url": "https://himalayas.app/companies/strategic-education-inc/jobs/qa-analyst-lead?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "QA-Engineer",
-        "QA-Analyst",
-        "Software-Quality-Engineer",
-        "Automation-Testing"
-      ]
-    },
-    {
-      "title": "Junior Backend Engineer (Java), Clio",
-      "company": "Suntech Innovation",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Ukraine",
-      "postedAt": "2026-12-22T20:50:59.000Z",
-      "expiresAt": "2027-02-20T20:50:58.000Z",
-      "url": "https://himalayas.app/companies/suntech-innovation/jobs/junior-backend-engineer-java-clio?utm_source=api",
+      "location": "Panama",
+      "postedAt": "2026-12-23T17:19:02.000Z",
+      "expiresAt": "2027-02-21T17:19:02.000Z",
+      "url": "https://himalayas.app/companies/stefanini/jobs/backend-developer-7426358188?utm_source=api",
       "source": "Himalayas",
       "tags": [
         "Java"
@@ -2129,6 +2137,20 @@
       "source": "Himalayas",
       "tags": [
         "DevOps"
+      ]
+    },
+    {
+      "title": "Full-Stack Developer (AI & Automation)",
+      "company": "The Branding People Sdn Bhd",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Malaysia",
+      "postedAt": "2026-12-23T18:17:51.000Z",
+      "expiresAt": "2027-02-21T18:17:51.000Z",
+      "url": "https://himalayas.app/companies/the-branding-people-sdn-bhd/jobs/full-stack-developer-ai-automation?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "PHP"
       ]
     },
     {
@@ -2283,21 +2305,19 @@
       ]
     },
     {
-      "title": "Full-Stack Data Engineer & Analytics Specialist",
-      "company": "WINT",
+      "title": "Software Architect (Cloud Native e AI) | CoNDENSE",
+      "company": "Welyk",
       "sector": "private",
       "mode": "remote",
-      "location": "United States",
-      "postedAt": "2026-12-22T22:44:58.000Z",
-      "expiresAt": "2027-02-20T22:44:58.000Z",
-      "url": "https://himalayas.app/companies/wint/jobs/full-stack-data-engineer-analytics-specialist?utm_source=api",
+      "location": "Italy",
+      "postedAt": "2026-12-23T17:33:11.000Z",
+      "expiresAt": "2027-02-21T17:33:10.000Z",
+      "url": "https://himalayas.app/companies/welyk/jobs/software-architect-cloud-native-e-ai-condense?utm_source=api",
       "source": "Himalayas",
       "tags": [
-        "Data-Engineer",
-        "Analytics-Specialist",
-        "Full-Stack-Developer",
-        "Software-Engineer",
-        "Data-Analyst"
+        "TypeScript",
+        "Python",
+        "Kubernetes"
       ]
     },
     {
@@ -2314,20 +2334,6 @@
         "Kubernetes",
         "DevOps",
         "SRE"
-      ]
-    },
-    {
-      "title": "Senior Front-End Developer",
-      "company": "Zaelab",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Mexico",
-      "postedAt": "2026-12-23T00:37:04.000Z",
-      "expiresAt": "2027-02-21T00:37:04.000Z",
-      "url": "https://himalayas.app/companies/zaelab/jobs/senior-front-end-developer?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "React"
       ]
     },
     {
