@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T21:58:54.067Z",
+  "generatedAt": "2026-12-28T05:29:46.918Z",
   "monthLabel": "December 2026",
   "sources": [
     {
@@ -9,7 +9,7 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2026-12-27T21:58:48.045Z",
+      "fetchedAt": "2026-12-28T05:29:42.343Z",
       "jobCount": 126,
       "note": "No Access-Control-Allow-Origin header, so the browser cannot call Himalayas. This snapshot searched 12 recent pages for software, developer, and devops."
     },
@@ -20,7 +20,7 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2026-12-27T21:58:52.230Z",
+      "fetchedAt": "2026-12-28T05:29:46.449Z",
       "jobCount": 19,
       "note": "No CORS header. The public feed is small. Only software-engineering titles from the current month are kept (19 matched a software title before the date filter)."
     },
@@ -31,8 +31,8 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2026-12-27T21:58:52.524Z",
-      "jobCount": 26,
+      "fetchedAt": "2026-12-28T05:29:46.783Z",
+      "jobCount": 22,
       "note": "A browser request is rejected (403 and no CORS header when an Origin is sent). The scheduled job reads the first page directly and keeps software titles from the current month."
     },
     {
@@ -171,76 +171,6 @@
       ]
     },
     {
-      "title": "Senior Software Engineer, Axon AI",
-      "company": "Axon",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "London",
-      "postedAt": "2026-12-26T18:55:24.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/axon/senior-software-engineer-axon-ai-london-350546",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "Axon EVG_R&D"
-      ]
-    },
-    {
-      "title": "Senior Software Engineer",
-      "company": "Axon",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "London",
-      "postedAt": "2026-12-26T18:55:24.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/axon/senior-software-engineer-london-241097",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "Axon EVG_R&D"
-      ]
-    },
-    {
-      "title": "Senior Software Engineer",
-      "company": "Axon",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "London",
-      "postedAt": "2026-12-26T18:55:24.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/axon/senior-software-engineer-london-426639",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "Axon EVG_R&D"
-      ]
-    },
-    {
-      "title": "Senior Software Engineer",
-      "company": "Axon",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "London",
-      "postedAt": "2026-12-26T18:55:24.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/axon/senior-software-engineer-london-489213",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "Axon EVG_R&D"
-      ]
-    },
-    {
-      "title": "Staff Software Engineer",
-      "company": "Axon",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "London",
-      "postedAt": "2026-12-26T18:55:24.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/axon/staff-software-engineer-london-446092",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "2012 Sensors - DEMS"
-      ]
-    },
-    {
       "title": "Engineering Manager, Site Reliability Engineering",
       "company": "Baseten",
       "sector": "private",
@@ -311,6 +241,20 @@
       ]
     },
     {
+      "title": "Staff Software Engineer - Security",
+      "company": "Flow Engineering",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2026-12-27T21:40:18.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/flow-engineering/staff-software-engineer-security-london-479062",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Engineering"
+      ]
+    },
+    {
       "title": "Composite Design & Test Engineer (Isle of Wight, UK)",
       "company": "Gulfwindtechnology",
       "sector": "private",
@@ -339,17 +283,17 @@
       ]
     },
     {
-      "title": "Engineering Manager",
-      "company": "Monzo",
+      "title": "Software Development Engineer III, Maps API",
+      "company": "Mapbox",
       "sector": "private",
       "mode": "onsite",
-      "location": "Cardiff",
-      "postedAt": "2026-12-26T21:55:16.000Z",
+      "location": "Mapbox UK",
+      "postedAt": "2026-12-28T00:40:11.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/monzo/engineering-manager-cardiff-65155",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/mapbox/software-development-engineer-iii-maps-api-mapbox-uk-182394",
       "source": "Arbeitnow UK",
       "tags": [
-        "Engineering"
+        "Maps"
       ]
     },
     {
@@ -392,6 +336,20 @@
       "source": "Arbeitnow UK",
       "tags": [
         "Machine learning"
+      ]
+    },
+    {
+      "title": "C++ Developer",
+      "company": "Npv",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2026-12-27T21:40:17.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/npv/c-developer-london-3988",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "HFT / MFT"
       ]
     },
     {
@@ -462,20 +420,6 @@
       "source": "Arbeitnow UK",
       "tags": [
         "Internships"
-      ]
-    },
-    {
-      "title": "Staff Applied AI Researcher (Agentic Search)",
-      "company": "Tavily",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "London",
-      "postedAt": "2026-12-26T21:55:17.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/tavily/staff-applied-ai-researcher-agentic-search-london-327459",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "Agentic Search"
       ]
     },
     {
