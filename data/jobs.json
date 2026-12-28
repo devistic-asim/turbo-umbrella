@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T05:29:46.918Z",
+  "generatedAt": "2026-12-28T15:55:54.608Z",
   "monthLabel": "December 2026",
   "sources": [
     {
@@ -9,7 +9,7 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2026-12-28T05:29:42.343Z",
+      "fetchedAt": "2026-12-28T15:55:48.766Z",
       "jobCount": 126,
       "note": "No Access-Control-Allow-Origin header, so the browser cannot call Himalayas. This snapshot searched 12 recent pages for software, developer, and devops."
     },
@@ -20,7 +20,7 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2026-12-28T05:29:46.449Z",
+      "fetchedAt": "2026-12-28T15:55:53.960Z",
       "jobCount": 19,
       "note": "No CORS header. The public feed is small. Only software-engineering titles from the current month are kept (19 matched a software title before the date filter)."
     },
@@ -31,8 +31,8 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2026-12-28T05:29:46.783Z",
-      "jobCount": 22,
+      "fetchedAt": "2026-12-28T15:55:54.371Z",
+      "jobCount": 28,
       "note": "A browser request is rejected (403 and no CORS header when an Origin is sent). The scheduled job reads the first page directly and keeps software titles from the current month."
     },
     {
@@ -114,6 +114,20 @@
     }
   ],
   "jobs": [
+    {
+      "title": "Senior DevOps Engineer",
+      "company": "84674Th44Metrea9999",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2026-12-28T09:55:24.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/84674th44metrea9999/senior-devops-engineer-london-435191",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "DevOps"
+      ]
+    },
     {
       "title": "Lead Software Engineer(Java)",
       "company": "Arq",
@@ -213,31 +227,31 @@
       ]
     },
     {
-      "title": "Software Engineer, ML Ops",
-      "company": "Cohere",
+      "title": "Staff Software Engineer, Runtime Systems",
+      "company": "Coreweaveu",
       "sector": "private",
       "mode": "onsite",
       "location": "London",
-      "postedAt": "2026-12-27T03:40:13.000Z",
+      "postedAt": "2026-12-28T09:55:25.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/cohere/software-engineer-ml-ops-london-27369",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/coreweaveu/staff-software-engineer-runtime-systems-london-475397",
       "source": "Arbeitnow UK",
       "tags": [
-        "Engineering & Infra"
+        "Monolith T&I"
       ]
     },
     {
-      "title": "Trading Analytics Developer, Quantitative Trading",
-      "company": "Crypto.com",
+      "title": "Senior Platform Engineer",
+      "company": "Fanaticsfbg",
       "sector": "private",
       "mode": "onsite",
       "location": "London",
-      "postedAt": "2026-12-27T03:27:35.000Z",
+      "postedAt": "2026-12-28T12:55:20.000Z",
       "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/cryptocom/trading-analytics-developer-quantitative-trading-london-392843",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/fanaticsfbg/senior-platform-engineer-london-164082",
       "source": "Arbeitnow UK",
       "tags": [
-        "Quant Front Office"
+        "Gaming - Core Engineering"
       ]
     },
     {
@@ -269,20 +283,6 @@
       ]
     },
     {
-      "title": "AWS Cloud Security Engineer",
-      "company": "Jobgether",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "UK",
-      "postedAt": "2026-12-27T03:27:36.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/jobgether/aws-cloud-security-engineer-uk-57025",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "AWS"
-      ]
-    },
-    {
       "title": "Software Development Engineer III, Maps API",
       "company": "Mapbox",
       "sector": "private",
@@ -294,6 +294,20 @@
       "source": "Arbeitnow UK",
       "tags": [
         "Maps"
+      ]
+    },
+    {
+      "title": "Software Engineer - Tech Lead - Enterprise",
+      "company": "Monday.com",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2026-12-28T06:40:11.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/mondaycom/software-engineer-tech-lead-enterprise-london-433824",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "R&D"
       ]
     },
     {
@@ -367,20 +381,6 @@
       ]
     },
     {
-      "title": "Senior Backend Software Engineer (UK)",
-      "company": "Pigment",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "London",
-      "postedAt": "2026-12-27T03:27:34.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/pigment/senior-backend-software-engineer-uk-london-39621",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "Engineering"
-      ]
-    },
-    {
       "title": "Security Engineer (Identity and Devices)",
       "company": "Plasma",
       "sector": "private",
@@ -393,6 +393,66 @@
       "tags": [
         "Infrastructure and Security"
       ]
+    },
+    {
+      "title": "Staff Software Engineer, Cloud Platform",
+      "company": "Samsara",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Bolton, England, United Kingdom",
+      "postedAt": "2026-12-28T08:45:29.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/samsara/staff-software-engineer-cloud-platform-bolton-352683",
+      "source": "Arbeitnow UK",
+      "tags": []
+    },
+    {
+      "title": "Staff Software Engineer, Cloud Platform",
+      "company": "Samsara",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Bradford, England, United Kingdom",
+      "postedAt": "2026-12-28T08:45:29.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/samsara/staff-software-engineer-cloud-platform-bradford-354803",
+      "source": "Arbeitnow UK",
+      "tags": []
+    },
+    {
+      "title": "Staff Software Engineer, Cloud Platform",
+      "company": "Samsara",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Leeds, England, United Kingdom",
+      "postedAt": "2026-12-28T08:45:29.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/samsara/staff-software-engineer-cloud-platform-leeds-175894",
+      "source": "Arbeitnow UK",
+      "tags": []
+    },
+    {
+      "title": "Staff Software Engineer, Cloud Platform",
+      "company": "Samsara",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London, London, United Kingdom",
+      "postedAt": "2026-12-28T08:45:29.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/samsara/staff-software-engineer-cloud-platform-london-311321",
+      "source": "Arbeitnow UK",
+      "tags": []
+    },
+    {
+      "title": "Staff Software Engineer, Cloud Platform",
+      "company": "Samsara",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Manchester, England, United Kingdom",
+      "postedAt": "2026-12-28T08:45:29.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/samsara/staff-software-engineer-cloud-platform-manchester-319995",
+      "source": "Arbeitnow UK",
+      "tags": []
     },
     {
       "title": "Software Engineer Intern, Infrastructure",
@@ -420,6 +480,20 @@
       "source": "Arbeitnow UK",
       "tags": [
         "Internships"
+      ]
+    },
+    {
+      "title": "Application Security Engineer",
+      "company": "Verifone",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2026-12-28T12:55:23.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/verifone/application-security-engineer-london-4288",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Global Engineering"
       ]
     },
     {
@@ -648,22 +722,6 @@
       ]
     },
     {
-      "title": "Senior Java Developer (Spring Boot)",
-      "company": "Ben Fatto",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Brazil",
-      "postedAt": "2026-12-25T06:35:23.000Z",
-      "expiresAt": "2027-02-23T06:35:23.000Z",
-      "url": "https://himalayas.app/companies/ben-fatto/jobs/senior-java-developer-spring-boot?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Java",
-        "REST",
-        "Spring"
-      ]
-    },
-    {
       "title": "Part Time QA Tester",
       "company": "Brazino777",
       "sector": "private",
@@ -786,6 +844,20 @@
         "Engineer",
         "Founding-Software-Engineer",
         "Technical-Cofounder"
+      ]
+    },
+    {
+      "title": "Senior Python Developer",
+      "company": "CompatibL",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Poland",
+      "postedAt": "2026-12-28T01:26:22.000Z",
+      "expiresAt": "2027-02-26T01:26:22.000Z",
+      "url": "https://himalayas.app/companies/compatibl/jobs/senior-python-developer?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Python"
       ]
     },
     {
@@ -931,6 +1003,20 @@
       ]
     },
     {
+      "title": "Lead DevOps Engineer",
+      "company": "Energy Exemplar",
+      "sector": "private",
+      "mode": "remote",
+      "location": "India",
+      "postedAt": "2026-12-28T02:40:43.000Z",
+      "expiresAt": "2027-02-26T02:40:43.000Z",
+      "url": "https://himalayas.app/companies/energy-exemplar/jobs/lead-devops-engineer?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "DevOps"
+      ]
+    },
+    {
       "title": "Lead Platform Engineer",
       "company": "eSimplicity",
       "sector": "private",
@@ -1006,21 +1092,6 @@
       "tags": [
         "DevOps",
         "SRE"
-      ]
-    },
-    {
-      "title": "DevOps Engineer",
-      "company": "Everything",
-      "sector": "private",
-      "mode": "hybrid",
-      "location": "Remote",
-      "postedAt": "2026-12-26T20:40:43.000Z",
-      "expiresAt": "2027-01-22T05:16:19.000Z",
-      "url": "https://himalayas.app/companies/everything/jobs/devops-engineer?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "AWS",
-        "DevOps"
       ]
     },
     {
@@ -1192,6 +1263,38 @@
         "Data-Platform-Engineer",
         "ETL-Developer",
         "Production-Support-Engineer"
+      ]
+    },
+    {
+      "title": "Principal Platform Engineer (Java / TypeScript Microservices, AI-Built)",
+      "company": "High 5 Games",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Albania, Andorra, Anguilla, Antigua and Barbuda, Argentina, Aruba, Austria, Bahamas, Barbados, Belarus, Belgium, Belize, Bermuda, Bolivia, Bonaire, Sint Eustat…",
+      "postedAt": "2026-12-28T04:07:18.000Z",
+      "expiresAt": "2027-02-26T04:07:18.000Z",
+      "url": "https://himalayas.app/companies/high-5-games/jobs/principal-platform-engineer-java-typescript-microservices-ai-built?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "TypeScript",
+        "Java"
+      ]
+    },
+    {
+      "title": "Lead Backend Engineer - Platform Data",
+      "company": "HighLevel",
+      "sector": "private",
+      "mode": "remote",
+      "location": "India",
+      "postedAt": "2026-12-28T10:06:02.000Z",
+      "expiresAt": "2027-02-26T10:06:02.000Z",
+      "url": "https://himalayas.app/companies/highlevel/jobs/lead-backend-engineer-platform-data?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Backend-Engineer",
+        "Software-Engineer",
+        "Platform-Engineer",
+        "Data-Platform-Engineer"
       ]
     },
     {
@@ -1434,23 +1537,6 @@
       ]
     },
     {
-      "title": "ServiceNow Developer (Senior)",
-      "company": "Leidos",
-      "sector": "private",
-      "mode": "hybrid",
-      "location": "United States",
-      "postedAt": "2026-12-26T15:15:07.000Z",
-      "expiresAt": "2027-02-24T15:15:06.000Z",
-      "url": "https://himalayas.app/companies/leidos/jobs/servicenow-developer-senior?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "ServiceNow-Developer",
-        "Software-Developer",
-        "Application-Developer",
-        "Integration-Developer"
-      ]
-    },
-    {
       "title": "Senior React Full-stack Developer",
       "company": "lemon.io",
       "sector": "private",
@@ -1537,20 +1623,6 @@
         "Data-Engineer",
         "ETL-Engineer",
         "Cloud-Data-Engineer"
-      ]
-    },
-    {
-      "title": "Backend Engineer - AI Coding Agent",
-      "company": "Mercor",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, B…",
-      "postedAt": "2026-12-27T02:07:09.000Z",
-      "expiresAt": "2027-02-25T02:07:09.000Z",
-      "url": "https://himalayas.app/companies/mercor/jobs/backend-engineer-ai-coding-agent?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Python"
       ]
     },
     {
