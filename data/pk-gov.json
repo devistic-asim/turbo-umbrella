@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-28T15:56:39.656Z",
+  "syncedAt": "2026-12-29T01:37:43.436Z",
   "mode": "snapshot",
   "country": "Pakistan",
   "keywords": "",
@@ -99,8 +99,8 @@
       "id": "rozee",
       "name": "Rozee.pk",
       "href": "https://www.rozee.pk/government-jobs",
-      "status": "blocked",
-      "reason": "The site returned a bot challenge. It was not bypassed.",
+      "status": "error",
+      "reason": "HTTP 404",
       "parserHealth": "failed",
       "fetched": 0,
       "kept": 0
