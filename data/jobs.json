@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T14:50:50.524Z",
+  "generatedAt": "2027-01-01T23:24:18.961Z",
   "monthLabel": "January 2027",
   "sources": [
     {
@@ -9,7 +9,7 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2027-01-01T14:50:44.149Z",
+      "fetchedAt": "2027-01-01T23:24:14.480Z",
       "jobCount": 47,
       "note": "No Access-Control-Allow-Origin header, so the browser cannot call Himalayas. This snapshot searched 12 recent pages for software, developer, and devops."
     },
@@ -20,7 +20,7 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2027-01-01T14:50:48.751Z",
+      "fetchedAt": "2027-01-01T23:24:18.526Z",
       "jobCount": 0,
       "note": "No CORS header. The public feed is small. Only software-engineering titles from the current month are kept (20 matched a software title before the date filter)."
     },
@@ -31,8 +31,8 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2027-01-01T14:50:49.020Z",
-      "jobCount": 29,
+      "fetchedAt": "2027-01-01T23:24:18.839Z",
+      "jobCount": 28,
       "note": "A browser request is rejected (403 and no CORS header when an Origin is sent). The scheduled job reads the first page directly and keeps software titles from the current month."
     },
     {
@@ -129,20 +129,6 @@
       ]
     },
     {
-      "title": "Senior Staff Engineer, iOS",
-      "company": "Alphasense",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "United Kingdom",
-      "postedAt": "2027-01-01T03:55:23.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/alphasense/senior-staff-engineer-ios-55269",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "iOS"
-      ]
-    },
-    {
       "title": "Graduate Site Reliability Engineer (Australia)",
       "company": "Axon",
       "sector": "private",
@@ -181,20 +167,6 @@
       "url": "https://www.arbeitnow.co.uk/jobs/companies/deliveroo/senior-software-engineer-event-streaming-systems-london-449082",
       "source": "Arbeitnow UK",
       "tags": []
-    },
-    {
-      "title": "Senior Java Engineer - Distributed Systems, Serverless - Elasticsearch",
-      "company": "Elastic",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "United Kingdom",
-      "postedAt": "2027-01-01T03:55:25.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/elastic/senior-java-engineer-distributed-systems-serverless-elasticsearch-375930",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "Java"
-      ]
     },
     {
       "title": "Cloud Platform Engineer (AWS)",
@@ -435,6 +407,48 @@
       ]
     },
     {
+      "title": "Automation Engineer",
+      "company": "Isembard",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2027-01-01T15:40:16.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/isembard/automation-engineer-london-178282",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Technology"
+      ]
+    },
+    {
+      "title": "Backend Engineer III",
+      "company": "Monzo",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "United Kingdom",
+      "postedAt": "2027-01-01T15:55:22.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/monzo/backend-engineer-iii-190210",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Engineering"
+      ]
+    },
+    {
+      "title": "Senior Staff Backend Engineer",
+      "company": "Monzo",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "United Kingdom",
+      "postedAt": "2027-01-01T15:55:22.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/monzo/senior-staff-backend-engineer-176721",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Engineering"
+      ]
+    },
+    {
       "title": "Salesforce Developer",
       "company": "Nivoda",
       "sector": "private",
@@ -463,20 +477,6 @@
       ]
     },
     {
-      "title": "Software Engineer - Digital Assets",
-      "company": "Optiverus",
-      "sector": "private",
-      "mode": "onsite",
-      "location": "London",
-      "postedAt": "2027-01-01T03:55:26.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/optiverus/software-engineer-digital-assets-london-73282",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "Technology"
-      ]
-    },
-    {
       "title": "Senior Data Engineer",
       "company": "Quantum",
       "sector": "private",
@@ -488,21 +488,6 @@
       "source": "Arbeitnow UK",
       "tags": [
         "Technology"
-      ]
-    },
-    {
-      "title": "Senior Software Engineer (Typescript / Rust)",
-      "company": "Reactive Markets",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Remote",
-      "postedAt": "2027-01-01T03:40:14.000Z",
-      "expiresAt": null,
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/reactive-markets/senior-software-engineer-typescript-rust-united-kingdom-79795",
-      "source": "Arbeitnow UK",
-      "tags": [
-        "TypeScript",
-        "Rust"
       ]
     },
     {
