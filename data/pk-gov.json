@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2027-01-01T05:59:01.475Z",
+  "syncedAt": "2027-01-01T14:51:57.713Z",
   "mode": "snapshot",
   "country": "Pakistan",
   "keywords": "",
@@ -40,9 +40,9 @@
       "name": "BPSC",
       "href": "https://bpsc.gob.pk/BPSC/pages?jobs",
       "status": "empty",
-      "reason": "The page was read (60 items) but none are open under the date rules. No usable robots.txt was published.",
+      "reason": "The page was read (87 items) but none are open under the date rules. No usable robots.txt was published.",
       "parserHealth": "ok",
-      "fetched": 60,
+      "fetched": 87,
       "kept": 0
     },
     {
@@ -69,9 +69,9 @@
       "id": "pts",
       "name": "PTS",
       "href": "https://www.pts.org.pk/",
-      "status": "not_available",
-      "reason": "The public PTS page has no machine-readable vacancy list.",
-      "parserHealth": "degraded",
+      "status": "error",
+      "reason": "The request timed out.",
+      "parserHealth": "failed",
       "fetched": 0,
       "kept": 0
     },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T05:58:14.252Z",
+  "generatedAt": "2027-01-01T14:50:50.524Z",
   "monthLabel": "January 2027",
   "sources": [
     {
@@ -9,8 +9,8 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2027-01-01T05:58:10.090Z",
-      "jobCount": 43,
+      "fetchedAt": "2027-01-01T14:50:44.149Z",
+      "jobCount": 47,
       "note": "No Access-Control-Allow-Origin header, so the browser cannot call Himalayas. This snapshot searched 12 recent pages for software, developer, and devops."
     },
     {
@@ -20,7 +20,7 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2027-01-01T05:58:14.062Z",
+      "fetchedAt": "2027-01-01T14:50:48.751Z",
       "jobCount": 0,
       "note": "No CORS header. The public feed is small. Only software-engineering titles from the current month are kept (20 matched a software title before the date filter)."
     },
@@ -31,8 +31,8 @@
       "group": "private",
       "kind": "snapshot",
       "status": "ok",
-      "fetchedAt": "2027-01-01T05:58:14.187Z",
-      "jobCount": 4,
+      "fetchedAt": "2027-01-01T14:50:49.020Z",
+      "jobCount": 29,
       "note": "A browser request is rejected (403 and no CORS header when an Origin is sent). The scheduled job reads the first page directly and keeps software titles from the current month."
     },
     {
@@ -115,6 +115,20 @@
   ],
   "jobs": [
     {
+      "title": "Senior Product Manager (Platform & Developer Experience)",
+      "company": "9Fin",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2027-01-01T06:40:12.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/9fin/senior-product-manager-platform-developer-experience-london-39906",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "DDEP"
+      ]
+    },
+    {
       "title": "Senior Staff Engineer, iOS",
       "company": "Alphasense",
       "sector": "private",
@@ -127,6 +141,46 @@
       "tags": [
         "iOS"
       ]
+    },
+    {
+      "title": "Graduate Site Reliability Engineer (Australia)",
+      "company": "Axon",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Sydney, Australia",
+      "postedAt": "2027-01-01T12:55:18.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/axon/graduate-site-reliability-engineer-australia-sydney-australia-28642",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "SRE"
+      ]
+    },
+    {
+      "title": "Education Content Developer",
+      "company": "Chainalysis",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "United Kingdom",
+      "postedAt": "2027-01-01T06:40:10.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/chainalysis/education-content-developer-united-kingdom-180523",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Sales"
+      ]
+    },
+    {
+      "title": "Senior Software Engineer, Event Streaming Systems",
+      "company": "Deliveroo",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London, England, United Kingdom",
+      "postedAt": "2027-01-01T08:45:23.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/deliveroo/senior-software-engineer-event-streaming-systems-london-449082",
+      "source": "Arbeitnow UK",
+      "tags": []
     },
     {
       "title": "Senior Java Engineer - Distributed Systems, Serverless - Elasticsearch",
@@ -143,6 +197,272 @@
       ]
     },
     {
+      "title": "Cloud Platform Engineer (AWS)",
+      "company": "Ensono",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2027-01-01T06:55:16.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/ensono/cloud-platform-engineer-aws-london-249623",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "AWS"
+      ]
+    },
+    {
+      "title": "Lead Machine Learning Engineer",
+      "company": "Faculty",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2027-01-01T12:40:10.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/faculty/lead-machine-learning-engineer-london-277514",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Machine learning"
+      ]
+    },
+    {
+      "title": "Machine Learning Engineer",
+      "company": "Faculty",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2027-01-01T12:40:10.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/faculty/machine-learning-engineer-london-442807",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Machine learning"
+      ]
+    },
+    {
+      "title": "Data Engineer III - FMX",
+      "company": "Fanaticsfbg",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2027-01-01T06:55:21.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/fanaticsfbg/data-engineer-iii-fmx-london-46445",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Gaming - Core Data"
+      ]
+    },
+    {
+      "title": "Senior Software Engineer - Exchange",
+      "company": "Fanaticsfbg",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2027-01-01T06:55:21.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/fanaticsfbg/senior-software-engineer-exchange-london-172467",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Gaming - Markets (FMX)"
+      ]
+    },
+    {
+      "title": "Principal Cloud Engineer",
+      "company": "Graphcore",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Bristol",
+      "postedAt": "2027-01-01T06:55:18.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/graphcore/principal-cloud-engineer-bristol-446783",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Cloud Platform"
+      ]
+    },
+    {
+      "title": "Principal Hardware System Test Engineer",
+      "company": "Graphcore",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Bristol; Cambridge",
+      "postedAt": "2027-01-01T06:55:19.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/graphcore/principal-hardware-system-test-engineer-bristol-cambridge-284994",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "PTD"
+      ]
+    },
+    {
+      "title": "Principal Software Architect",
+      "company": "Graphcore",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Bristol",
+      "postedAt": "2027-01-01T06:55:19.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/graphcore/principal-software-architect-bristol-350473",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Core"
+      ]
+    },
+    {
+      "title": "Principal Software Architect",
+      "company": "Graphcore",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Cambridge",
+      "postedAt": "2027-01-01T06:55:19.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/graphcore/principal-software-architect-cambridge-191305",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Core"
+      ]
+    },
+    {
+      "title": "Senior Board Test Engineer",
+      "company": "Graphcore",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Bristol",
+      "postedAt": "2027-01-01T06:55:19.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/graphcore/senior-board-test-engineer-bristol-433291",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "PTD"
+      ]
+    },
+    {
+      "title": "Staff Hardware System Test Engineer",
+      "company": "Graphcore",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Bristol; Cambridge",
+      "postedAt": "2027-01-01T06:55:19.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/graphcore/staff-hardware-system-test-engineer-bristol-cambridge-315165",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "PTD"
+      ]
+    },
+    {
+      "title": "Senior Backend Engineer",
+      "company": "Harmonic Security Inc",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London, England - Hybrid",
+      "postedAt": "2027-01-01T06:40:10.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/harmonic-security-inc/senior-backend-engineer-london-204897",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Engineering"
+      ]
+    },
+    {
+      "title": "Senior Software Engineer",
+      "company": "Harmonic Security Inc",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London, England - Hybrid",
+      "postedAt": "2027-01-01T06:40:10.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/harmonic-security-inc/senior-software-engineer-london-21765",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Engineering"
+      ]
+    },
+    {
+      "title": "Platform Engineer",
+      "company": "Hiverge",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Cambridge",
+      "postedAt": "2027-01-01T06:40:13.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/hiverge/platform-engineer-cambridge-174254",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Engineering"
+      ]
+    },
+    {
+      "title": "AI Automation Engineer",
+      "company": "Hrtechx",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2027-01-01T09:55:13.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/hrtechx/ai-automation-engineer-london-272022",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Marketing"
+      ]
+    },
+    {
+      "title": "AI Engineer, Growth",
+      "company": "Hrtechx",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2027-01-01T09:55:13.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/hrtechx/ai-engineer-growth-london-234231",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Marketing"
+      ]
+    },
+    {
+      "title": "AI Engineer",
+      "company": "Hrtechx",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2027-01-01T09:55:13.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/hrtechx/ai-engineer-london-194883",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Marketing"
+      ]
+    },
+    {
+      "title": "Salesforce Developer",
+      "company": "Nivoda",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "United Kingdom",
+      "postedAt": "2027-01-01T06:40:10.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/nivoda/salesforce-developer-united-kingdom-383470",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Revenue"
+      ]
+    },
+    {
+      "title": "Senior Software Engineer (Front-End) - Pay Web",
+      "company": "Olo",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "Belfast, Northern Ireland, Remote",
+      "postedAt": "2027-01-01T06:07:31.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/olo/remote-senior-software-engineer-front-end-pay-web-437526",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Development"
+      ]
+    },
+    {
       "title": "Software Engineer - Digital Assets",
       "company": "Optiverus",
       "sector": "private",
@@ -151,6 +471,20 @@
       "postedAt": "2027-01-01T03:55:26.000Z",
       "expiresAt": null,
       "url": "https://www.arbeitnow.co.uk/jobs/companies/optiverus/software-engineer-digital-assets-london-73282",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Technology"
+      ]
+    },
+    {
+      "title": "Senior Data Engineer",
+      "company": "Quantum",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London",
+      "postedAt": "2027-01-01T09:40:11.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/quantum/senior-data-engineer-london-2833",
       "source": "Arbeitnow UK",
       "tags": [
         "Technology"
@@ -169,6 +503,20 @@
       "tags": [
         "TypeScript",
         "Rust"
+      ]
+    },
+    {
+      "title": "Senior/Staff Machine Learning Scientist, Computer Vision",
+      "company": "Relay",
+      "sector": "private",
+      "mode": "onsite",
+      "location": "London - Hybrid",
+      "postedAt": "2027-01-01T12:40:13.000Z",
+      "expiresAt": null,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/relay/senior-staff-machine-learning-scientist-computer-vision-london-178884",
+      "source": "Arbeitnow UK",
+      "tags": [
+        "Machine learning"
       ]
     },
     {
@@ -222,10 +570,10 @@
       "company": "Bjak",
       "sector": "private",
       "mode": "remote",
-      "location": "Thailand",
-      "postedAt": "2027-01-01T01:00:23.000Z",
-      "expiresAt": "2027-03-02T01:00:23.000Z",
-      "url": "https://himalayas.app/companies/bjak/jobs/lead-software-engineer-2224269562?utm_source=api",
+      "location": "Japan",
+      "postedAt": "2027-01-01T03:05:50.000Z",
+      "expiresAt": "2027-03-02T03:05:49.000Z",
+      "url": "https://himalayas.app/companies/bjak/jobs/lead-software-engineer-389461339?utm_source=api",
       "source": "Himalayas",
       "tags": [
         "Python",
@@ -237,10 +585,10 @@
       "company": "Bjak",
       "sector": "private",
       "mode": "remote",
-      "location": "Japan",
-      "postedAt": "2027-01-01T03:05:50.000Z",
-      "expiresAt": "2027-03-02T03:05:49.000Z",
-      "url": "https://himalayas.app/companies/bjak/jobs/lead-software-engineer-389461339?utm_source=api",
+      "location": "Spain",
+      "postedAt": "2027-01-01T05:14:14.000Z",
+      "expiresAt": "2027-03-02T05:14:13.000Z",
+      "url": "https://himalayas.app/companies/bjak/jobs/lead-software-engineer-443377959?utm_source=api",
       "source": "Himalayas",
       "tags": [
         "Python",
@@ -433,25 +781,6 @@
       "postedAt": "2027-01-01T02:09:13.000Z",
       "expiresAt": "2027-03-02T02:09:13.000Z",
       "url": "https://himalayas.app/companies/bjak/jobs/principal-software-engineer-3203519782?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Principal-Software-Engineer",
-        "Software-Developer",
-        "Software-Engineer",
-        "Full-Stack-Engineer",
-        "Software-Engineer-Frontend",
-        "Research-Software-Engineer"
-      ]
-    },
-    {
-      "title": "Principal Software Engineer",
-      "company": "Bjak",
-      "sector": "private",
-      "mode": "remote",
-      "location": "Australia",
-      "postedAt": "2027-01-01T01:05:55.000Z",
-      "expiresAt": "2027-03-02T01:05:54.000Z",
-      "url": "https://himalayas.app/companies/bjak/jobs/principal-software-engineer-3317790590?utm_source=api",
       "source": "Himalayas",
       "tags": [
         "Principal-Software-Engineer",
@@ -665,24 +994,6 @@
       "company": "Bjak",
       "sector": "private",
       "mode": "remote",
-      "location": "Spain",
-      "postedAt": "2027-01-01T01:01:56.000Z",
-      "expiresAt": "2027-03-02T01:01:56.000Z",
-      "url": "https://himalayas.app/companies/bjak/jobs/staff-software-engineer-7054480323?utm_source=api",
-      "source": "Himalayas",
-      "tags": [
-        "Software-Developer",
-        "Staff-Engineer",
-        "Software-Engineer",
-        "Developer",
-        "Principal-Software-Engineer"
-      ]
-    },
-    {
-      "title": "Staff Software Engineer",
-      "company": "Bjak",
-      "sector": "private",
-      "mode": "remote",
       "location": "Thailand",
       "postedAt": "2027-01-01T01:30:12.000Z",
       "expiresAt": "2027-03-02T01:30:11.000Z",
@@ -729,6 +1040,37 @@
       ]
     },
     {
+      "title": "Senior Full-Stack Engineer - 3-Months Contract",
+      "company": "COGNNA",
+      "sector": "private",
+      "mode": "remote",
+      "location": "India",
+      "postedAt": "2027-01-01T11:18:22.000Z",
+      "expiresAt": "2027-03-02T11:18:22.000Z",
+      "url": "https://himalayas.app/companies/cognna/jobs/senior-full-stack-engineer-3-months-contract?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Full-Stack-Engineer",
+        "Backend-Engineer",
+        "Frontend-Engineer",
+        "Software-Engineer"
+      ]
+    },
+    {
+      "title": "Lead Embedded Software Engineer",
+      "company": "Curtiss-Wright Corporation",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2027-01-01T11:18:06.000Z",
+      "expiresAt": "2027-03-02T11:18:05.000Z",
+      "url": "https://himalayas.app/companies/curtiss-wright-corporation/jobs/lead-embedded-software-engineer?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Lead-Embedded-Engineer"
+      ]
+    },
+    {
       "title": "Power BI Developer",
       "company": "Datavail",
       "sector": "private",
@@ -761,17 +1103,54 @@
       ]
     },
     {
-      "title": "Senior Kotlin Back-End Developer",
-      "company": "Imaginary Cloud",
+      "title": "EverHealth - Staff Software Engineer (Remote, US)",
+      "company": "EverCommerce",
       "sector": "private",
       "mode": "remote",
-      "location": "Portugal",
-      "postedAt": "2027-01-01T00:30:12.000Z",
-      "expiresAt": "2027-03-02T00:30:12.000Z",
-      "url": "https://himalayas.app/companies/imaginary-cloud/jobs/senior-kotlin-back-end-developer-3518656852?utm_source=api",
+      "location": "United States",
+      "postedAt": "2027-01-01T09:57:17.000Z",
+      "expiresAt": "2027-03-02T09:57:16.000Z",
+      "url": "https://himalayas.app/companies/evercommerce/jobs/everhealth-staff-software-engineer-remote-us?utm_source=api",
       "source": "Himalayas",
       "tags": [
-        "Kotlin"
+        "Software-Engineer",
+        "Backend-Engineer",
+        "Full-Stack-Engineer"
+      ]
+    },
+    {
+      "title": "Développeur Full Stack",
+      "company": "Harris",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Canada",
+      "postedAt": "2027-01-01T10:02:51.000Z",
+      "expiresAt": "2027-03-02T10:02:51.000Z",
+      "url": "https://himalayas.app/companies/harris/jobs/developpeur-full-stack?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Fullstack-Development",
+        "Backend-Development",
+        "Frontend-Development",
+        "Web-Development",
+        "Software-Engineer"
+      ]
+    },
+    {
+      "title": "Senior Software Engineer",
+      "company": "Infios",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Mexico",
+      "postedAt": "2027-01-01T12:19:29.000Z",
+      "expiresAt": "2027-03-02T12:19:29.000Z",
+      "url": "https://himalayas.app/companies/infios/jobs/senior-software-engineer?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Software-Engineer",
+        "Backend-Development",
+        "Fullstack-Development",
+        "Platform-Engineering"
       ]
     },
     {
@@ -808,6 +1187,41 @@
         "Software-Engineer",
         "Staff-Engineer",
         "Backend-Engineer"
+      ]
+    },
+    {
+      "title": "Software Engineer, Platform Engineering",
+      "company": "micro1",
+      "sector": "private",
+      "mode": "remote",
+      "location": "United States",
+      "postedAt": "2027-01-01T13:00:03.000Z",
+      "expiresAt": "2027-02-26T23:20:23.000Z",
+      "url": "https://himalayas.app/companies/micro1/jobs/software-engineer-platform-engineering?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "Software-Platform-Engineer",
+        "Platform-Engineer",
+        "Developer-Platform-Engineer",
+        "Platform-Services-Engineer",
+        "Software-Engineer"
+      ]
+    },
+    {
+      "title": "Lead AI Back-End Engineer",
+      "company": "Newfold Digital",
+      "sector": "private",
+      "mode": "remote",
+      "location": "Canada",
+      "postedAt": "2027-01-01T07:57:56.000Z",
+      "expiresAt": "2027-03-02T07:57:55.000Z",
+      "url": "https://himalayas.app/companies/newfold-digital/jobs/lead-ai-back-end-engineer?utm_source=api",
+      "source": "Himalayas",
+      "tags": [
+        "AI-Engineer",
+        "AI-Engineering",
+        "Backend-Engineering",
+        "LLM-Engineering"
       ]
     },
     {
@@ -876,21 +1290,22 @@
       ]
     },
     {
-      "title": "Senior Software Developer CRM+SSIS",
-      "company": "VeriPark",
+      "title": "Website Tester (Freelance)",
+      "company": "Vivistock",
       "sector": "private",
       "mode": "remote",
-      "location": "India",
-      "postedAt": "2027-01-01T01:15:10.000Z",
-      "expiresAt": "2027-03-02T01:15:09.000Z",
-      "url": "https://himalayas.app/companies/veripark/jobs/senior-software-developer-crm-ssis?utm_source=api",
+      "location": "Remote",
+      "postedAt": "2027-01-01T08:39:21.000Z",
+      "expiresAt": "2027-01-31T08:39:21.000Z",
+      "url": "https://himalayas.app/companies/vivistock/jobs/website-tester-freelance?utm_source=api",
       "source": "Himalayas",
       "tags": [
-        "Software-Developer",
-        "Dynamics-365-Developer",
-        "CRM-Developer",
-        "SSIS-Developer",
-        "Software-Engineer"
+        "Freelance-QA-Tester",
+        "Freelance-QA-Testing",
+        "Web-QA-Specialist",
+        "Web-QA-Engineer",
+        "Freelance-QA-Engineer",
+        "Web-Testing"
       ]
     }
   ]
